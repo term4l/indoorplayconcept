@@ -95,9 +95,9 @@ export const content: ArticleContent = {
         <li><AppLink href="/pl/o-nas/">Poznaj Indoor Play Concept</AppLink></li>
         <li><AppLink href="/pl/sale-zabaw-projekty-3d/">Projekty 3D sal zabaw</AppLink></li>
         <li><AppLink href="/pl/wewnetrzne-sale-zabaw/">Przykładowe realizacje</AppLink></li>
-        <li><AppLink href="/pl/konsultacja/">Konsultacja</AppLink></li>
+        <li><AppLink href="/pl/kontakt/">Konsultacja</AppLink></li>
       </ul>
-      <p><strong>Masz projekt lub działający obiekt? </strong><AppLink href="/pl/konsultacja/">Umów konsultację z Indoor Play Concept.</AppLink></p>
+      <p><strong>Masz projekt lub działający obiekt? </strong><AppLink href="/pl/kontakt/">Umów konsultację z Indoor Play Concept.</AppLink></p>
     </>
   ),
 };

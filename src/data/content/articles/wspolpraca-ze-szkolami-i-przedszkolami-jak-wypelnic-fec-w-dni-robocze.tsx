@@ -121,7 +121,7 @@ export const content: ArticleContent = {
         <li><AppLink href="/pl/sale-zabaw-projekty-3d/">Projekty 3D</AppLink></li>
         <li><AppLink href="/pl/kontakt/">Kontakt</AppLink></li>
       </ul>
-      <p><strong>Masz projekt lub działający obiekt? </strong><AppLink href="/pl/konsultacja/">Umów konsultację z Indoor Play Concept.</AppLink></p>
+      <p><strong>Masz projekt lub działający obiekt? </strong><AppLink href="/pl/kontakt/">Umów konsultację z Indoor Play Concept.</AppLink></p>
     </>
   ),
 };

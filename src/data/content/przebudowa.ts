@@ -290,7 +290,6 @@ export const przebudowaContent: ServicePageContent = {
             { label: "Przeglądaj projekty 3D", href: "/pl/sale-zabaw-projekty-3d/" },
             { label: "Zaprojektuj sam", href: "/pl/zaprojektuj-wlasna-strefe-zabaw/" },
             { label: "Kontakt", href: "/pl/kontakt/" },
-            { label: "Umów Konsultację", href: "/pl/konsultacja/" },
           ],
         },
       ],

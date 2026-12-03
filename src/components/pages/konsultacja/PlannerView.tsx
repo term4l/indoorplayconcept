@@ -12,7 +12,7 @@ import styles from "./Planner.module.css";
  * Zasoby z kodu klienta: film public/Start.mp4 i zdjęcie hero – jeśli ich nie ma, strona pokazuje zamienniki.
  */
 
-/** WAŻNE: adres domeny konfiguratora 3D – pusty, dopóki konfigurator nie powstanie (przyciski nieaktywne). */
+/** WAŻNE: adres konfiguratora 3D – klient poda go, gdy aplikacja będzie gotowa; do tego czasu przyciski prowadzą do sekcji #kurs. */
 const PLANNER_URL = "";
 /** Film instruktażowy umieszczony bezpośrednio w public/Start.mp4 (w kodzie klienta). */
 const VIDEO_URL = "/Start.mp4";
@@ -50,21 +50,16 @@ const faq = [
   },
 ];
 
+/**
+ * Przycisk do konfiguratora w ostatecznym wyglądzie (decyzja klienta z 3.12.2026: „ukryj to, jakby było wszystko gotowe”).
+ * Dopóki PLANNER_URL jest pusty, prowadzi do sekcji z filmem „Zobacz, jak działa IPC Planner 3D”; po wpisaniu adresu – do konfiguratora.
+ */
 function PlannerCta({ children = "Idź do konfiguratora 3D" }: { children?: ReactNode }) {
-  if (PLANNER_URL) {
-    return (
-      <a href={PLANNER_URL} className={styles.btnPrimary}>
-        {children}
-        <LucideIcon name="arrow-up-right" size={16} />
-      </a>
-    );
-  }
-  // Bez adresu konfiguratora przycisk jest wyszarzony (w kodzie klienta prowadził do widoku `?view=planner` w jego aplikacji).
   return (
-    <button type="button" className={styles.btnPrimary} disabled title="Konfigurator 3D w przygotowaniu">
+    <a href={PLANNER_URL || "#kurs"} className={styles.btnPrimary}>
       {children}
       <LucideIcon name="arrow-up-right" size={16} />
-    </button>
+    </a>
   );
 }
 
