@@ -359,7 +359,7 @@ export function ServicePage({ content }: { content: ServicePageContent }) {
           <section id={section.id} className={styles.section}>
             {section.blocks.map(renderBlock)}
           </section>
-          {section.divider && <hr className={styles.divider} />}
+          {section.divider && i < content.sections.length - 1 && <hr className={styles.divider} />}
         </Fragment>
       ))}
     </div>

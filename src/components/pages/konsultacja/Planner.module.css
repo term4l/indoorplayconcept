@@ -212,18 +212,6 @@
   background: rgba(255, 255, 255, 0.1);
 }
 
-.ctaDisabledWrap {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-}
-
-.ctaHint {
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.55);
-}
-
 /* ---------- Prezentacja (zdjęcie laptopa) ---------- */
 
 .introGrid {
@@ -454,10 +442,6 @@
   justify-content: center;
   gap: 16px;
   margin-top: 32px;
-}
-
-.ctaActions .ctaDisabledWrap {
-  align-items: center;
 }
 
 /* ---------- Breakpointy ---------- */

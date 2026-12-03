@@ -59,14 +59,12 @@ function PlannerCta({ children = "Idź do konfiguratora 3D" }: { children?: Reac
       </a>
     );
   }
+  // Bez adresu konfiguratora przycisk jest wyszarzony (w kodzie klienta prowadził do widoku `?view=planner` w jego aplikacji).
   return (
-    <span className={styles.ctaDisabledWrap}>
-      <button type="button" className={styles.btnPrimary} disabled title="Adres konfiguratora zostanie podany">
-        {children}
-        <LucideIcon name="arrow-up-right" size={16} />
-      </button>
-      <span className={styles.ctaHint}>Aby aktywować przycisk, uzupełnij adres konfiguratora w PLANNER_URL.</span>
-    </span>
+    <button type="button" className={styles.btnPrimary} disabled title="Konfigurator 3D w przygotowaniu">
+      {children}
+      <LucideIcon name="arrow-up-right" size={16} />
+    </button>
   );
 }
 

@@ -215,7 +215,7 @@ export function ONasView() {
           możliwościach, podpowiemy, od czego zacząć i wspólnie zastanowimy się, co w Twoim obiekcie ma największy sens.
           Bez zobowiązań, za to z pełnym zaangażowaniem i konkretną wiedzą.
         </p>
-        <AppLink href="/konsultacja/" className={styles.ctaButton}>
+        <AppLink href="/pl/kontakt/" className={styles.ctaButton}>
           Umów rozmowę
         </AppLink>
       </section>

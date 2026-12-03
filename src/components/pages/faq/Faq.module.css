@@ -121,7 +121,11 @@
   height: 10px;
 }
 
-.opened,
+/* Zwinięte pytanie: tylko „+”; rozwinięte: tylko „−” (jak w akordeonie Elementora). */
+.opened {
+  display: none;
+}
+
 /* Elementor nested accordion: 12px odstępu między pytaniami. */
 .item {
   margin-bottom: 12px;
