@@ -8,7 +8,9 @@ import styles from "./ServiceForm.module.css";
 
 // Limity z konfiguracji wtyczki (IPC_SF): 12 plików, maks. 10 MB każdy.
 const MAX_FILES = 12;
-const MAX_FILE_SIZE = 10 * 1024 * 1024;
+/** Vercel przyjmuje ciało żądania do ok. 4,5 MB – stąd łączny limit załączników 4 MB (tak samo sprawdza serwer). */
+const MAX_FILE_SIZE = 4 * 1024 * 1024;
+const MAX_TOTAL_FILES_SIZE = 4 * 1024 * 1024;
 const DEFAULT_VIEW: MapView = { center: { lat: 52.1, lng: 19.4 }, zoom: 6 };
 const EMPTY_POINTS: AccessPoints = { parking: null, wejscie: null };
 
@@ -55,6 +57,7 @@ export function ServiceForm() {
   const [points, setPoints] = useState<AccessPoints>(EMPTY_POINTS);
   const [view, setView] = useState<MapView>(DEFAULT_VIEW);
   const [files, setFiles] = useState<File[]>([]);
+  const [filesNote, setFilesNote] = useState("");
 
   // Formularz po udanej wysyłce robi form.reset() – czyścimy wtedy też pinezki i listę plików.
   useEffect(() => {
@@ -109,9 +112,18 @@ export function ServiceForm() {
   }
 
   function onFilesChange(e: ChangeEvent<HTMLInputElement>) {
-    const picked = Array.from(e.target.files ?? [])
-      .slice(0, MAX_FILES)
-      .filter((f) => f.size <= MAX_FILE_SIZE);
+    const picked: File[] = [];
+    let total = 0;
+    let skipped = 0;
+    for (const f of Array.from(e.target.files ?? [])) {
+      if (picked.length >= MAX_FILES || f.size > MAX_FILE_SIZE || total + f.size > MAX_TOTAL_FILES_SIZE) {
+        skipped++;
+        continue;
+      }
+      picked.push(f);
+      total += f.size;
+    }
+    setFilesNote(skipped ? `Pominięto ${skipped} plik(i): łącznie maks. 4 MB i ${MAX_FILES} plików. Większe materiały prześlij mailem lub przez WhatsApp.` : "");
     setFiles(picked);
     syncFileInput(picked);
   }
@@ -278,7 +290,12 @@ export function ServiceForm() {
                 ))}
               </div>
             )}
-            <p className={styles.small}>Najlepiej dodać: zdjęcie z dystansu (kontekst), zbliżenie usterki i krótki film (jeśli dotyczy).</p>
+            {filesNote && (
+              <p className={styles.small} role="status">
+                {filesNote}
+              </p>
+            )}
+            <p className={styles.small}>Najlepiej dodać: zdjęcie z dystansu (kontekst), zbliżenie usterki i krótki film (jeśli dotyczy). Łącznie do 4 MB.</p>
           </div>
         </Card>
 

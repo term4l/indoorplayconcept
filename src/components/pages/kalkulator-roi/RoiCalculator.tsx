@@ -149,6 +149,8 @@ export function RoiResults() {
 
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
+  // Czas otwarcia kalkulatora – serwer odrzuca zgłoszenia wysłane szybciej niż w 3 s (boty).
+  const [startedAt] = useState(() => Date.now());
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState<EmailStatus>(null);
 
@@ -169,6 +171,7 @@ export function RoiResults() {
     body.set("inputs", JSON.stringify({ investment_city: city, ...inputs }));
     body.set("results", JSON.stringify(results));
     body.set("consent", "tak");
+    body.set("ts", String(startedAt));
 
     setSending(true);
     setStatus({ text: MSG.sending, variant: "info" });

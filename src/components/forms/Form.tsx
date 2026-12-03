@@ -19,6 +19,8 @@ type Props = {
 
 export function Form({ formId, submitLabel, successMessage = "Dziękujemy! Wiadomość została wysłana.", className, compact, children }: Props) {
   const [status, setStatus] = useState<Status>({ state: "idle" });
+  // Czas otwarcia formularza – serwer odrzuca zgłoszenia wysłane szybciej niż w 3 s (boty).
+  const [startedAt] = useState(() => Date.now());
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -38,6 +40,8 @@ export function Form({ formId, submitLabel, successMessage = "Dziękujemy! Wiado
   return (
     <form className={[styles.form, className].filter(Boolean).join(" ")} data-compact={compact || undefined} onSubmit={onSubmit} noValidate={false}>
       {children}
+
+      <input type="hidden" name="ts" value={startedAt} readOnly />
 
       {/* Honeypot – ukryte pole, które wypełniają tylko boty. */}
       <div className={styles.hp} aria-hidden="true">
