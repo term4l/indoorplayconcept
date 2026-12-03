@@ -14,7 +14,7 @@ export default function TermsPage() {
         title="Regulamin serwisu"
         subtitle="Zasady korzystania ze strony"
         lead="Przejrzyste zasady, odpowiedzialność i prawa użytkowników."
-        image="https://indoorplayconcept.com/wp-content/uploads/2025/12/photo-1520607162513-77705c0f0d4a.avif"
+        image="/images/strony-prawne/hero.avif"
         sections={termsSections}
       />
     </>

@@ -64,15 +64,18 @@ export const rootMetadata: Metadata = {
     "max-video-preview": -1,
   },
   verification: { google: GOOGLE_SITE_VERIFICATION },
+  // Ikony z paczki klienta (3.12.2026) w public/icons/; favicon.ico leży w public/. Manifest: src/app/manifest.ts.
   icons: {
     icon: [
-      { url: `${SITE_URL}/wp-content/uploads/2025/11/cropped-Ipc-Logo-scaled-1-32x32.png`, sizes: "32x32" },
-      { url: `${SITE_URL}/wp-content/uploads/2025/11/cropped-Ipc-Logo-scaled-1-192x192.png`, sizes: "192x192" },
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icons/favicon-16.png", sizes: "16x16", type: "image/png" },
+      { url: "/icons/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
     ],
-    apple: `${SITE_URL}/wp-content/uploads/2025/11/cropped-Ipc-Logo-scaled-1-180x180.png`,
+    apple: "/icons/apple-touch-icon.png",
   },
   other: {
-    "msapplication-TileImage": `${SITE_URL}/wp-content/uploads/2025/11/cropped-Ipc-Logo-scaled-1-270x270.png`,
+    "msapplication-TileImage": "/icons/icon-192.png",
   },
 };
 
@@ -85,6 +88,8 @@ export function pageJsonLd(key: PageKey, { path, extra = [] }: { path?: string; 
   const url = absoluteUrl(path ?? page.path);
   const home = absoluteUrl("/pl/");
   const imageId = `${url}#primaryimage`;
+  // primaryImage to ścieżka względna (/images/…) – w JSON-LD potrzebny adres bezwzględny.
+  const primaryImage = page.primaryImage && absoluteUrl(page.primaryImage);
   const isHome = page.path === "/pl/";
 
   return {
@@ -97,10 +102,10 @@ export function pageJsonLd(key: PageKey, { path, extra = [] }: { path?: string; 
         name: page.title,
         isPartOf: { "@id": `${home}#website` },
         ...(isHome && { about: { "@id": `${home}#organization` } }),
-        ...(page.primaryImage && {
+        ...(primaryImage && {
           primaryImageOfPage: { "@id": imageId },
           image: { "@id": imageId },
-          thumbnailUrl: page.primaryImage,
+          thumbnailUrl: primaryImage,
         }),
         datePublished: page.datePublished,
         dateModified: page.dateModified,
@@ -122,14 +127,14 @@ export function pageJsonLd(key: PageKey, { path, extra = [] }: { path?: string; 
               mainEntityOfPage: { "@id": url },
               wordCount: page.article.wordCount,
               publisher: { "@id": `${home}#organization` },
-              ...(page.primaryImage && { image: { "@id": imageId }, thumbnailUrl: page.primaryImage }),
+              ...(primaryImage && { image: { "@id": imageId }, thumbnailUrl: primaryImage }),
               articleSection: page.article.articleSection,
               inLanguage: "pl-PL",
             },
           ]
         : []),
-      ...(page.primaryImage
-        ? [{ "@type": "ImageObject", inLanguage: "pl-PL", "@id": imageId, url: page.primaryImage, contentUrl: page.primaryImage }]
+      ...(primaryImage
+        ? [{ "@type": "ImageObject", inLanguage: "pl-PL", "@id": imageId, url: primaryImage, contentUrl: primaryImage }]
         : []),
       {
         "@type": "BreadcrumbList",

@@ -7,7 +7,7 @@ const ASK: { label: string; href: string } = { label: "Zapytaj o pakiet", href: 
 export const serwisContent: ServicePageContent = {
   hero: {
     type: "hero",
-    image: "https://indoorplayconcept.com/wp-content/uploads/2025/12/Indoor-Playgrounds-Service.webp",
+    image: "/images/serwis-sal-zabaw/hero.webp",
     kicker: "serwis sal zabaw",
     h1: "kicker",
     kickerStyle: "labelBold",

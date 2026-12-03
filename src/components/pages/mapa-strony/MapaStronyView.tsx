@@ -24,6 +24,8 @@ const projectKeys: PageKey[] = [
   "malpi-gaj-w-hotelu-pastelowy-raj",
   "wewnetrzny-plac-zabaw-w-hotelu",
   "malpi-gaj-podwodny-swiat-w-silowni",
+  "malpi-gaj-dzieciecy-swiat-w-restauracji",
+  "malpi-gaj-w-kregielni-niebieska-zabawa",
   "wewnetrzny-plac-zabaw-w-kregielni",
   "sala-zabaw-pinkowo-w-restauracji",
   "kids-area-wewnetrzny-plac-zabaw-w-restauracji",

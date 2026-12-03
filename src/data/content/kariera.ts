@@ -13,7 +13,7 @@ export const careerHero = {
   kicker: "Kariera",
   title: "Dołącz do Indoor Play Concept",
   lead: "Projektujemy i budujemy wewnętrzne place zabaw. Szukamy ludzi, którzy chcą łączyć estetykę z bezpieczeństwem i realnym wpływem na finalny produkt.",
-  image: "https://indoorplayconcept.com/wp-content/uploads/2025/12/Employment.webp",
+  image: "/images/kariera/hero.webp",
 };
 
 export const whyUs: CareerTile[] = [

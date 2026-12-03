@@ -291,9 +291,9 @@ function Faq() {
 
 /* ---------- Case study ---------- */
 
-/** Wizualizacje „przed / po” z prototypu klienta (CodeSandbox `?view=ipc`) – pliki na jego Google Drive, 1800×1012. */
-const CASE_BEFORE = "https://drive.google.com/thumbnail?id=1efGzSXmFw56VeVOlCknJR_fLw53PWQSn&sz=w1800";
-const CASE_AFTER = "https://drive.google.com/thumbnail?id=1R5Tru8dhEiIfmTnfyJuMCqTc7WrTzIOH&sz=w1800";
+/** Wizualizacje „przed / po” z prototypu klienta – pełne pliki z jego paczki zdjęć (3.12.2026), 2560×1440. */
+const CASE_BEFORE = "/images/home/przed.webp";
+const CASE_AFTER = "/images/home/po.webp";
 
 function CaseStudies() {
   return (
@@ -375,7 +375,7 @@ function Magazine() {
                 alt=""
                 width={p.image.width}
                 height={p.image.height}
-                sizes="(max-width: 767px) 100vw, (max-width: 1024px) 50vw, 430px"
+                sizes="(max-width: 767px) 100vw, (max-width: 1024px) 50vw, 600px"
                 className={styles.cover}
               />
             </AppLink>

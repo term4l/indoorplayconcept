@@ -3,7 +3,7 @@ import { ReadMore } from "./ReadMore";
 import { RoiForm, RoiProvider, RoiResults } from "./RoiCalculator";
 import styles from "./KalkulatorRoi.module.css";
 
-const HERO_IMAGE = "https://indoorplayconcept.com/wp-content/uploads/2025/12/Kalkulator-Roi-Indoor-Playgrounds.webp";
+const HERO_IMAGE = "/images/kalkulator-roi/hero.webp";
 
 function Description() {
   return (

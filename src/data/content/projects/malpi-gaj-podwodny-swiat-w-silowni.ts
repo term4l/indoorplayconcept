@@ -12,9 +12,9 @@ export const malpiGajPodwodnySwiatWSilowni: ProjectPageData = {
       " to kompaktowa strefa zabaw dla młodszych oraz starszych dzieci zaprojektowana specjalnie do przestrzeni klubów fitness i siłowni. Rozwiązanie umożliwia rodzicom komfortowy trening, zapewniając dzieciom bezpieczną, angażującą zabawę w wydzielonej przestrzeni."
     ]
   ],
-  "heroImage": "https://indoorplayconcept.com/wp-content/uploads/2026/02/PM-PA007.webp",
+  "heroImage": "/images/sale-zabaw-projekty-3d/pm-pa007.webp",
   "code": "PM-PA007",
-  "dims": "7.3×3.6×3.5 m",
+  "dims": "7.32×3.66×3.5 m",
   "description": {
     "heading": "Opis projektu Małpi gaj w siłowni",
     "codeText": "Kod projektu: PM-PA007",
@@ -70,10 +70,10 @@ export const malpiGajPodwodnySwiatWSilowni: ProjectPageData = {
     ],
     "images": [
       {
-        "src": "https://indoorplayconcept.com/wp-content/uploads/2026/02/PM-PA007-768x432.webp",
-        "full": "https://indoorplayconcept.com/wp-content/uploads/2026/02/PM-PA007.webp",
-        "width": 768,
-        "height": 432,
+        "src": "/images/sale-zabaw-projekty-3d/pm-pa007.webp",
+        "full": "/images/sale-zabaw-projekty-3d/pm-pa007.webp",
+        "width": 1920,
+        "height": 1080,
         "alt": "Wizualizacja 3D projektu Małpi gaj Podwodny Świat w siłowni"
       }
     ]
