@@ -121,7 +121,11 @@ export function Projekty3dView() {
         image={HERO_IMAGE}
         imagePosition="0 -182px"
         kicker="Sale Zabaw - WYBIERAJ ŚWIADOMIE"
+        kickerStyle="label"
         title="Sale Zabaw Projekty 3D"
+        titleSize={45}
+        titleSizeMobile={30}
+        leadStyle="bright"
         lead="Gotowe koncepcje wewnętrznych placów zabaw – stworzone z myślą o inwestorach. Wybierz projekt, który dopasujemy lub przeprojektujemy pod Twoją przestrzeń i budżet, z pełnym wsparciem na każdym etapie."
       >
         <Button href="#projekty" className={styles.heroBtn}>

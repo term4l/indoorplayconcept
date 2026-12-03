@@ -52,9 +52,16 @@
   color: var(--c-text);
 }
 
+/* Katalog: nadtytuł jako mała etykieta (oryginał: h2 13 px #b8b8b8). */
+.kicker[data-style="label"] {
+  font-size: 13px;
+  line-height: 1;
+  color: var(--c-soft);
+}
+
 .h1 {
   margin: 0;
-  font: 600 40px/1.1 var(--font-albert), sans-serif;
+  font: 600 var(--title-size, 40px) / var(--title-lh, 1.1) var(--font-albert), sans-serif;
   color: var(--c-text);
 }
 
@@ -63,6 +70,13 @@
   margin: 0;
   font: 400 16px/1.6 var(--font-albert), sans-serif;
   color: var(--c-muted);
+}
+
+/* Katalog: lead biały, szerszy i z interlinią 1.85 jak w oryginale. */
+.lead[data-style="bright"] {
+  max-width: 920px;
+  line-height: 1.85;
+  color: #fff;
 }
 
 .actions {
@@ -316,7 +330,7 @@
     padding: 56px 16px 24px;
   }
   .h1 {
-    font-size: 32px;
+    font-size: var(--title-size-mobile, 32px);
   }
   .h2 {
     font-size: 26px;

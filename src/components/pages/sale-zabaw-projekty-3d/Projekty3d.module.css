@@ -1,7 +1,10 @@
 /* Układ strony Projekty 3D (Elementor post-36) */
 
+/* Oryginał: 184×39, bez ramki. */
 .heroBtn {
-  padding: 12px 24px;
+  height: 39px;
+  padding: 0 25px;
+  border: 0;
 }
 
 .heroIcon {

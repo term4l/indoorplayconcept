@@ -8,7 +8,14 @@ import styles from "./ui.module.css";
 type PageHeroProps = {
   title: ReactNode;
   kicker?: string;
+  /** Nadtytuł jako mała etykieta (13 px, #b8b8b8) jak w nagłówku katalogu. */
+  kickerStyle?: "label";
   lead?: ReactNode;
+  /** Lead jasny (#fff), szerszy (920 px) i z większą interlinią jak w katalogu. */
+  leadStyle?: "bright";
+  /** Rozmiar h1 w px na desktopie i telefonie; domyślnie 40 / 32 z interlinią 1.1, z podanym rozmiarem interlinia 1 (jak w Elementorze). */
+  titleSize?: number;
+  titleSizeMobile?: number;
   /** Zdjęcie w tle (lokalne z /public lub z indoorplayconcept.com). Bez zdjęcia hero jest kompaktowe. */
   image?: string;
   /** object-position zdjęcia (background-position z Elementora); domyślnie środek. */
@@ -17,14 +24,45 @@ type PageHeroProps = {
   children?: ReactNode;
 };
 
-export function PageHero({ title, kicker, lead, image, imagePosition, align = "left", children }: PageHeroProps) {
+export function PageHero({
+  title,
+  kicker,
+  kickerStyle,
+  lead,
+  leadStyle,
+  titleSize,
+  titleSizeMobile,
+  image,
+  imagePosition,
+  align = "left",
+  children,
+}: PageHeroProps) {
+  const vars = {
+    "--title-size": titleSize ? `${titleSize}px` : undefined,
+    "--title-lh": titleSize ? 1 : undefined,
+    "--title-size-mobile": titleSizeMobile ? `${titleSizeMobile}px` : undefined,
+  } as CSSProperties;
   return (
-    <section className={styles.hero} data-has-image={Boolean(image)} data-size={image ? "full" : "compact"} data-align={align}>
+    <section
+      className={styles.hero}
+      data-has-image={Boolean(image)}
+      data-size={image ? "full" : "compact"}
+      data-align={align}
+      style={vars}
+    >
       {image && <Image src={image} alt="" fill priority sizes="100vw" className={styles.heroImage} style={{ objectPosition: imagePosition }} />}
       <div className={styles.heroInner}>
-        {kicker && <p className={styles.kicker}>{kicker}</p>}
+        {kicker && (
+          <p className={styles.kicker} data-style={kickerStyle}>
+            {kicker}
+          </p>
+        )}
         <h1 className={styles.h1}>{title}</h1>
-        {lead && <p className={styles.lead}>{lead}</p>}
+        {lead && (
+          <p className={styles.lead} data-style={leadStyle}>
+            {lead}
+          </p>
+        )}
         {children && <div className={styles.actions}>{children}</div>}
       </div>
     </section>
