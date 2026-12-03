@@ -38,7 +38,7 @@
 .h1 {
   width: 50%;
   margin: 0;
-  font: 600 55px/1.2 var(--font-albert), sans-serif;
+  font: 600 55px/1 var(--font-albert), sans-serif;
   color: var(--c-muted);
 }
 
@@ -54,12 +54,12 @@
 .container {
   width: min(100% - 20px, var(--container));
   margin: 50px auto 0;
-  padding: 10px;
+  padding: 10px 0;
 }
 
 .h2 {
   margin: 0 0 20px;
-  font: 600 40px/1.2 var(--font-albert), sans-serif;
+  font: 600 40px/1 var(--font-albert), sans-serif;
   color: var(--c-muted);
 }
 
@@ -99,7 +99,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 20px;
-  font: 400 16px/1.4 var(--font-albert), sans-serif;
+  font: 400 17px/1.5 var(--font-albert), sans-serif;
   color: var(--c-text);
   background: #21212142;
   border: 1px solid var(--c-surface);

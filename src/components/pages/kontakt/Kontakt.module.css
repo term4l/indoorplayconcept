@@ -33,13 +33,13 @@
 
 .h1 {
   margin: 0;
-  font: 400 15px/1.2 var(--font-albert), sans-serif;
+  font: 400 15px/1 var(--font-albert), sans-serif;
   color: var(--c-soft);
 }
 
 .heroTitle {
   margin: 0;
-  font: 600 45px/1.2 var(--font-albert), sans-serif;
+  font: 600 45px/1 var(--font-albert), sans-serif;
   color: var(--c-text);
 }
 
@@ -85,7 +85,7 @@
 
 .cardTitle {
   margin: 0;
-  font: 600 20px/1.2 var(--font-albert), sans-serif;
+  font: 600 20px/1 var(--font-albert), sans-serif;
   color: var(--c-text);
 }
 
