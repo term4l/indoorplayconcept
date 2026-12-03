@@ -58,17 +58,22 @@ export const founderQuote =
 
 export const founderSignature = "Rafał Nowicki";
 
+/*
+ * Pełne pliki z biblioteki WP (uploads/2025/12/Indoor-Play-Concept-Team-1.webp 1920×1440 i Rafal-Nowicki.webp 1200×1200),
+ * przycięte do tego samego kadru co miniatury Elementora w oryginale (600×600 / 400×400). Miniatury wyświetlane
+ * w 540 px na ekranach Retina były rozmyte, a optymalizator Next dodatkowo je przekodowywał.
+ */
 export const images = {
   team: {
-    src: "https://indoorplayconcept.com/wp-content/uploads/elementor/thumbs/Indoor-Play-Concept-Team-1-rgaqh57ew4xjnm1nd0p8vlvu9hcilvqtkse8jt8d4g.webp",
+    src: "/images/o-nas/zespol-indoor-play-concept.webp",
     alt: "Indoor Play Concept Team (1)",
-    width: 600,
-    height: 600,
+    width: 1440,
+    height: 1440,
   },
   founder: {
-    src: "https://indoorplayconcept.com/wp-content/uploads/elementor/thumbs/Rafal-Nowicki-rgaqh656n9dyr7otdpdj7xyks6smi2f45bvdqa8iw0.webp",
+    src: "/images/o-nas/rafal-nowicki.webp",
     alt: "Rafał Nowicki",
-    width: 400,
-    height: 400,
+    width: 1200,
+    height: 1200,
   },
 };
