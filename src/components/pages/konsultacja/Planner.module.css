@@ -165,13 +165,35 @@
 
 .btnPrimary {
   font-weight: 600;
-  color: #111f39;
+  color: #fff;
   background: #52b52b;
   border: 0;
 }
 
 .btnPrimary:hover {
-  background: #69cc45;
+  background: #459e23;
+}
+
+/* Przycisk YouTube z nowej wersji: granatowe tło, błękitna ramka #0284C7. */
+.btnYoutube {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 24px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  background: #111f39;
+  border: 1px solid #0284c7;
+  border-radius: 14px;
+  transition: background 0.2s;
+}
+
+.btnYoutube:hover {
+  background: #1c355c;
 }
 
 .btnPrimary:disabled {
@@ -202,19 +224,61 @@
   color: rgba(255, 255, 255, 0.55);
 }
 
-/* ---------- Film ---------- */
+/* ---------- Prezentacja (zdjęcie laptopa) ---------- */
 
-.filmGrid {
+.introGrid {
   display: grid;
   align-items: center;
   gap: 32px;
+}
+
+.introActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.previewImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* ---------- Film + YouTube (id="kurs") ---------- */
+
+.kursBox {
+  display: grid;
+  align-items: center;
+  gap: 32px;
+  padding: 24px;
+  background: rgba(17, 31, 57, 0.5);
+  border: 1px solid rgba(14, 165, 233, 0.4);
+  border-radius: 12px;
   scroll-margin-top: 96px;
+}
+
+.kursBox .text {
+  margin-top: 16px;
+}
+
+.kursBtn {
+  margin-top: 24px;
 }
 
 .videoBox {
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: #111f39;
+  background: #0a0a0a;
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 8px;
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
@@ -361,32 +425,6 @@
   margin: 0;
 }
 
-/* ---------- YouTube ---------- */
-
-.ytBox {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 24px;
-  background: rgba(23, 23, 23, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
-}
-
-.ytText {
-  max-width: 768px;
-}
-
-.ytText .text {
-  margin-top: 12px;
-}
-
-.ytBtn {
-  flex-shrink: 0;
-}
-
 /* ---------- CTA ---------- */
 
 .ctaBox {
@@ -445,7 +483,7 @@
     font-size: 18px;
   }
 
-  .ytBox {
+  .kursBox {
     padding: 32px;
   }
 
@@ -470,14 +508,18 @@
 }
 
 @media (min-width: 1024px) {
-  .filmGrid,
+  .introGrid,
   .faqGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .ytBox {
-    flex-direction: row;
-    align-items: center;
+  .introGrid {
+    gap: 48px;
+  }
+
+  .kursBox {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
   }
 }
 
