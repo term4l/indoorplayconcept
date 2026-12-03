@@ -4,7 +4,7 @@ import { Button } from "@/components/ui";
 import { faqColumns, faqIntro, type FaqEntry } from "@/data/content/faq";
 import styles from "./Faq.module.css";
 
-const HERO_IMAGE = "https://indoorplayconcept.com/wp-content/uploads/2025/12/FAQ.webp";
+const HERO_IMAGE = "/images/faq/hero.webp";
 
 // Ikony plus/minus z Font Awesome – te same, co w akordeonie Elementora.
 const PLUS = "M416 208H272V64c0-17.67-14.33-32-32-32h-32c-17.67 0-32 14.33-32 32v144H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h144v144c0 17.67 14.33 32 32 32h32c17.67 0 32-14.33 32-32V304h144c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z";

@@ -19,7 +19,7 @@ export function RelatedPosts({ posts }: { posts: Post[] }) {
           return (
             <article key={p.slug} className={styles.post} role="listitem">
               <AppLink href={href} className={styles.postThumb} tabIndex={-1} aria-hidden="true">
-                <Image src={p.image.src} alt="" fill sizes="(max-width: 1024px) 100vw, 33vw" />
+                <Image src={p.image.src} alt="" fill sizes="(max-width: 1024px) 100vw, 30vw" />
               </AppLink>
               <div className={styles.postText}>
                 <h3 id={relatedPostId(p)} className={styles.postTitle}>

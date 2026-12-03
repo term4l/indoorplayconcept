@@ -8,7 +8,7 @@ const SKY = "#38bdf8";
 export const przebudowaContent: ServicePageContent = {
   hero: {
     type: "hero",
-    image: "https://indoorplayconcept.com/wp-content/uploads/2025/12/Soft-Play-Modernization.webp",
+    image: "/images/przebudowa/hero.webp",
     kicker: "PRZEBUDOWA",
     h1: "title",
     kickerStyle: "plain",
