@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { AppLink } from "@/components/AppLink";
+import { BeforeAfter } from "@/components/BeforeAfter";
 import { Icon } from "@/components/Icons";
 import {
   aboutChecks,
@@ -290,11 +291,22 @@ function Faq() {
 
 /* ---------- Case study ---------- */
 
+/** Wizualizacje „przed / po” z prototypu klienta (CodeSandbox `?view=ipc`) – pliki na jego Google Drive, 1800×1012. */
+const CASE_BEFORE = "https://drive.google.com/thumbnail?id=1efGzSXmFw56VeVOlCknJR_fLw53PWQSn&sz=w1800";
+const CASE_AFTER = "https://drive.google.com/thumbnail?id=1R5Tru8dhEiIfmTnfyJuMCqTc7WrTzIOH&sz=w1800";
+
 function CaseStudies() {
   return (
     <section id="case-studies" className={styles.caseStudies}>
       <h3 className={styles.eyebrow}>producent sal zabaw - nasze realizacje</h3>
       <h2 className={styles.caseTitle}>Case Studies</h2>
+      <div className={styles.caseMedia}>
+        <BeforeAfter
+          before={{ src: CASE_BEFORE, alt: "FEC Belgia — modernizacja parku trampolin — przed" }}
+          after={{ src: CASE_AFTER, alt: "FEC Belgia — modernizacja parku trampolin — po" }}
+          sizes="(max-width: 1440px) 100vw, 1340px"
+        />
+      </div>
       <div className={styles.caseCard}>
         <h2 className={styles.cardTitle}>FEC Belgia — modernizacja parku trampolin</h2>
         <p className={styles.caseTags}>Bezpieczeństwo • nowe strefy • różnorodna oferta</p>

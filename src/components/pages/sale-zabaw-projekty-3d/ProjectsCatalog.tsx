@@ -86,6 +86,44 @@ type Props = {
 /** Odstęp automatycznego przewijania slidera (ms). */
 const AUTOPLAY_MS = 5000;
 
+/*
+ * Powrót z pełnego opisu (uwaga klienta #16). WordPress z bfcache wracał „wstecz” do strony z otwartym podglądem
+ * projektu i paskiem przewiniętym do jego karty. Tu zapamiętujemy projekt przy kliknięciu „Zobacz pełny opis”
+ * i odtwarzamy go tylko wtedy, gdy strona wraca przyciskiem „wstecz” (popstate albo pełne wczytanie typu
+ * back_forward), a nie przy zwykłym wejściu z menu.
+ */
+const RETURN_KEY = "ipc:return-project";
+let lastPopstateAt = 0;
+if (typeof window !== "undefined") {
+  window.addEventListener("popstate", () => {
+    lastPopstateAt = Date.now();
+  });
+}
+
+function rememberReturn(id: string) {
+  try {
+    window.sessionStorage.setItem(RETURN_KEY, JSON.stringify({ id, path: window.location.pathname }));
+  } catch {
+    /* prywatny tryb bez storage – bez powrotu */
+  }
+}
+
+function takeReturn(): string | null {
+  try {
+    const raw = window.sessionStorage.getItem(RETURN_KEY);
+    if (!raw) return null;
+    const { id, path } = JSON.parse(raw) as { id?: string; path?: string };
+    // Katalog na innej stronie (np. „podobne projekty” na stronie pełnego opisu) nie zużywa wpisu.
+    if (!id || path !== window.location.pathname) return null;
+    window.sessionStorage.removeItem(RETURN_KEY);
+    const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    const cameBack = Date.now() - lastPopstateAt < 3000 || nav?.type === "back_forward";
+    return cameBack ? id : null;
+  } catch {
+    return null;
+  }
+}
+
 export function ProjectsCatalog({ projects, variant = "grid", autoplay = false }: Props) {
   const isSlider = variant === "slider";
   const [q, setQ] = useState("");
@@ -124,6 +162,16 @@ export function ProjectsCatalog({ projects, variant = "grid", autoplay = false }
     };
     openFromHash();
     window.addEventListener("hashchange", openFromHash);
+
+    // Powrót „wstecz” z pełnego opisu: ten sam podgląd co przed wyjściem, pasek przewinięty do jego karty.
+    const returnId = window.location.hash ? null : takeReturn();
+    const returned = returnId ? byId.get(returnId) : undefined;
+    if (returned) {
+      setProduct(returned);
+      const grid = gridRef.current;
+      const card = grid?.querySelector<HTMLElement>(`[data-project-id="${CSS.escape(returned.id)}"]`);
+      if (grid && card) grid.scrollLeft += card.getBoundingClientRect().left - grid.getBoundingClientRect().left;
+    }
     return () => window.removeEventListener("hashchange", openFromHash);
   }, [byId, projects]);
 
@@ -345,7 +393,7 @@ export function ProjectsCatalog({ projects, variant = "grid", autoplay = false }
               </div>
               <div className={styles.productActions}>
                 {product.fullDescUrl && (
-                  <AppLink href={product.fullDescUrl} className={styles.btnDark}>
+                  <AppLink href={product.fullDescUrl} className={styles.btnDark} onClick={() => rememberReturn(product.id)}>
                     Zobacz pełny opis →
                   </AppLink>
                 )}

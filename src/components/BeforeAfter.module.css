@@ -1,0 +1,54 @@
+/* Porównanie „przed / po” – wymiary z prototypu klienta (linia 2px, uchwyt 38px). Rozmiar nadaje kontener nadrzędny. */
+
+.root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  cursor: ew-resize;
+  user-select: none;
+  -webkit-user-select: none;
+  /* Pionowe przewijanie palcem zostaje przy przeglądarce, poziome przeciąganie – u nas. */
+  touch-action: pan-y;
+}
+
+.root:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+
+.img {
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.imgBefore {
+  will-change: clip-path;
+}
+
+.line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.8);
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+
+.handle {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  color: #262626;
+  background: #fff;
+  border: 1px solid #a3a3a3;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}

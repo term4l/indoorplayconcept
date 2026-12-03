@@ -78,7 +78,7 @@ const extraProjects: Project[] = [
   },
 ];
 
-// Kolejność jak w sliderze na stronie głównej (od najtańszego).
+// Wszystkie 13 produktów (9 ze slidera WP + 4 tylko z katalogu), od najtańszego – życzenie klienta z 3.12.2026.
 const HOME_PROJECT_CODES = [
   "PM-PA011",
   "PM-PA007",
@@ -89,6 +89,10 @@ const HOME_PROJECT_CODES = [
   "PS-PA004",
   "PD-PA001",
   "PS-PA017",
+  "PS-PA001",
+  "PS-PA007",
+  "PD-PA002",
+  "PD-PA003",
 ];
 
 const byCode = new Map([...projects3d, ...extraProjects].map((p) => [p.code, p]));
@@ -236,8 +240,10 @@ export const magazinePosts = posts.slice(0, 6).map((p) => ({
 
 /* ---------- O nas ---------- */
 
+// Pełny plik z WP (uploads/2025/12/Indoor-Play-Concept-Team2.webp 1709×1282) przycięty do kadru miniatury Elementora
+// (900×805) – miniatura w 890 px na Retinie była rozmyta.
 export const aboutImage = {
-  src: `${WP}/elementor/thumbs/Indoor-Play-Concept-Team2-rgefolbjkjw4nve6xugndh91jaazp4lr2mcxhp7iwi.webp`,
+  src: "/images/home/zespol-indoor-play-concept.webp",
   alt: "Indoor Play Concept Team2",
 };
 

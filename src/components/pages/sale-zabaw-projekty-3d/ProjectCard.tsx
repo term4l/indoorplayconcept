@@ -56,6 +56,7 @@ export function ProjectCard({ project: p, onOpen, variant = "grid", compared = f
   return (
     <article
       className={styles.card}
+      data-project-id={p.id}
       role="button"
       tabIndex={0}
       aria-label={`Podgląd: ${p.title}`}

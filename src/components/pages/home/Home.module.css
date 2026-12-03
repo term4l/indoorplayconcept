@@ -524,6 +524,14 @@
   color: var(--c-text);
 }
 
+/* Porównanie „przed / po” nad kartą – proporcje 21:9 jak w prototypie klienta. */
+.caseMedia {
+  aspect-ratio: 21 / 9;
+  overflow: hidden;
+  background: #171717;
+  border-radius: 7px 7px 0 0;
+}
+
 .caseCard {
   padding: 10px;
   background: rgba(33, 33, 33, 0.26);
@@ -867,9 +875,7 @@
     grid-template-columns: 1fr;
   }
 
-  .aboutMedia {
-    aspect-ratio: 1;
-  }
+  /* Zdjęcie zespołu zostaje w proporcji pliku (900/805) także na telefonie – oryginał go nie kadruje (uwaga #9). */
 }
 
 /* ---------- Telefon ---------- */
