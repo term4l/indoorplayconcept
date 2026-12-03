@@ -169,13 +169,20 @@
 @media (max-width: 1024px) {
   .inner {
     justify-content: space-between;
-    padding: 0 16px;
+    padding: 0 5%;
   }
   .desktopNav,
   .cta {
     display: none;
   }
   .logo img {
-    height: 44px;
+    height: 46px;
+  }
+}
+
+/* Telefon: nagłówek 50 px jak w oryginale (logo 133×46 przy górnej krawędzi). */
+@media (max-width: 767px) {
+  .inner {
+    min-height: 50px;
   }
 }
