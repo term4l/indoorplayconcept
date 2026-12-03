@@ -19,4 +19,8 @@ export const forms = {
 
 export type FormId = keyof typeof forms;
 
+/** E-mail: ten sam test w przeglądarce (szybka odpowiedź) i na serwerze. */
+export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+export const EMAIL_MAX_LENGTH = 254;
+
 export const isFormId = (id: string): id is FormId => id in forms;

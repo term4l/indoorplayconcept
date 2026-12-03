@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { forms, isFormId } from "@/lib/forms";
+import { calculateRoi, formatRoiResults, parseRoiInputs, sanitizeCity } from "@/components/pages/kalkulator-roi/calc";
+import { EMAIL_MAX_LENGTH, EMAIL_RE, forms, isFormId } from "@/lib/forms";
 
 /*
  * Odbiór formularzy (zgłoszenie serwisowe, dostawcy, media, zapytanie o projekt 3D, e-mail z kalkulatora ROI).
@@ -8,7 +9,8 @@ import { forms, isFormId } from "@/lib/forms";
  * - tylko żądania z tej samej domeny (nagłówek Origin),
  * - limit zgłoszeń z jednego adresu IP (pamięć instancji – na Vercelu działa w obrębie jednej instancji funkcji),
  * - honeypot „website” i minimalny czas wypełniania (pole „ts”) – boty dostają „ok” bez wysyłki,
- * - wymagane pola per formularz, zgoda zawsze, e-mail, długość pól, typ i rozmiar załączników,
+ * - wymagane pola per formularz, zgoda zawsze, e-mail, liczba i długość pól, typ i rozmiar załączników,
+ * - kalkulator ROI: tylko znane pola, liczby w zakresach z ROI_LIMITS, wynik liczony na serwerze,
  * - zgłoszenie idzie do FORMS_WEBHOOK_URL jako JSON z załącznikami w base64 i podpisem HMAC (FORMS_WEBHOOK_SECRET),
  * - w logach nie ma treści zgłoszeń.
  */
@@ -16,6 +18,9 @@ import { forms, isFormId } from "@/lib/forms";
 export const runtime = "nodejs";
 
 const MAX_FIELD_LENGTH = 5000;
+/** Żaden formularz nie ma więcej niż ~25 pól; łączna treść zgłoszenia nie przekracza kilkudziesięciu KB. */
+const MAX_FIELDS = 40;
+const MAX_TOTAL_TEXT = 60_000;
 /** Vercel przyjmuje ciało żądania do ok. 4,5 MB – stąd łączny limit załączników 4 MB (sprawdzany też w przeglądarce). */
 const MAX_FILE_SIZE = 4 * 1024 * 1024;
 const MAX_TOTAL_FILES_SIZE = 4 * 1024 * 1024;
@@ -92,16 +97,21 @@ export async function POST(request: Request, { params }: Params) {
   const missing = [...config.required, "consent"].filter((k) => !String(data.get(k) ?? "").trim());
   if (missing.length) return json({ error: "Uzupełnij wymagane pola." }, 422);
 
-  const email = String(data.get("email") ?? "");
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: "Podaj poprawny adres e-mail." }, 422);
+  const email = String(data.get("email") ?? "").trim();
+  if (email && (email.length > EMAIL_MAX_LENGTH || !EMAIL_RE.test(email))) return json({ error: "Podaj poprawny adres e-mail." }, 422);
 
-  const fields: Record<string, string> = {};
+  let fields: Record<string, string> = {};
   const files: SubmissionFile[] = [];
   let totalFiles = 0;
+  let totalText = 0;
+  let fieldCount = 0;
   for (const [key, value] of data.entries()) {
     if (key === "website" || key === "ts") continue;
+    if (++fieldCount > MAX_FIELDS) return json({ error: "Zbyt wiele pól." }, 422);
     if (typeof value === "string") {
-      if (value.length > MAX_FIELD_LENGTH) return json({ error: "Zbyt długa treść pola." }, 422);
+      if (value.length > MAX_FIELD_LENGTH || (totalText += value.length) > MAX_TOTAL_TEXT) {
+        return json({ error: "Zbyt długa treść pola." }, 422);
+      }
       fields[key] = fields[key] ? `${fields[key]}, ${value}` : value;
       continue;
     }
@@ -120,6 +130,12 @@ export async function POST(request: Request, { params }: Params) {
     });
   }
 
+  if (form === "kalkulator-roi") {
+    const checked = validateRoi(fields, request);
+    if (!checked) return json({ error: "Nieprawidłowe dane kalkulatora." }, 422);
+    fields = checked;
+  }
+
   try {
     await deliver({ form, subject: config.subject, fields, files, receivedAt: new Date().toISOString() });
   } catch (err) {
@@ -128,6 +144,44 @@ export async function POST(request: Request, { params }: Params) {
   }
 
   return json({ ok: true });
+}
+
+/* ---------- Kalkulator ROI ---------- */
+
+/**
+ * Przepuszcza tylko znane pola, sprawdza liczby według ROI_LIMITS i liczy wynik na serwerze – przeglądarce nie ufamy
+ * (nie da się wysłać na dowolny adres spreparowanego „wyniku”). `page_url` tylko z tej domeny.
+ */
+function validateRoi(fields: Record<string, string>, request: Request): Record<string, string> | null {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(fields.inputs ?? "");
+  } catch {
+    return null;
+  }
+  const inputs = parseRoiInputs(parsed);
+  if (!inputs) return null;
+
+  const city = sanitizeCity(fields.investment_city ?? "").trim();
+  const results = calculateRoi(inputs);
+  const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "";
+  let pageUrl = "";
+  try {
+    const u = new URL(fields.page_url ?? "");
+    if (u.host === host) pageUrl = `${u.origin}${u.pathname}`;
+  } catch {
+    /* brak lub zły adres – pomijamy */
+  }
+
+  return {
+    email: fields.email.trim(),
+    consent: fields.consent,
+    investment_city: city,
+    page_url: pageUrl,
+    inputs: JSON.stringify({ investment_city: city, ...inputs }),
+    results: JSON.stringify(results),
+    results_text: JSON.stringify(formatRoiResults(results)),
+  };
 }
 
 /* ---------- Dostarczenie ---------- */
