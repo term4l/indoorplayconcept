@@ -54,8 +54,8 @@ export const mainNav: NavItem[] = [
 ];
 
 // Przycisk w nagłówku: od 24.11.2026 „IPC PLANNER 3D” zamiast „Umów konsultację inwestycyjną” (decyzja klienta);
-// prowadzi do podstrony Plannera pod adresem dawnej strony konsultacji.
+// prowadzi do podstrony Plannera (od 26.11.2026 pod /pl/zaprojektuj-wlasna-strefe-zabaw/; stare adresy przekierowują).
 export const consultationCta = {
   label: "IPC PLANNER 3D",
-  href: "/pl/konsultacja/",
+  href: "/pl/zaprojektuj-wlasna-strefe-zabaw/",
 };

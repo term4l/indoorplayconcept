@@ -214,16 +214,6 @@ export const pages = {
     article: {"headline": "Kolory w sali zabaw: jak dobrać światło i materiały bez przebodźcowania", "author": "admin", "authorId": "https://indoorplayconcept.com/pl/#/schema/person/3f6067ddfc89b8e2b19181aea889437c", "wordCount": 911, "articleSection": ["wewnętrzne place zabaw"], "publishedTime": "2026-07-13T10:00:43+00:00"},
     hreflang: {pl: "/pl/kolory-w-sali-zabaw-jak-dobrac-swiatlo-i-materialy-bez-przebodzcowania/", en: "/en/colours-in-an-indoor-playground-choosing-lighting-and-materials-without/", de: "/de/farben-im-indoor-spielplatz-licht-und-materialien-ohne-reizuberflutung/", nl: "/nl/kleuren-in-een-binnenspeeltuin-licht-en-materialen-kiezen-zonder/", fr: "/fr/couleurs-dans-une-aire-de-jeux-interieure-choisir-lumiere-et-materiaux/", es: "/es/colores-en-un-parque-infantil-interior-elegir-luz-y-materiales-sin/"},
   },
-  "konsultacja": {
-    path: "/pl/konsultacja/",
-    title: "Projektowanie sal zabaw 3D online | IPC Planner 3D",
-    description: "Zaprojektuj salę zabaw, park trampolin lub tor Ninja w IPC Planner 3D. Wprowadź wymiary hali, wybierz atrakcje i sprawdzaj ceny wyposażenia.",
-    breadcrumb: "IPC Planner 3D",
-    datePublished: "2026-11-24T12:00:00+00:00",
-    dateModified: "2026-11-24T12:00:00+00:00",
-    ogType: "website",
-    hreflang: {pl: "/pl/konsultacja/"},
-  },
   "kontakt": {
     path: "/pl/kontakt/",
     title: "Kontakt – Indoor Playground Concept producent wewnętrznych placów zabaw | IndoorPlayConcept",
@@ -616,6 +606,16 @@ export const pages = {
     readingTime: "6 minut",
     article: {"headline": "Współpraca ze szkołami i przedszkolami: jak wypełnić FEC w dni robocze", "author": "admin", "authorId": "https://indoorplayconcept.com/pl/#/schema/person/3f6067ddfc89b8e2b19181aea889437c", "wordCount": 1416, "articleSection": ["wewnętrzne place zabaw"], "publishedTime": "2026-07-27T10:00:00+00:00"},
     hreflang: {pl: "/pl/wspolpraca-ze-szkolami-i-przedszkolami-jak-wypelnic-fec-w-dni-robocze/", en: "/en/working-with-schools-and-nurseries-how-to-fill-your-fec-on-weekdays/", de: "/de/zusammenarbeit-mit-schulen-und-kindergarten-so-fullen-sie-ihr-fec-an/", nl: "/nl/samenwerken-met-scholen-en-kinderdagverblijven-zo-vul-je-je-fec-op/", fr: "/fr/travailler-avec-les-ecoles-et-creches-remplir-votre-fec-en-semaine/", es: "/es/colaboracion-con-escuelas-y-guarderias-como-llenar-tu-fec-entre-semana/"},
+  },
+  "zaprojektuj-wlasna-strefe-zabaw": {
+    path: "/pl/zaprojektuj-wlasna-strefe-zabaw/",
+    title: "Projektowanie sal zabaw 3D online | IPC Planner 3D",
+    description: "Zaprojektuj salę zabaw, park trampolin lub tor Ninja w IPC Planner 3D. Wprowadź wymiary hali, wybierz atrakcje i sprawdzaj ceny wyposażenia.",
+    breadcrumb: "IPC Planner 3D",
+    datePublished: "2026-11-24T12:00:00+00:00",
+    dateModified: "2026-11-24T12:00:00+00:00",
+    ogType: "website",
+    hreflang: {pl: "/pl/zaprojektuj-wlasna-strefe-zabaw/"},
   },
   "zarzadzanie-sala-zabaw-co-decyduje-o-wyniku-po-pierwszym-sezonie": {
     path: "/pl/zarzadzanie-sala-zabaw-co-decyduje-o-wyniku-po-pierwszym-sezonie/",

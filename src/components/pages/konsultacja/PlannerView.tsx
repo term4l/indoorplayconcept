@@ -6,7 +6,7 @@ import { LucideIcon, type LucideName } from "@/components/LucideIcon";
 import styles from "./Planner.module.css";
 
 /*
- * Podstrona IPC Planner 3D (/pl/konsultacja/) – port pliku Konsultacja.jsx od klienta (24.11.2026).
+ * Podstrona IPC Planner 3D (/pl/zaprojektuj-wlasna-strefe-zabaw/, do 26.11.2026 /pl/konsultacja/) – port pliku Konsultacja.jsx od klienta.
  * Tailwind → CSS modules, framer-motion (Reveal) pominięte, ikony Lucide z LucideIcon.tsx.
  * Zasoby z kodu klienta: film public/Start.mp4 i zdjęcie hero – jeśli ich nie ma, strona pokazuje zamienniki.
  */
