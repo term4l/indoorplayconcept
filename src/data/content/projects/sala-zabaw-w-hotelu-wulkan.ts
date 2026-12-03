@@ -57,7 +57,7 @@ export const salaZabawWHoteluWulkan: ProjectPageData = {
     ]
   },
   "gallery": {
-    "eyebrow": "ala Zabaw w Hotelu – Wulkan - wizualizacja projektu",
+    "eyebrow": "Sala Zabaw w Hotelu – Wulkan - wizualizacja projektu",
     "heading": "Galeria projektu Sala Zabaw w Hotelu – Wulkan",
     "intro": [
       [

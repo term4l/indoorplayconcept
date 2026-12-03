@@ -23,11 +23,25 @@ const TOC = [
 const ARTICLE_EXCERPT = "Praktyczny poradnik dla inwestorów i operatorów rodzinnych centrów rozrywki.";
 
 /** Nagłówek sekcji: h3 (nadtytuł) + h2 + opcjonalny wstęp – jak w oryginale. */
-function SectionHead({ eyebrow, heading, intro, align = "center" }: { eyebrow: string; heading: string; intro?: Paragraph[]; align?: "center" | "start" }) {
+function SectionHead({
+  eyebrow,
+  heading,
+  intro,
+  align = "center",
+  size,
+}: {
+  eyebrow: string;
+  heading: string;
+  intro?: Paragraph[];
+  align?: "center" | "start";
+  size?: "sm";
+}) {
   return (
     <div className={styles.sectionHead} data-align={align}>
       <h3 className={styles.eyebrow}>{eyebrow}</h3>
-      <h2 className={styles.sectionTitle}>{heading}</h2>
+      <h2 className={styles.sectionTitle} data-size={size}>
+        {heading}
+      </h2>
       {intro && intro.length > 0 && (
         <div className={styles.sectionIntro}>
           <RichText paragraphs={intro} />
@@ -121,7 +135,7 @@ export function ProjectLayout({ data }: { data: ProjectPageData }) {
 
       {/* Galeria */}
       <section id="galeria" className={styles.section}>
-        <SectionHead eyebrow={gallery.eyebrow} heading={gallery.heading} intro={gallery.intro} />
+        <SectionHead eyebrow={gallery.eyebrow} heading={gallery.heading} intro={gallery.intro} size="sm" />
         <ProjectGallery images={gallery.images} />
       </section>
 
