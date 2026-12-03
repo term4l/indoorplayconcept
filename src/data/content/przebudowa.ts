@@ -14,6 +14,8 @@ export const przebudowaContent: ServicePageContent = {
     kickerStyle: "plain",
     title: "Przebudowa i modernizacja Twojej sali zabaw",
     titleSize: 40,
+    titleSizeMobile: 25,
+    leadSizeMobile: 13,
     lead: "Zmodernizuj swoją strefę zabaw — wprowadzamy nowoczesne moduły, podnosimy bezpieczeństwo i zwiększamy atrakcyjność inwestycji.",
   },
   sections: [
@@ -24,6 +26,7 @@ export const przebudowaContent: ServicePageContent = {
         {
           type: "prose",
           size: 17,
+          sizeMobile: 13,
           paragraphs: [
             "Każda strefa zabaw z czasem ulega zużyciu — poszycia tracą kolor, materiały obiciowe się przecierają, a atrakcyjność poszczególnych modułów maleje wraz z pojawianiem się nowych, bardziej zaawansowanych rozwiązań na rynku. Dlatego co kilka lat warto zastanowić się nad jej modernizacją. Przebudowa nie musi oznaczać całkowitej zmiany — czasami wystarczy wymiana kilku kluczowych elementów, aby miejsce zyskało świeżość i przyciągnęło nowych gości. W świecie rozrywki dla dzieci trendy zmieniają się dynamicznie: pojawiają się technologie interaktywne, tory przeszkód inspirowane telewizyjnymi show, zjeżdżalnie tunelowe o nietypowych kształtach. Wprowadzenie takich elementów pozwala wyróżnić się na tle konkurencji i przedłużyć cykl życia istniejących instalacji.",
             "Przebudowa to także okazja do optymalizacji przestrzeni. Strefy zabaw często powstają w istniejących budynkach, gdzie powierzchnia jest ograniczona. Z czasem, gdy poznasz preferencje swoich gości i obserwujesz zachowanie dzieci, możesz zidentyfikować obszary, które generują tłok lub nie są w pełni wykorzystywane. Modernizując układ i łącząc moduły w nowe konfiguracje, zwiększasz przepustowość strefy, poprawiasz płynność poruszania się i tworzysz strefy tematyczne, które odpowiadają różnym grupom wiekowym. Dzięki temu rodzice łatwiej kontrolują zabawę swoich pociech, a dzieci spędzają czas aktywnie i bezpiecznie.",
@@ -41,6 +44,8 @@ export const przebudowaContent: ServicePageContent = {
           tone: "glass",
           iconSize: 35,
           descSize: 17,
+          titleSizeMobile: 14,
+          descSizeMobile: 13,
           items: [
             {
               icon: { name: "sparkles" },
@@ -86,6 +91,8 @@ export const przebudowaContent: ServicePageContent = {
           tone: "glass",
           iconSize: 35,
           descSize: 17,
+          titleSizeMobile: 14,
+          descSizeMobile: 13,
           items: [
             {
               icon: { name: "lightbulb", color: AMBER },
@@ -141,6 +148,7 @@ export const przebudowaContent: ServicePageContent = {
         { type: "heading", title: "Pakiety modernizacyjne" },
         {
           type: "prose",
+          sizeMobile: 13,
           paragraphs: [
             "Każdy projekt jest inny, dlatego oferujemy trzy pakiety modernizacji, które można dopasować do budżetu i oczekiwań. Wszystkie pakiety uwzględniają nadzór techniczny i zgodność z normami.",
           ],
@@ -150,6 +158,8 @@ export const przebudowaContent: ServicePageContent = {
           cols: 3,
           tone: "glass",
           titleSize: 19,
+          titleSizeMobile: 15,
+          descSizeMobile: 13,
           items: [
             {
               title: "Pakiet Odświeżenie",
@@ -170,9 +180,12 @@ export const przebudowaContent: ServicePageContent = {
     {
       divider: true,
       blocks: [
-        { type: "heading", title: "Najczęściej zadawane pytania " },
+        { type: "heading", title: "Najczęściej zadawane pytania ", sizeMobile: 20 },
         {
           type: "faq",
+          questionSize: 16,
+          questionColor: "#e5e7eb",
+          questionSizeMobile: 14,
           columns: [
             [
               {
@@ -265,11 +278,12 @@ export const przebudowaContent: ServicePageContent = {
     },
     {
       blocks: [
-        { type: "heading", title: "Skontaktuj się z nami ", align: "center" },
+        { type: "heading", title: "Skontaktuj się z nami ", align: "center", sizeMobile: 21 },
         {
           type: "prose",
           align: "center",
           size: 17,
+          sizeMobile: 13,
           paragraphs: [
             "Czy Twoja strefa zabaw potrzebuje odświeżenia? Niezależnie od tego, czy planujesz drobne zmiany, czy kompletną metamorfozę, chętnie doradzimy i przygotujemy indywidualną wycenę. Zaufaj naszemu doświadczeniu i przekonaj się, jak modernizacja może zwiększyć atrakcyjność Twojego obiektu.",
             [

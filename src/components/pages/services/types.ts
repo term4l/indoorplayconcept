@@ -28,7 +28,13 @@ export type HeroBlock = {
   kickerStyle: "label" | "labelBold" | "plain";
   title: string;
   titleSize: number;
+  /** Rozmiar tytułu na telefonie (domyślnie 30). */
+  titleSizeMobile?: number;
   lead: string;
+  /** Kolor leadu (domyślnie #d4d4d4); montaż ma w oryginale #e5e7eb. */
+  leadColor?: string;
+  /** Rozmiar leadu na telefonie (domyślnie 16). */
+  leadSizeMobile?: number;
 };
 
 export type HeadingBlock = {
@@ -36,6 +42,8 @@ export type HeadingBlock = {
   title: string;
   /** Rozmiar h2 w px na desktopie (domyślnie 32). */
   size?: number;
+  /** Rozmiar h2 na telefonie (domyślnie 25). */
+  sizeMobile?: number;
   /** Podtytuł – w oryginale również widget nagłówka (h2). */
   subtitle?: string;
   subtitleColor?: string;
@@ -68,6 +76,8 @@ export type CardItem = {
   tone?: CardTone;
   /** Karta na całą szerokość siatki (np. „Serwis awaryjny”). */
   wide?: boolean;
+  /** Kolor tytułu tej karty, gdy inny niż w bloku. */
+  titleColor?: string;
 };
 
 export type CardsBlock = {
@@ -78,7 +88,11 @@ export type CardsBlock = {
   iconSize?: number;
   titleSize?: number;
   titleWeight?: number;
+  titleColor?: string;
+  /** Rozmiary na telefonie (domyślnie jak na desktopie). */
+  titleSizeMobile?: number;
   descSize?: number;
+  descSizeMobile?: number;
   descColor?: string;
   items: CardItem[];
 };
@@ -92,6 +106,8 @@ export type ProseBlock = {
   type: "prose";
   paragraphs: Rich[];
   size?: number;
+  /** Rozmiar na telefonie (domyślnie jak na desktopie). */
+  sizeMobile?: number;
   color?: string;
   align?: "left" | "center";
   /** Wąska kolumna (570px) jak w blokach CTA. */
@@ -103,7 +119,15 @@ export type ProseBlock = {
 export type FaqItem = { question: string; answer: Rich };
 
 /** `plain` – tytuły pytań bez przyciemnionego tła (montaż); domyślnie tło rgba(33,33,33,.27) jak na serwisie i przebudowie. */
-export type FaqBlock = { type: "faq"; columns: FaqItem[][]; plain?: boolean };
+export type FaqBlock = {
+  type: "faq";
+  columns: FaqItem[][];
+  plain?: boolean;
+  /** Rozmiar i kolor pytań (oryginał: montaż 19 px #e5e7eb, serwis 18 px #d4d4d4, przebudowa 16 px #e5e7eb; telefon 13/14/14). */
+  questionSize?: number;
+  questionColor?: string;
+  questionSizeMobile?: number;
+};
 
 export type NumberedBlock = { type: "numbered"; items: Rich[] };
 

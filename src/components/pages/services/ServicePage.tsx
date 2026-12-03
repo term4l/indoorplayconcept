@@ -43,7 +43,17 @@ function Hero({ hero }: { hero: HeroBlock }) {
   const Kicker = hero.h1 === "kicker" ? "h1" : "p";
   const Title = hero.h1 === "title" ? "h1" : "h2";
   return (
-    <section className={styles.hero} style={{ "--title-size": px(hero.titleSize) } as Vars}>
+    <section
+      className={styles.hero}
+      style={
+        {
+          "--title-size": px(hero.titleSize),
+          "--title-size-mobile": px(hero.titleSizeMobile),
+          "--lead-color": hero.leadColor,
+          "--lead-size-mobile": px(hero.leadSizeMobile),
+        } as Vars
+      }
+    >
       <Image src={hero.image} alt="" fill priority sizes="100vw" className={styles.heroImage} style={{ objectPosition: hero.imagePosition }} />
       <Kicker className={styles.kicker} data-style={hero.kickerStyle}>
         {hero.kicker}
@@ -70,7 +80,7 @@ function LinkButton({ link, className }: { link: LinkItem; className?: string })
 function Heading({ block }: { block: HeadingBlock }) {
   return (
     <div className={styles.heading} data-align={block.align ?? "left"}>
-      <h2 className={styles.h2} style={{ "--size": px(block.size) } as Vars}>
+      <h2 className={styles.h2} style={{ "--size": px(block.size), "--size-mobile": px(block.sizeMobile) } as Vars}>
         {block.title}
       </h2>
       {block.subtitle && (
@@ -118,7 +128,9 @@ function Card({ item, tone }: { item: CardItem; tone: CardsBlock["tone"] }) {
       <div className={styles.iconBox}>
         {item.icon && <ServiceIcon name={item.icon.name} color={item.icon.color} className={styles.boxIcon} />}
         <div className={styles.iconBoxContent}>
-          <h3 className={styles.cardTitle}>{item.title}</h3>
+          <h3 className={styles.cardTitle} style={{ color: item.titleColor }}>
+            {item.title}
+          </h3>
           {item.text && (
             <p className={styles.cardText}>
               <RichText value={item.text} />
@@ -160,7 +172,10 @@ function Cards({ block }: { block: CardsBlock }) {
     "--icon-size": px(block.iconSize),
     "--title-size": px(block.titleSize),
     "--title-weight": block.titleWeight,
+    "--title-color": block.titleColor,
+    "--title-size-mobile": px(block.titleSizeMobile),
     "--desc-size": px(block.descSize),
+    "--desc-size-mobile": px(block.descSizeMobile),
     "--desc-color": block.descColor,
   };
   return (
@@ -186,7 +201,7 @@ function ListCards({ block }: { block: ListCardsBlock }) {
 }
 
 function Prose({ block }: { block: ProseBlock }) {
-  const vars: Vars = { "--size": px(block.size), "--color": block.color };
+  const vars: Vars = { "--size": px(block.size), "--size-mobile": px(block.sizeMobile), "--color": block.color };
   if (block.as === "h2") {
     // Oryginał: jeden widget nagłówka z akapitami rozdzielonymi <br><br>.
     return (
@@ -227,7 +242,17 @@ function ToggleIcons() {
 
 function Faq({ block }: { block: FaqBlock }) {
   return (
-    <div className={styles.faq} data-plain={block.plain || undefined}>
+    <div
+      className={styles.faq}
+      data-plain={block.plain || undefined}
+      style={
+        {
+          "--q-size": px(block.questionSize),
+          "--q-color": block.questionColor,
+          "--q-size-mobile": px(block.questionSizeMobile),
+        } as Vars
+      }
+    >
       {block.columns.map((column, i) => (
         <div key={i} className={styles.faqColumn}>
           {column.map((item) => (

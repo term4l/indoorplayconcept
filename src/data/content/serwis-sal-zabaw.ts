@@ -13,6 +13,8 @@ export const serwisContent: ServicePageContent = {
     kickerStyle: "labelBold",
     title: "Serwis i przeglądy Soft Play",
     titleSize: 32,
+    titleSizeMobile: 25,
+    leadSizeMobile: 13,
     lead: "Serwis sal zabaw zapewnia ciągłość działania Twojej strefy zabaw: szybka reakcja, zgodność z EN 1176/1177 i pełna dokumentacja serwisowa.",
   },
   sections: [
@@ -22,6 +24,8 @@ export const serwisContent: ServicePageContent = {
         { type: "heading", title: "Serwis to zabezpieczenie Twojej inwestycji" },
         {
           type: "cards",
+          titleSizeMobile: 14,
+          descSizeMobile: 13,
           cols: 3,
           tone: "glass",
           items: [
@@ -49,6 +53,9 @@ export const serwisContent: ServicePageContent = {
         { type: "heading", title: "Zakres naszych usług serwisowych" },
         {
           type: "cards",
+          titleColor: "#d4d4d4",
+          titleSizeMobile: 14,
+          descSizeMobile: 13,
           cols: 2,
           tone: "glass",
           items: [
@@ -82,6 +89,7 @@ export const serwisContent: ServicePageContent = {
               text: "Reagujemy zwykle w ≤ 120h, a w przypadkach krytycznych możliwa interwencja do 24h. Minimalizujemy przestoje i działamy na terenie całej Unii Europejskiej.",
               tone: "info",
               wide: true,
+              titleColor: "#e5e7eb",
             },
           ],
         },
@@ -92,12 +100,15 @@ export const serwisContent: ServicePageContent = {
         { type: "heading", title: "Standard obsługi" },
         {
           type: "prose",
+          sizeMobile: 14,
           paragraphs: [
             "Każde zgłoszenie serwisowe klasyfikujemy według priorytetu – dzięki temu możesz liczyć na przewidywalny czas reakcji i naprawy.",
           ],
         },
         {
           type: "cards",
+          titleSizeMobile: 14,
+          descSizeMobile: 13,
           cols: 3,
           tone: "glass",
           items: [
@@ -141,6 +152,8 @@ export const serwisContent: ServicePageContent = {
         { type: "heading", title: "Dlaczego właściciele wybierają serwis IPC " },
         {
           type: "cards",
+          titleSizeMobile: 14,
+          descSizeMobile: 13,
           cols: 3,
           tone: "glass",
           items: [
@@ -169,6 +182,7 @@ export const serwisContent: ServicePageContent = {
           cols: 3,
           tone: "blue",
           titleSize: 22,
+          titleSizeMobile: 17,
           items: [
             {
               title: "Basic",
@@ -202,6 +216,7 @@ export const serwisContent: ServicePageContent = {
           iconSize: 35,
           titleSize: 16,
           titleWeight: 400,
+          titleSizeMobile: 13,
           items: [
             { icon: { name: "wrenchSmall", color: "#0ea5e9" }, title: "Widzisz luźne mocowania, przetarcia lub zużyte siatki." },
             { icon: { name: "shield", color: "#34d399" }, title: "Elementy tracą kolor, napięcie lub sprężystość." },
@@ -221,6 +236,7 @@ export const serwisContent: ServicePageContent = {
         { type: "heading", title: "FAQ — najczęstsze pytania " },
         {
           type: "prose",
+          sizeMobile: 13,
           color: "var(--c-soft)",
           paragraphs: [
             "Zebraliśmy najważniejsze informacje o serwisach sal zabaw, które pomogą Ci lepiej zaplanować przegląd i serwis konstrukcji. Nasz zespół dba o bezpieczeństwo, wygodę i spokój właściciela obiektu.",
@@ -228,6 +244,8 @@ export const serwisContent: ServicePageContent = {
         },
         {
           type: "faq",
+          questionSize: 18,
+          questionSizeMobile: 14,
           columns: [
             [
               {

@@ -13,13 +13,15 @@ export const montazContent: ServicePageContent = {
     kickerStyle: "label",
     title: "Montaż systemu wewnętrznego placu zabaw",
     titleSize: 45,
+    leadColor: "#e5e7eb",
+    leadSizeMobile: 14,
     lead: "Montaż sal zabaw to etap, w którym koncepcja staje się rzeczywistością. Zapewniamy precyzyjny montaż, pełną dokumentację i odbiór bez stresu. Zadbamy o wszystko.",
   },
   sections: [
     {
       divider: true,
       blocks: [
-        { type: "heading", title: "Nasze atuty montażowe" },
+        { type: "heading", title: "Nasze atuty montażowe", sizeMobile: 23 },
         {
           type: "stats",
           items: [
@@ -33,9 +35,11 @@ export const montazContent: ServicePageContent = {
     {
       divider: true,
       blocks: [
-        { type: "heading", title: "Dlaczego wybrać IPC? " },
+        { type: "heading", title: "Dlaczego wybrać IPC? ", sizeMobile: 23 },
         {
           type: "cards",
+          titleSizeMobile: 15,
+          descSizeMobile: 14,
           cols: 3,
           tone: "solid",
           descColor: "var(--c-soft)",
@@ -63,6 +67,8 @@ export const montazContent: ServicePageContent = {
           tone: "solid",
           iconSize: 24,
           titleSize: 21,
+          titleSizeMobile: 20,
+          descSizeMobile: 14,
           items: [
             {
               icon: { name: "compass" },
@@ -88,6 +94,8 @@ export const montazContent: ServicePageContent = {
           tone: "solid",
           iconSize: 24,
           titleSize: 21,
+          titleSizeMobile: 20,
+          descSizeMobile: 14,
           items: [
             {
               icon: { name: "fileCheckSolid", color: WHITE },
@@ -117,6 +125,8 @@ export const montazContent: ServicePageContent = {
           tone: "plain",
           iconSize: 24,
           titleSize: 21,
+          titleSizeMobile: 18,
+          descSizeMobile: 12,
           items: [
             {
               icon: { name: "clipboardList", color: BLUE },
@@ -189,6 +199,7 @@ export const montazContent: ServicePageContent = {
           type: "prose",
           as: "h2",
           size: 17,
+          sizeMobile: 15,
           paragraphs: [
             "Każdy montaż realizujemy z poszanowaniem zasad bezpieczeństwa i dobrych praktyk obowiązujących w kraju, w którym pracujemy. Niezależnie od miejsca — zawsze działamy odpowiedzialnie wobec ludzi, przestrzeni i czasu.",
             "Dbamy o komfort i regenerację naszej ekipy, bo wiemy, że wypoczęty zespół to precyzja, uważność i mniejsza wypadkowość. Każdy dzień pracy planowany jest tak, by utrzymać tempo bez presji i kompromisów jakościowych.",
@@ -198,6 +209,7 @@ export const montazContent: ServicePageContent = {
         },
         {
           type: "prose",
+          sizeMobile: 15,
           color: "var(--c-soft)",
           paragraphs: [
             [
@@ -212,10 +224,13 @@ export const montazContent: ServicePageContent = {
     {
       divider: true,
       blocks: [
-        { type: "heading", title: "Najczęstsze pytania o montaż sal zabaw" },
+        { type: "heading", title: "Najczęstsze pytania o montaż sal zabaw", sizeMobile: 23 },
         {
           type: "faq",
           plain: true,
+          questionSize: 19,
+          questionColor: "#e5e7eb",
+          questionSizeMobile: 13,
           columns: [
             [
               {
@@ -279,6 +294,7 @@ export const montazContent: ServicePageContent = {
         { type: "heading", title: "Nie znalazłeś odpowiedzi na swoje pytania dotyczące montażu? ", align: "center" },
         {
           type: "prose",
+          sizeMobile: 14,
           align: "center",
           narrow: true,
           paragraphs: [
