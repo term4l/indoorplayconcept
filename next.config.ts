@@ -3,14 +3,9 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // WordPress URL-e kończą się "/", zachowujemy je 1:1, żeby nie zgubić pozycji w Google.
   trailingSlash: true,
+  // Od 3.12.2026 wszystkie zdjęcia leżą w public/images/ (paczka klienta) – bez zdalnych hostów (WordPress, Google Drive).
   images: {
     formats: ["image/avif", "image/webp"],
-    remotePatterns: [
-      { protocol: "https", hostname: "indoorplayconcept.com", pathname: "/wp-content/**" },
-      // Wizualizacje „przed / po” z Google Drive klienta (case study na stronie głównej); Drive przekierowuje na lh3.
-      { protocol: "https", hostname: "drive.google.com", pathname: "/thumbnail" },
-      { protocol: "https", hostname: "lh3.googleusercontent.com", pathname: "/d/**" },
-    ],
   },
   async redirects() {
     return [
