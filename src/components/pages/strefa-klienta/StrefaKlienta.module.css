@@ -9,7 +9,8 @@
 }
 
 .card {
-  width: 40%;
+  width: 100%;
+  max-width: 456px;
   padding: 30px;
   background: #21212142;
   border: 2px solid #21212142;
@@ -18,7 +19,7 @@
 
 .title {
   margin: 0 0 20px;
-  font: 600 25px/1.2 var(--font-albert), sans-serif;
+  font: 600 25px/1 var(--font-albert), sans-serif;
   color: var(--c-text);
   text-align: center;
 }
@@ -56,8 +57,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font: 400 15px/1.5 var(--font-albert), sans-serif;
-  color: var(--c-text);
+  font: 400 13.6px/1 var(--font-albert), sans-serif;
+  color: #7a7a7a;
   cursor: pointer;
 }
 
@@ -70,7 +71,8 @@
 
 .button {
   align-self: flex-start;
-  padding: 5px 15px;
+  height: 40px;
+  padding: 0 15px;
   font: 500 15px/1.5 var(--font-albert), sans-serif;
   color: var(--c-surface);
   background: var(--c-text);
@@ -88,8 +90,8 @@
 
 .lost {
   align-self: flex-start;
-  font: 400 15px/1.5 var(--font-albert), sans-serif;
-  color: var(--c-text);
+  font: 400 13.6px/1.5 var(--font-albert), sans-serif;
+  color: #7a7a7a;
   transition: color 0.2s;
 }
 
