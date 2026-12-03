@@ -269,15 +269,19 @@
     min-height: 50vh;
     padding: 24px 15px;
   }
+  .kicker {
+    font-size: 11px;
+  }
   .h1 {
-    font-size: 32px;
-    line-height: 1.1;
+    font-size: 25px;
+    line-height: 1;
   }
   .lead {
     max-width: none;
+    font-size: 13px;
   }
   .h2 {
-    font-size: 26px;
+    font-size: 25px;
   }
   .intro {
     padding: 8px 0;
