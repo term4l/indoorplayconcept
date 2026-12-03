@@ -1,6 +1,6 @@
 // Treści strony /pl/media/ – przeniesione 1:1 z WordPressa (Elementor, post 513).
 
-export const heroImage = "https://indoorplayconcept.com/wp-content/uploads/2025/12/Media-Press-Kit.webp";
+export const heroImage = "/images/media/hero.webp";
 
 export const historyParagraphs = [
   "Początki Indoor Play Concept to historia młodego, niepewnego siebie Polaka, który w 2007 roku wyjechał do Holandii w poszukiwaniu pracy. Wówczas wewnętrzne place zabaw w Polsce dopiero raczkowały – nie był to jeszcze znany kierunek rozwoju. W tamtym czasie trafił do holenderskiej firmy zajmującej się ich produkcją i montażem. To właśnie tam zdobył pierwsze doświadczenia, odkrywając w sobie pasję do montażu – moment, w którym z pustego budynku powstaje miejsce pełne kolorów i emocji. Efekt „wow” i uśmiech ludzi po zakończonej pracy stały się jego największą motywacją.",
@@ -44,16 +44,17 @@ export const factSheet: { label: string; value: string }[] = [
   { label: "Kontakt", value: "media@indoorplayconcept.com | +48 663 960 969" },
 ];
 
-const PRESS_KIT_ZIP = "https://indoorplayconcept.com/wp-content/uploads/2025/12/Logo-znaki-20251217T164705Z-3-001.zip";
+// Logotypy i księga znaku z paczki klienta (3.12.2026) – pliki w public/dokumenty/, ZIP spakowany z tych samych plików.
+const PRESS_KIT_ZIP = "/dokumenty/Indoor-Play-Concept-logo-znaki.zip";
 
 export const pressKitUrl = PRESS_KIT_ZIP;
 
 export const downloads: { title: string; href: string; pdf?: boolean }[] = [
-  { title: "Logo (poziome) - .SVG", href: PRESS_KIT_ZIP },
-  { title: "Logo (stosu) - .SVG", href: PRESS_KIT_ZIP },
+  { title: "Logo (poziome) - .SVG", href: "/dokumenty/Indoor-Play-Concept-Logo-poziome.svg" },
+  { title: "Logo (stosu) - .SVG", href: "/dokumenty/Indoor-Play-Concept-Logo-pionowe.svg" },
   {
     title: "Księga znaku - .PDF",
-    href: "https://indoorplayconcept.com/wp-content/uploads/2025/12/Indoor-Play-Concept-Brand-Guidelines.pdf",
+    href: "/dokumenty/Indoor-Play-Concept-Ksiega-Znaku.pdf",
     pdf: true,
   },
 ];
@@ -63,14 +64,14 @@ export const spokespeople = [
     name: "Rafał Nowicki",
     role: "CEO/Strategy",
     description: "Specjalizacja: rozwój FEC, ROI i przepływ ruchu. W branży rozrywki rodzinnej od 2007 r.",
-    image: "https://indoorplayconcept.com/wp-content/uploads/elementor/thumbs/Rafal-Nowicki-1-rgar2nqe3rldsamvbemnu3lapn3c4pxxbhd5ueuqo8.webp",
+    image: "/images/media/rafal-nowicki.webp",
     alt: "Rafał Nowicki (1)",
   },
   {
     name: "Justyna Nowicka",
     role: "Brand Manager",
     description: "Odpowiada za strategię marki, relacje PR i kierunki komunikacji.",
-    image: "https://indoorplayconcept.com/wp-content/uploads/elementor/thumbs/Justyna-Nowicka-rgar29mt9922y57clqj9ap5dsv0tx9dy9jkvn9fn9k.webp",
+    image: "/images/media/justyna-nowicka.webp",
     alt: "Justyna Nowicka",
   },
 ];
