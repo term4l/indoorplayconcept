@@ -14,7 +14,7 @@ export const salaZabawPinkowoWRestauracji: ProjectPageData = {
   ],
   "heroImage": "/images/sale-zabaw-projekty-3d/ps-pa017.webp",
   "code": "PS-PA017",
-  "dims": "20.7×4.9×4 m",
+  "dims": "20.74×4.88×4 m",
   "description": {
     "heading": "Opis projektu – Sala Zabaw „Pinkowo” w Restauracji",
     "codeText": "Kod projektu: PS-PA017",

@@ -14,7 +14,7 @@ export const tematycznaSalaZabawZamek: ProjectPageData = {
   ],
   "heroImage": "/images/sale-zabaw-projekty-3d/pd-pa001.webp",
   "code": "PD-PA001",
-  "dims": "9.8×4.9×6 m",
+  "dims": "9.76×4.88×6 m",
   "description": {
     "heading": "Tematyczna Sala Zabaw – Zamek",
     "codeText": "Kod projektu: PD-PA001",

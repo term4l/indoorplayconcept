@@ -18,7 +18,7 @@ export const kidsAreaWewnetrznyPlacZabawWRestauracji: ProjectPageData = {
   ],
   "heroImage": "/images/sale-zabaw-projekty-3d/ps-pa001.webp",
   "code": "PS-PA001",
-  "dims": "9.8×9.8×5 m",
+  "dims": "9.76×9.76×5 m",
   "description": {
     "heading": "Opis projektu Kids Area",
     "codeText": "Kod projektu: PS-PA001",

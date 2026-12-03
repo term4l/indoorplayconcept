@@ -14,7 +14,7 @@ export const wewnetrznyPlacZabawWKregielni: ProjectPageData = {
   ],
   "heroImage": "/images/sale-zabaw-projekty-3d/ps-pa002.webp",
   "code": "PS-PA002",
-  "dims": "8.5×4.9×4 m",
+  "dims": "8.54×4.88×4 m",
   "description": {
     "heading": "Opis projektu Wewnętrzny plac zabaw w kręgieln",
     "codeText": "Kod projektu: PM-PA011",

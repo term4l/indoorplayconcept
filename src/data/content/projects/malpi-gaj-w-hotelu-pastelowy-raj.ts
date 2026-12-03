@@ -14,7 +14,7 @@ export const malpiGajWHoteluPastelowyRaj: ProjectPageData = {
   ],
   "heroImage": "/images/sale-zabaw-projekty-3d/pm-pa011.webp",
   "code": "PM-PA011",
-  "dims": "4.9×3.6×2.5 m",
+  "dims": "4.88×3.66×2.5 m",
   "description": {
     "heading": "Opis projektu Małpi Gaj w Hotelu – Pastelowy Raj",
     "codeText": "Kod projektu: PM-PA011",

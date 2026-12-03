@@ -12,7 +12,7 @@ export const wewnetrznyPlacZabawWHotelu: ProjectPageData = {
   ],
   "heroImage": "/images/sale-zabaw-projekty-3d/pm-pa001.webp",
   "code": "PM-PA001",
-  "dims": "6.1×8.5×3 m",
+  "dims": "6.1×8.54×3 m",
   "description": {
     "heading": "Wewnętrzny plac zabaw w hotelu",
     "codeText": "Kod projektu: PM-PA001",

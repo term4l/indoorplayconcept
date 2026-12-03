@@ -14,7 +14,7 @@ export const malpiGajPodwodnySwiatWSilowni: ProjectPageData = {
   ],
   "heroImage": "/images/sale-zabaw-projekty-3d/pm-pa007.webp",
   "code": "PM-PA007",
-  "dims": "7.3×3.6×3.5 m",
+  "dims": "7.32×3.66×3.5 m",
   "description": {
     "heading": "Opis projektu Małpi gaj w siłowni",
     "codeText": "Kod projektu: PM-PA007",

@@ -23,7 +23,7 @@ export const wewnetrzneSaleZabaw: ProjectPageData = {
   ],
   "heroImage": "/images/sale-zabaw-projekty-3d/pd-pa003.webp",
   "code": "PD-PA003",
-  "dims": "17.1×17.1×6 m",
+  "dims": "17.08×17.08×6 m",
   "description": {
     "heading": "Opis projektu",
     "codeText": "Kod projektu: PD-PA003",

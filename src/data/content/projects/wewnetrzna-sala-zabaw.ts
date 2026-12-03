@@ -11,7 +11,7 @@ export const wewnetrznaSalaZabaw: ProjectPageData = {
   ],
   "heroImage": "/images/sale-zabaw-projekty-3d/pd-pa002.webp",
   "code": "PD-PA002",
-  "dims": "19.5×12.2×6.5 m",
+  "dims": "19.52×12.2×6.5 m",
   "description": {
     "heading": "Wewnętrzna Sala Zabaw opis projektu",
     "codeText": "Kod projektu: PD-PA002",

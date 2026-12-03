@@ -14,7 +14,7 @@ export const wewnetrznyPlacZabawWRestauracjiPotworek: ProjectPageData = {
   ],
   "heroImage": "/images/sale-zabaw-projekty-3d/ps-pa007.webp",
   "code": "PS-PA007",
-  "dims": "13.5×7.3×6 m",
+  "dims": "13.42×7.32×6 m",
   "description": {
     "heading": "Opis projektu Wewnętrzny plac zabaw w restauracji – Potworek",
     "codeText": "Kod projektu: PS-PA007",

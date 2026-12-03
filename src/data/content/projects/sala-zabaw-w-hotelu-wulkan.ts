@@ -14,7 +14,7 @@ export const salaZabawWHoteluWulkan: ProjectPageData = {
   ],
   "heroImage": "/images/sale-zabaw-projekty-3d/ps-pa004.webp",
   "code": "PS-PA004",
-  "dims": "9.8×11×5 m",
+  "dims": "9.76×10.98×5 m",
   "description": {
     "heading": "Opis projektu Sala Zabaw w Hotelu – Wulkan",
     "codeText": "Kod projektu: PS-PA004",
