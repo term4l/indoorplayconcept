@@ -3,10 +3,9 @@
 import { posts } from "@/data/magazine";
 import { projects as projects3d, type Project } from "@/data/content/sale-zabaw-projekty-3d";
 
-const WP = "https://indoorplayconcept.com/wp-content/uploads";
 
-export const heroImage = `${WP}/2025/12/Hero-scaled.webp`;
-export const heroVideo = `${WP}/2025/12/Animacja-Hero.mp4`;
+export const heroImage = "/images/home/hero.webp";
+export const heroVideo = "/video/animacja-hero.mp4";
 
 /* ---------- Projekty (wtyczka IPC Projects w trybie slider) ---------- */
 
@@ -16,11 +15,11 @@ const extraProjects: Project[] = [
     id: "3530",
     title: "Małpi gaj w siłowni",
     code: "PM-PA007",
-    image: `${WP}/2026/02/PM-PA007-1024x576.webp`,
+    image: "/images/sale-zabaw-projekty-3d/pm-pa007.webp",
     category: "soft-play",
     description:
       "Małpi gaj w siłowni – Podwodny Świat to kompaktowa strefa zabaw dla młodszych oraz starszych dzieci zaprojektowana specjalnie do przestrzeni klubów fitness i siłowni. Rozwiązanie umożliwia rodzicom komfortowy trening, zapewniając…",
-    price: "15 667,00 €",
+    price: "15 677,00 €",
     length: 7.3,
     width: 3.6,
     height: 3.5,
@@ -32,7 +31,7 @@ const extraProjects: Project[] = [
     id: "3500",
     title: "Małpi Gaj w restauracji",
     code: "PM-PA004",
-    image: `${WP}/2026/02/PM-PA004-1024x576.webp`,
+    image: "/images/sale-zabaw-projekty-3d/pm-pa004.webp",
     category: "soft-play",
     description:
       "Małpi Gaj Dziecięcy Świat ten przykładowy projekt, który zaproponowaliśmy idealnie wpisuje się do zastosowaniu jako Małpi Gaj w restauracji. Co przekłada się na świadomy wzrost odwiedzających rodzin z dziećmi.",
@@ -48,7 +47,7 @@ const extraProjects: Project[] = [
     id: "3513",
     title: "Małpi gaj w kręgielni",
     code: "PM-PA005",
-    image: `${WP}/2026/02/PM-PA005-1024x576.webp`,
+    image: "/images/sale-zabaw-projekty-3d/pm-pa005.webp",
     category: "soft-play",
     description:
       "Małpi gaj w kręgielni to poziomowa konstrukcja z miękkim wykończeniem zaprojektowana z myślą o kręgielniach i obiektach rozrywki, w których najmłodsze dzieci potrzebują bezpiecznej i angażującej strefy zabawy w czasie…",
@@ -64,7 +63,7 @@ const extraProjects: Project[] = [
     id: "3333",
     title: "Wewnętrzny plac zabaw w hotelu",
     code: "PM-PA001",
-    image: `${WP}/2026/02/PM-PA001-1024x576.webp`,
+    image: "/images/sale-zabaw-projekty-3d/pm-pa001.webp",
     category: "soft-play",
     description:
       "Wewnętrzny plac zabaw w hotelu to kolorowa, wielopoziomowa przestrzeń zabaw zaprojektowana jako osobne pomieszczenie hotelowe, przeznaczone dla dzieci w różnym wieku. Projekt łączy strefę z rozbudowaną konstrukcją zabawową, zapewniając aktywną…",
@@ -106,9 +105,9 @@ export const homeProjects: Project[] = HOME_PROJECT_CODES.map((code) => byCode.g
 export type ArrangementScale = "s" | "m" | "xl";
 
 export const arrangementImages: Record<ArrangementScale, string> = {
-  s: `${WP}/2025/12/Small-Areas.webp`,
-  m: `${WP}/2025/12/Medium-Areas.webp`,
-  xl: `${WP}/2025/12/Big-Areas.webp`,
+  s: "/images/home/aranzacja-s.webp",
+  m: "/images/home/aranzacja-m.webp",
+  xl: "/images/home/aranzacja-xl.webp",
 };
 
 /* ---------- Proces współpracy ---------- */
@@ -208,28 +207,28 @@ export const testimonials: { quote: string; author: string }[] = [
 /* ---------- Play Magazine (6 najnowszych wpisów, pełnowymiarowe miniatury) ---------- */
 
 const magazineImages: Record<string, { src: string; width: number; height: number }> = {
-  "wspolpraca-ze-szkolami-i-przedszkolami-jak-wypelnic-fec-w-dni-robocze": { src: `${WP}/2025/12/Soft-Play.webp`, width: 1600, height: 1200 },
+  "wspolpraca-ze-szkolami-i-przedszkolami-jak-wypelnic-fec-w-dni-robocze": { src: "/images/play-magazine/soft-play.webp", width: 1600, height: 1200 },
   "zarzadzanie-sala-zabaw-co-decyduje-o-wyniku-po-pierwszym-sezonie": {
-    src: `${WP}/2025/12/Indoor-Play-Concept-Team.webp`,
+    src: "/images/play-magazine/zespol-indoor-play-concept.webp",
     width: 1709,
     height: 961,
   },
   "serwis-sali-zabaw-procedura-materialy-i-dokumentacja-bezpiecznego": {
-    src: `${WP}/2025/12/Indoor-Playgrounds-Service.webp`,
+    src: "/images/serwis-sal-zabaw/hero.webp",
     width: 1920,
     height: 1080,
   },
   "modernizacja-sali-zabaw-kiedy-dodawac-atrakcje-tematyczne-i": {
-    src: `${WP}/2025/12/Soft-Play-Modernization.webp`,
+    src: "/images/przebudowa/hero.webp",
     width: 1920,
     height: 1080,
   },
   "marketing-sali-zabaw-plan-dzialan-od-koncepcji-do-regularnych-powrotow": {
-    src: `${WP}/2025/12/photo-1522199755839-a2bacb67c546.avif`,
+    src: "/images/play-magazine/marketing-sali-zabaw.avif",
     width: 2400,
     height: 1597,
   },
-  "lokalizacja-fec-jak-ocenic-rynek-i-budynek-przed-podpisaniem-umowy": { src: `${WP}/2025/12/3D-Designs.webp`, width: 2560, height: 1440 },
+  "lokalizacja-fec-jak-ocenic-rynek-i-budynek-przed-podpisaniem-umowy": { src: "/images/sale-zabaw-projekty-3d/hero.webp", width: 2560, height: 1440 },
 };
 
 export const magazinePosts = posts.slice(0, 6).map((p) => ({
