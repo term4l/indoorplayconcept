@@ -30,7 +30,7 @@
 
 .kicker {
   margin: 0;
-  font: 400 13px/1.2 var(--font-albert), sans-serif;
+  font: 400 13px/1 var(--font-albert), sans-serif;
   letter-spacing: 4.9px;
   text-transform: uppercase;
   color: var(--c-soft);
@@ -38,7 +38,7 @@
 
 .h1 {
   margin: 0;
-  font: 600 45px/1.2 var(--font-albert), sans-serif;
+  font: 600 45px/1 var(--font-albert), sans-serif;
   color: var(--c-text);
 }
 
@@ -106,7 +106,7 @@
 
 .accordionBody {
   padding: 10px;
-  font: 400 16px/1.6 var(--font-albert), sans-serif;
+  font: 400 16px/1.5 var(--font-albert), sans-serif;
   color: var(--c-soft);
 }
 
@@ -211,12 +211,12 @@
   gap: 20px;
   width: min(100% - 20px, var(--container));
   margin: 30px auto 0;
-  padding: 10px 10px 60px;
+  padding: 10px 0 60px;
 }
 
 .contactTitle {
   margin: 0;
-  font: 600 34px/1.2 var(--font-albert), sans-serif;
+  font: 600 34px/1 var(--font-albert), sans-serif;
   text-align: center;
   color: #fff;
 }

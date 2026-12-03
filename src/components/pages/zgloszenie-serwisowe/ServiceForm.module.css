@@ -70,7 +70,7 @@ form.form {
   align-items: center;
   gap: 8px;
   margin: 0 0 12px;
-  font: 600 16px/1.5 var(--font-albert), sans-serif;
+  font: 600 16px/1.2 var(--font-albert), sans-serif;
   color: #fff;
 }
 
@@ -83,7 +83,7 @@ form.form {
 .field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 8px;
   min-width: 0;
 }
 
@@ -96,7 +96,7 @@ form.form {
   align-items: center;
   gap: 4px;
   font-size: 14px;
-  line-height: 20px;
+  line-height: 1;
   color: #a3a3a3;
 }
 
