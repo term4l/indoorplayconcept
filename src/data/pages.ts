@@ -239,6 +239,19 @@ export const pages = {
     article: {"headline": "Lokalizacja FEC: jak ocenić rynek i budynek przed podpisaniem umowy", "author": "admin", "authorId": "https://indoorplayconcept.com/pl/#/schema/person/3f6067ddfc89b8e2b19181aea889437c", "wordCount": 1725, "articleSection": ["wewnętrzne place zabaw"], "publishedTime": "2026-07-17T10:00:43+00:00"},
     hreflang: {pl: "/pl/lokalizacja-fec-jak-ocenic-rynek-i-budynek-przed-podpisaniem-umowy/", en: "/en/fec-location-how-to-assess-the-market-and-building-before-signing-a/", de: "/de/fec-standort-markt-und-gebaude-vor-vertragsabschluss-richtig-bewerten/", nl: "/nl/fec-locatie-de-markt-en-het-gebouw-beoordelen-voordat-je-tekent/", fr: "/fr/emplacement-dun-fec-evaluer-le-marche-et-le-batiment-avant-de-signer/", es: "/es/ubicacion-de-un-fec-como-evaluar-el-mercado-y-el-edificio-antes-de/"},
   },
+  "malpi-gaj-dzieciecy-swiat-w-restauracji": {
+    path: "/pl/malpi-gaj-dzieciecy-swiat-w-restauracji/",
+    title: "Małpi Gaj Dziecięcy Świat w restauracji - IndoorPlayConcept",
+    // Oryginał nie miał meta description (Yoast) – opis z wstępu strony.
+    description: "Małpi Gaj w restauracji – Dziecięcy Świat: zamknięta strefa soft play dla dzieci od 3 lat, która wydłuża pobyt rodzin i nie zakłóca pracy lokalu.",
+    breadcrumb: "Małpi Gaj Dziecięcy Świat w restauracji",
+    datePublished: "2026-02-04T20:10:29+00:00",
+    dateModified: "2026-02-04T21:17:10+00:00",
+    ogImage: "/images/sale-zabaw-projekty-3d/pm-pa004.webp",
+    primaryImage: "/images/sale-zabaw-projekty-3d/pm-pa004.webp",
+    readingTime: "3 minuty",
+    hreflang: {pl: "/pl/malpi-gaj-dzieciecy-swiat-w-restauracji/", en: "/en/soft-play-area-childrens-world-in-a-restaurant/", de: "/de/softplay-bereich-kinderwelt-in-einem-restaurant-2/", nl: "/nl/softplay-zone-kinderwereld-in-een-restaurant/", fr: "/fr/aire-de-jeux-soft-play-monde-des-enfants-dans-un-restaurant/", es: "/es/area-de-soft-play-mundo-infantil-en-un-restaurante/"},
+  },
   "malpi-gaj-podwodny-swiat-w-silowni": {
     path: "/pl/malpi-gaj-podwodny-swiat-w-silowni/",
     title: "Małpi gaj Podwodny Świat w siłowni - IndoorPlayConcept",
@@ -262,6 +275,19 @@ export const pages = {
     primaryImage: "/images/sale-zabaw-projekty-3d/pm-pa011.webp",
     readingTime: "3 minuty",
     hreflang: {pl: "/pl/malpi-gaj-w-hotelu-pastelowy-raj/", en: "/en/childrens-indoor-playground-in-a-hotel-pastel-paradise/", de: "/de/softplay-im-hotel-pastellparadies/", nl: "/nl/softplay-in-een-hotel-pastelparadijs/", fr: "/fr/aire-de-jeux-soft-play-a-lhotel-paradis-pastel/", es: "/es/zona-de-soft-play-en-hotel-paraiso-pastel/"},
+  },
+  "malpi-gaj-w-kregielni-niebieska-zabawa": {
+    path: "/pl/malpi-gaj-w-kregielni-niebieska-zabawa/",
+    title: "Małpi gaj w kręgielni – Niebieska Zabawa - IndoorPlayConcept",
+    // Oryginał nie miał meta description (Yoast) – opis z wstępu strony.
+    description: "Małpi gaj w kręgielni – Niebieska Zabawa: wielopoziomowa strefa soft play dla dzieci od 3 lat, zgodna z EN 1176/1177, modułowa i łatwa w adaptacji.",
+    breadcrumb: "Małpi gaj w kręgielni – Niebieska Zabawa",
+    datePublished: "2026-02-04T20:32:36+00:00",
+    dateModified: "2026-02-06T18:58:28+00:00",
+    ogImage: "/images/sale-zabaw-projekty-3d/pm-pa005.webp",
+    primaryImage: "/images/sale-zabaw-projekty-3d/pm-pa005.webp",
+    readingTime: "3 minuty",
+    hreflang: {pl: "/pl/malpi-gaj-w-kregielni-niebieska-zabawa/", en: "/en/childrens-indoor-playground-in-a-bowling-alley-blue-fun/", de: "/de/indoor-spielplatz-in-einer-bowlingbahn-blauer-spielspass/", nl: "/nl/indoor-speeltuin-in-een-bowlingcentrum-blauwe-pret/", fr: "/fr/aire-de-jeux-interieure-dans-un-bowling-plaisir-bleu/", es: "/es/parque-infantil-interior-en-una-bolera-diversion-azul/"},
   },
   "mapa-strony": {
     path: "/pl/mapa-strony/",

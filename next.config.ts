@@ -32,14 +32,10 @@ const nextConfig: NextConfig = {
         ["/strefa-klienta/", "/pl/strefa-klienta/"],
       ].map(([source, destination]) => ({ source, destination, permanent: true })),
       // Adresy ze starej sitemapy WP, których nowa strona nie ma (sklep WooCommerce, archiwa) – 3.12.2026.
-      // Dwa produkty bez własnej podstrony PL otwierają się jako podgląd na stronie głównej (#ipc-project-ID);
-      // gdy dostaną pełny opis, te wpisy można usunąć.
       ...[
         ["/pl/produkt/malpi-gaj-w-silowni/", "/pl/malpi-gaj-podwodny-swiat-w-silowni/"],
-        ["/pl/produkt/malpi-gaj-w-restauracji/", "/pl/#ipc-project-3500"],
-        ["/pl/malpi-gaj-dzieciecy-swiat-w-restauracji/", "/pl/#ipc-project-3500"],
-        ["/pl/produkt/malpi-gaj-w-kregielni/", "/pl/#ipc-project-3513"],
-        ["/pl/malpi-gaj-w-kregielni-niebieska-zabawa/", "/pl/#ipc-project-3513"],
+        ["/pl/produkt/malpi-gaj-w-restauracji/", "/pl/malpi-gaj-dzieciecy-swiat-w-restauracji/"],
+        ["/pl/produkt/malpi-gaj-w-kregielni/", "/pl/malpi-gaj-w-kregielni-niebieska-zabawa/"],
         ["/pl/produkt/", "/pl/sale-zabaw-projekty-3d/"],
         ["/pl/shop/", "/pl/sale-zabaw-projekty-3d/"],
         ["/pl/projekt-soft-play/", "/pl/sale-zabaw-projekty-3d/"],
