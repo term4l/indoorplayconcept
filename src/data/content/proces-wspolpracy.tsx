@@ -48,39 +48,39 @@ export type Path = {
 export const COOPERATION_PDF_BY_ROUTE: Partial<Record<PathId, Record<BudgetChoiceId, Record<string, string>>>> = {
   building: {
     estimate: {
-      planner: "/dokumenty/IPC_Wspolpraca_building_estimate_planner.pdf",
-      "paid-design": "/dokumenty/IPC_Wspolpraca_building_estimate_paid-design.pdf",
+      planner: "/dokumenty/IPC_Collaboration_building_estimate_planner.pdf",
+      "paid-design": "/dokumenty/IPC_Collaboration_building_estimate_paid-design.pdf",
     },
     defined: {
-      planner: "/dokumenty/IPC_Wspolpraca_building_defined_planner.pdf",
-      "design-agreement": "/dokumenty/IPC_Wspolpraca_building_defined_design-agreement.pdf",
-      video: "/dokumenty/IPC_Wspolpraca_building_defined_video.pdf",
-      "site-paid": "/dokumenty/IPC_Wspolpraca_building_defined_site-paid.pdf",
+      planner: "/dokumenty/IPC_Collaboration_building_defined_planner.pdf",
+      "design-agreement": "/dokumenty/IPC_Collaboration_building_defined_design-agreement.pdf",
+      video: "/dokumenty/IPC_Collaboration_building_defined_video.pdf",
+      "site-paid": "/dokumenty/IPC_Collaboration_building_defined_site-paid.pdf",
     },
   },
   "no-building": {
     estimate: {
-      planner: "/dokumenty/IPC_Wspolpraca_no-building_estimate_planner.pdf",
-      "paid-design": "/dokumenty/IPC_Wspolpraca_no-building_estimate_paid-design.pdf",
+      planner: "/dokumenty/IPC_Collaboration_no-building_estimate_planner.pdf",
+      "paid-design": "/dokumenty/IPC_Collaboration_no-building_estimate_paid-design.pdf",
     },
     defined: {
-      planner: "/dokumenty/IPC_Wspolpraca_no-building_defined_planner.pdf",
-      "paid-design": "/dokumenty/IPC_Wspolpraca_no-building_defined_paid-design.pdf",
-      video: "/dokumenty/IPC_Wspolpraca_no-building_defined_video.pdf",
+      planner: "/dokumenty/IPC_Collaboration_no-building_defined_planner.pdf",
+      "paid-design": "/dokumenty/IPC_Collaboration_no-building_defined_paid-design.pdf",
+      video: "/dokumenty/IPC_Collaboration_no-building_defined_video.pdf",
     },
   },
   modernization: {
     estimate: {
-      planner: "/dokumenty/IPC_Wspolpraca_modernization_estimate_planner.pdf",
-      "paid-design": "/dokumenty/IPC_Wspolpraca_modernization_estimate_paid-design.pdf",
-      "site-paid": "/dokumenty/IPC_Wspolpraca_modernization_estimate_site-paid.pdf",
+      planner: "/dokumenty/IPC_Collaboration_modernization_estimate_planner.pdf",
+      "paid-design": "/dokumenty/IPC_Collaboration_modernization_estimate_paid-design.pdf",
+      "site-paid": "/dokumenty/IPC_Collaboration_modernization_estimate_site-paid.pdf",
     },
     defined: {
-      planner: "/dokumenty/IPC_Wspolpraca_modernization_defined_planner.pdf",
-      "paid-design": "/dokumenty/IPC_Wspolpraca_modernization_defined_paid-design.pdf",
-      video: "/dokumenty/IPC_Wspolpraca_modernization_defined_video.pdf",
-      "site-opportunity": "/dokumenty/IPC_Wspolpraca_modernization_defined_site-opportunity.pdf",
-      "site-paid": "/dokumenty/IPC_Wspolpraca_modernization_defined_site-paid.pdf",
+      planner: "/dokumenty/IPC_Collaboration_modernization_defined_planner.pdf",
+      "paid-design": "/dokumenty/IPC_Collaboration_modernization_defined_paid-design.pdf",
+      video: "/dokumenty/IPC_Collaboration_modernization_defined_video.pdf",
+      "site-opportunity": "/dokumenty/IPC_Collaboration_modernization_defined_site-opportunity.pdf",
+      "site-paid": "/dokumenty/IPC_Collaboration_modernization_defined_site-paid.pdf",
     },
   },
 };
