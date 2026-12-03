@@ -5,7 +5,7 @@ import { ReadMore } from "../kalkulator-roi/ReadMore";
 import { ProjectsCatalog } from "./ProjectsCatalog";
 import styles from "./Projekty3d.module.css";
 
-const HERO_IMAGE = "https://indoorplayconcept.com/wp-content/uploads/2025/12/3D-Designs.webp";
+const HERO_IMAGE = "/images/sale-zabaw-projekty-3d/hero.webp";
 
 function Description() {
   return (

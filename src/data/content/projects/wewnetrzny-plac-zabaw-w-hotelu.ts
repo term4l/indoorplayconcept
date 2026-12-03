@@ -10,7 +10,7 @@ export const wewnetrznyPlacZabawWHotelu: ProjectPageData = {
       "Wewnętrzny plac zabaw w hotelu to kolorowa, wielopoziomowa przestrzeń zabaw zaprojektowana jako osobne pomieszczenie hotelowe, przeznaczone dla dzieci w różnym wieku. Projekt łączy strefę z rozbudowaną konstrukcją zabawową, zapewniając aktywną zabawę, integrację oraz efektywne wykorzystanie przestrzeni wewnętrznej hotelu."
     ]
   ],
-  "heroImage": "https://indoorplayconcept.com/wp-content/uploads/2026/02/PM-PA001-2.webp",
+  "heroImage": "/images/sale-zabaw-projekty-3d/pm-pa001.webp",
   "code": "PM-PA001",
   "dims": "6.1×8.5×3 m",
   "description": {
@@ -54,10 +54,10 @@ export const wewnetrznyPlacZabawWHotelu: ProjectPageData = {
     ],
     "images": [
       {
-        "src": "https://indoorplayconcept.com/wp-content/uploads/2026/02/PM-PA001-2-768x432.webp",
-        "full": "https://indoorplayconcept.com/wp-content/uploads/2026/02/PM-PA001-2.webp",
-        "width": 768,
-        "height": 432,
+        "src": "/images/sale-zabaw-projekty-3d/pm-pa001.webp",
+        "full": "/images/sale-zabaw-projekty-3d/pm-pa001.webp",
+        "width": 1920,
+        "height": 1080,
         "alt": "Wizualizacja 3D projektu Wewnętrzny plac zabaw w hotelu – Magiczna Arena"
       }
     ]

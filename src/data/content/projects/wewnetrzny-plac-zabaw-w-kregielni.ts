@@ -12,9 +12,9 @@ export const wewnetrznyPlacZabawWKregielni: ProjectPageData = {
       "to dynamiczna, wielopoziomowa strefa zabaw zaprojektowana jako osobne pomieszczenie lub wydzielona strefa w obiektach bowlingowych. Projekt umożliwia dzieciom aktywną, bezpieczną zabawę podczas gry dorosłych, turniejów ligowych i imprez rodzinnych, zwiększając atrakcyjność kręgielni dla rodzin z dziećmi."
     ]
   ],
-  "heroImage": "https://indoorplayconcept.com/wp-content/uploads/2026/02/PS-PA002.webp",
+  "heroImage": "/images/sale-zabaw-projekty-3d/ps-pa002.webp",
   "code": "PS-PA002",
-  "dims": "8.5×4.8×4 m",
+  "dims": "8.5×4.9×4 m",
   "description": {
     "heading": "Opis projektu Wewnętrzny plac zabaw w kręgieln",
     "codeText": "Kod projektu: PM-PA011",
@@ -72,10 +72,10 @@ export const wewnetrznyPlacZabawWKregielni: ProjectPageData = {
     ],
     "images": [
       {
-        "src": "https://indoorplayconcept.com/wp-content/uploads/2026/02/PS-PA002-768x432.webp",
-        "full": "https://indoorplayconcept.com/wp-content/uploads/2026/02/PS-PA002.webp",
-        "width": 768,
-        "height": 432,
+        "src": "/images/sale-zabaw-projekty-3d/ps-pa002.webp",
+        "full": "/images/sale-zabaw-projekty-3d/ps-pa002.webp",
+        "width": 1920,
+        "height": 1080,
         "alt": "Wizualizacja 3D projektu Wewnętrzny plac zabaw w kręgielni"
       }
     ]

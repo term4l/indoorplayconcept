@@ -12,7 +12,7 @@ export const malpiGajWHoteluPastelowyRaj: ProjectPageData = {
       " to całoroczny, kompaktowy projekt mieszczący się w miejscu ustronnym, zaprojektowany z myślą o hotelach rodzinnych, które chcą zapewnić najmłodszym gościom bezpieczną, spokojną i sensoryczną przestrzeń do pierwszej aktywnej zabawy. Dobrze zaprojektowany małpi gaj pełni jednocześnie funkcję „magnesu” dla rodzin z dziecmi."
     ]
   ],
-  "heroImage": "https://indoorplayconcept.com/wp-content/uploads/2026/02/PM-PA011.webp",
+  "heroImage": "/images/sale-zabaw-projekty-3d/pm-pa011.webp",
   "code": "PM-PA011",
   "dims": "4.9×3.6×2.5 m",
   "description": {
@@ -74,10 +74,10 @@ export const malpiGajWHoteluPastelowyRaj: ProjectPageData = {
     ],
     "images": [
       {
-        "src": "https://indoorplayconcept.com/wp-content/uploads/2026/02/PM-PA011-768x432.webp",
-        "full": "https://indoorplayconcept.com/wp-content/uploads/2026/02/PM-PA011.webp",
-        "width": 768,
-        "height": 432,
+        "src": "/images/sale-zabaw-projekty-3d/pm-pa011.webp",
+        "full": "/images/sale-zabaw-projekty-3d/pm-pa011.webp",
+        "width": 1920,
+        "height": 1080,
         "alt": "Wizualizacja 3D projektu Małpi Gaj w Hotelu – Pastelowy Raj"
       }
     ]

@@ -16,7 +16,7 @@ export const kidsAreaWewnetrznyPlacZabawWRestauracji: ProjectPageData = {
       ", zapewniając dzieciom bezpieczną i atrakcyjną przestrzeń zabawy podczas przyjęć okolicznościowych, wesel oraz codziennej obsługi stolikowej."
     ]
   ],
-  "heroImage": "https://indoorplayconcept.com/wp-content/uploads/2026/02/PS-PA001.webp",
+  "heroImage": "/images/sale-zabaw-projekty-3d/ps-pa001.webp",
   "code": "PS-PA001",
   "dims": "9.8×9.8×5 m",
   "description": {
@@ -80,10 +80,10 @@ export const kidsAreaWewnetrznyPlacZabawWRestauracji: ProjectPageData = {
     ],
     "images": [
       {
-        "src": "https://indoorplayconcept.com/wp-content/uploads/2026/02/PS-PA001-768x432.webp",
-        "full": "https://indoorplayconcept.com/wp-content/uploads/2026/02/PS-PA001.webp",
-        "width": 768,
-        "height": 432,
+        "src": "/images/sale-zabaw-projekty-3d/ps-pa001.webp",
+        "full": "/images/sale-zabaw-projekty-3d/ps-pa001.webp",
+        "width": 1920,
+        "height": 1080,
         "alt": "Wizualizacja 3D projektu Kids Area – wewnętrzny plac zabaw w restauracji"
       }
     ]

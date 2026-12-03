@@ -12,9 +12,9 @@ export const tematycznaSalaZabawZamek: ProjectPageData = {
       " to ciekawy projekt wewnętrznej sali zabaw zaprojektowany z myślą o dużych obiektach komercyjnych, które chcą stworzyć silną, rozpoznawalną atrakcję dla rodzin z dziećmi. Motyw zamku, wielopoziomowa konstrukcja i imponująca skala bezpośrednio przekładają się na dłuższy czas pobytu klientów, większą liczbę odwiedzin oraz realny wzrost wartości całego obiektu."
     ]
   ],
-  "heroImage": "https://indoorplayconcept.com/wp-content/uploads/2026/02/PD-PA001.webp",
+  "heroImage": "/images/sale-zabaw-projekty-3d/pd-pa001.webp",
   "code": "PD-PA001",
-  "dims": "19.5×12.2×6.5 m",
+  "dims": "9.8×4.9×6 m",
   "description": {
     "heading": "Tematyczna Sala Zabaw – Zamek",
     "codeText": "Kod projektu: PD-PA001",
@@ -77,10 +77,10 @@ export const tematycznaSalaZabawZamek: ProjectPageData = {
     ],
     "images": [
       {
-        "src": "https://indoorplayconcept.com/wp-content/uploads/2026/02/PD-PA001-768x432.webp",
-        "full": "https://indoorplayconcept.com/wp-content/uploads/2026/02/PD-PA001.webp",
-        "width": 768,
-        "height": 432,
+        "src": "/images/sale-zabaw-projekty-3d/pd-pa001.webp",
+        "full": "/images/sale-zabaw-projekty-3d/pd-pa001.webp",
+        "width": 1920,
+        "height": 1080,
         "alt": "Wizualizacja 3D projektu Tematyczna Sala Zabaw – Zamek"
       }
     ]
@@ -93,7 +93,7 @@ export const tematycznaSalaZabawZamek: ProjectPageData = {
         "Projekt wykonany w technologii soft play, na stabilnej konstrukcji ramowej przystosowanej do intensywnej eksploatacji komercyjnej. Zastosowane materiały charakteryzują się wysoką trwałością, odpornością na zużycie oraz łatwością utrzymania w czystości, co ma bezpośredni wpływ na koszty operacyjne."
       ],
       [
-        "Wysokość konstrukcji 6,50 m pozwala w pełni wykorzystać kubaturę obiektu i zwiększyć powierzchnię zabawy bez powiększania footprintu, co jest szczególnie istotne w dużych halach i parkach rozrywki."
+        "Wysokość konstrukcji 6,00 m pozwala w pełni wykorzystać kubaturę obiektu i zwiększyć powierzchnię zabawy bez powiększania footprintu, co jest szczególnie istotne w dużych halach i parkach rozrywki."
       ]
     ]
   },

@@ -12,7 +12,7 @@ export const salaZabawPinkowoWRestauracji: ProjectPageData = {
       " to rozbudowana, mocno różowa strefa zabaw dla dzieci od 4. roku życia, zaprojektowana jako wydzielone pomieszczenie w obiektach gastronomicznych. Projekt łączy wielopoziomową konstrukcję, elementy sensoryczne oraz bezpieczne rozwiązania soft play, zapewniając dzieciom atrakcyjną zabawę podczas pobytu rodziców przy stolikach."
     ]
   ],
-  "heroImage": "https://indoorplayconcept.com/wp-content/uploads/2026/02/PS-PA017.webp",
+  "heroImage": "/images/sale-zabaw-projekty-3d/ps-pa017.webp",
   "code": "PS-PA017",
   "dims": "20.7×4.9×4 m",
   "description": {
@@ -70,10 +70,10 @@ export const salaZabawPinkowoWRestauracji: ProjectPageData = {
     ],
     "images": [
       {
-        "src": "https://indoorplayconcept.com/wp-content/uploads/2026/02/PS-PA017-768x432.webp",
-        "full": "https://indoorplayconcept.com/wp-content/uploads/2026/02/PS-PA017.webp",
-        "width": 768,
-        "height": 432,
+        "src": "/images/sale-zabaw-projekty-3d/ps-pa017.webp",
+        "full": "/images/sale-zabaw-projekty-3d/ps-pa017.webp",
+        "width": 1920,
+        "height": 1080,
         "alt": "Wizualizacja 3D projektu Sala Zabaw „Pinkowo” w Restauracji"
       }
     ]

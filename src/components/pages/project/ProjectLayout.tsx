@@ -42,7 +42,7 @@ function ArticleCard({ post }: { post: Post }) {
   return (
     <article className={styles.post} role="listitem">
       <AppLink href={href} className={styles.postThumb} tabIndex={-1}>
-        <Image src={post.image.src} alt="" width={post.image.width} height={post.image.height} sizes="(max-width: 767px) 100vw, (max-width: 1024px) 50vw, 360px" />
+        <Image src={post.image.src} alt="" width={post.image.width} height={post.image.height} sizes="(max-width: 767px) 100vw, (max-width: 1024px) 50vw, 30vw" />
       </AppLink>
       <div className={styles.postText}>
         <h3 className={styles.postTitle}>

@@ -12,7 +12,7 @@ export const salaZabawWHoteluWulkan: ProjectPageData = {
       " to efektowny, tematyczny projekt zaprojektowany jako osobne pomieszczenie w obiektach hotelowych. Konstrukcja idealnie sprawdza się w hotelach rodzinnych, resortach oraz obiektach wypoczynkowych, gdzie strefa zabaw dla dzieci może być prowadzona samodzielnie lub koordynowana przez animatorów. Projekt oferuje wielopoziomową zabawę, dynamiczne zjeżdżalnie i intensywną aktywność ruchową w bezpiecznym, kontrolowanym środowisku."
     ]
   ],
-  "heroImage": "https://indoorplayconcept.com/wp-content/uploads/2026/02/PS-PA004.webp",
+  "heroImage": "/images/sale-zabaw-projekty-3d/ps-pa004.webp",
   "code": "PS-PA004",
   "dims": "9.8×11×5 m",
   "description": {
@@ -70,10 +70,10 @@ export const salaZabawWHoteluWulkan: ProjectPageData = {
     ],
     "images": [
       {
-        "src": "https://indoorplayconcept.com/wp-content/uploads/2026/02/PS-PA004-768x432.webp",
-        "full": "https://indoorplayconcept.com/wp-content/uploads/2026/02/PS-PA004.webp",
-        "width": 768,
-        "height": 432,
+        "src": "/images/sale-zabaw-projekty-3d/ps-pa004.webp",
+        "full": "/images/sale-zabaw-projekty-3d/ps-pa004.webp",
+        "width": 1920,
+        "height": 1080,
         "alt": "Wizualizacja 3D projektu Sala Zabaw w Hotelu – Wulkan"
       }
     ]
