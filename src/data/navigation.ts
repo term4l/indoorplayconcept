@@ -9,19 +9,9 @@ export type NavItem = NavLink & {
   isLanguageSwitcher?: boolean;
 };
 
-export type Language = NavLink & {
-  code: "pl" | "en" | "de" | "nl" | "fr" | "es";
-  ogLocale: string;
-};
-
-export const languages: Language[] = [
-  { code: "pl", label: "Polski", href: "/pl/play-magazine/", lang: "pl-PL", ogLocale: "pl_PL" },
-  { code: "en", label: "English", href: "/en/play-magazine-3/", lang: "en-GB", ogLocale: "en_GB" },
-  { code: "de", label: "Deutsch", href: "/de/play-magazine-2/", lang: "de-DE", ogLocale: "de_DE" },
-  { code: "nl", label: "Nederlands", href: "/nl/play-magazine-4/", lang: "nl-NL", ogLocale: "nl_NL" },
-  { code: "fr", label: "Français", href: "/fr/play-magazine-5/", lang: "fr-FR", ogLocale: "fr_FR" },
-  { code: "es", label: "Español", href: "/es/play-magazine-6/", lang: "es-ES", ogLocale: "es_ES" },
-];
+// Lista języków (kody, etykiety, lang/ogLocale) jest wspólna dla wszystkich wersji – src/lib/locale.ts.
+export { languages, type Language } from "@/lib/locale";
+import { languages } from "@/lib/locale";
 
 export const currentLanguage = languages[0];
 

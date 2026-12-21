@@ -4,11 +4,12 @@ import { AppLink as Link } from "./AppLink";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { NavItem } from "@/data/navigation";
+import type { UiStrings } from "@/data/i18n/types";
 import { localizeLanguageSwitcher } from "@/lib/i18n";
 import { Icon } from "./Icons";
 import styles from "./Header.module.css";
 
-export function DesktopNav({ items }: { items: NavItem[] }) {
+export function DesktopNav({ items, labels }: { items: NavItem[]; labels: UiStrings["nav"] }) {
   const pathname = usePathname();
   const navItems = localizeLanguageSwitcher(items, pathname);
   const [open, setOpen] = useState<number | null>(null);
@@ -37,7 +38,7 @@ export function DesktopNav({ items }: { items: NavItem[] }) {
   }, [open]);
 
   return (
-    <nav ref={navRef} aria-label="Menu" className={styles.desktopNav}>
+    <nav ref={navRef} aria-label={labels.menuLabel} className={styles.desktopNav}>
       <ul className={styles.menu}>
         {navItems.map((item, i) => {
           if (!item.children) {

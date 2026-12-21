@@ -1,10 +1,10 @@
 import Image from "next/image";
 import { Disclosure } from "@/components/Disclosure";
 import { Button } from "@/components/ui";
-import { faqColumns, faqIntro, type FaqEntry } from "@/data/content/faq";
+import type { FaqEntry } from "@/data/content/faq";
+import { getSite } from "@/data/i18n";
+import { DEFAULT_LANG, type Lang } from "@/lib/locale";
 import styles from "./Faq.module.css";
-
-const HERO_IMAGE = "/images/faq/hero.webp";
 
 // Ikony plus/minus z Font Awesome – te same, co w akordeonie Elementora.
 const PLUS = "M416 208H272V64c0-17.67-14.33-32-32-32h-32c-17.67 0-32 14.33-32 32v144H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h144v144c0 17.67 14.33 32 32 32h32c17.67 0 32-14.33 32-32V304h144c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z";
@@ -35,21 +35,25 @@ function FaqItem({ question, answer }: FaqEntry) {
   );
 }
 
-export function FaqView() {
+/** FAQ w języku `lang`: pytania z getSite(lang).faq, hero i nagłówek z faqView, przycisk z ui.faq.askMore. */
+export function FaqView({ lang = DEFAULT_LANG }: { lang?: Lang }) {
+  const site = getSite(lang);
+  const { faq: content, faqView: view } = site;
+  if (!content || !view) return null;
+  const { faqColumns, faqIntro } = content;
+  const contactHref = site.pages.kontakt?.path;
+
   return (
     <>
       <section className={styles.hero}>
-        <Image src={HERO_IMAGE} alt="" fill priority sizes="100vw" className={styles.heroImage} />
-        <p className={styles.kicker}>FAQ dla inwestorów</p>
-        <h1 className={styles.h1}>Jak zaplanować nową strefę zabaw?</h1>
-        <p className={styles.lead}>
-          Zebraliśmy odpowiedzi na pytania, które pojawiają się najczęściej przed startem inwestycji — od koncepcji i projektu po odbiory,
-          dokumenty i uruchomienie obiektu.
-        </p>
+        <Image src={view.hero.image} alt="" fill priority sizes="100vw" className={styles.heroImage} />
+        <p className={styles.kicker}>{view.hero.kicker}</p>
+        <h1 className={styles.h1}>{view.hero.title}</h1>
+        <p className={styles.lead}>{view.hero.lead}</p>
       </section>
 
       <section className={styles.container}>
-        <h2 className={styles.h2}>FAQ — pytania, które dostajemy najczęściej</h2>
+        <h2 className={styles.h2}>{view.heading}</h2>
         <div className={styles.intro}>
           {faqIntro.map((p) => (
             <p key={p}>{p}</p>
@@ -67,9 +71,11 @@ export function FaqView() {
             </div>
           ))}
         </div>
-        <div className={styles.cta}>
-          <Button href="/pl/kontakt/">Masz inne pytanie? Porozmawiajmy</Button>
-        </div>
+        {contactHref && (
+          <div className={styles.cta}>
+            <Button href={contactHref}>{site.ui.faq.askMore}</Button>
+          </div>
+        )}
       </section>
     </>
   );

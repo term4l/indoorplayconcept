@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
 import { calculateRoi, formatRoiResults, parseRoiInputs, sanitizeCity } from "@/components/pages/kalkulator-roi/calc";
-import { EMAIL_MAX_LENGTH, EMAIL_RE, forms, isFormId } from "@/lib/forms";
+import { formsView as plFormsView } from "@/data/content/forms-view";
+import { availableLangs, getSite } from "@/data/i18n";
+import { EMAIL_MAX_LENGTH, EMAIL_RE, forms, isFormId, type FormErrorCode, type FormId } from "@/lib/forms";
+import { DEFAULT_LANG, isLang, type Lang } from "@/lib/locale";
 
 /*
  * Odbiór formularzy (zgłoszenie serwisowe, dostawcy, media, zapytanie o projekt 3D, e-mail z kalkulatora ROI).
@@ -13,6 +16,10 @@ import { EMAIL_MAX_LENGTH, EMAIL_RE, forms, isFormId } from "@/lib/forms";
  * - kalkulator ROI: tylko znane pola, liczby w zakresach z ROI_LIMITS, wynik liczony na serwerze,
  * - zgłoszenie idzie do FORMS_WEBHOOK_URL jako JSON z załącznikami w base64 i podpisem HMAC (FORMS_WEBHOOK_SECRET),
  * - w logach nie ma treści zgłoszeń.
+ *
+ * Wersje językowe: formularz wysyła pole `lang` (sprawdzane listą z src/lib/locale.ts; nieznany język = PL). Decyduje
+ * o temacie maila (`subject` z getSite(lang).formsView) i formatowaniu wyniku kalkulatora ROI. Błędy mają polski tekst
+ * (`error`) i stały kod (`code`, lista w src/lib/forms.ts) – komponent pokazuje tekst w języku strony po kodzie.
  */
 
 export const runtime = "nodejs";
@@ -35,6 +42,19 @@ const RATE_GLOBAL = { limit: 60, windowMs: 60 * 1000 };
 type Params = { params: Promise<{ form: string }> };
 
 const json = (body: object, status = 200) => NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
+
+/** Odpowiedź błędu: polski tekst + stały kod (+ parametry szablonu, np. limit załączników). */
+const fail = (code: FormErrorCode, status: number, params?: Record<string, string | number>) =>
+  json({ error: params ? plFormsView.errors[code].replace(/\{(\w+)\}/g, (_, k: string) => String(params[k] ?? `{${k}}`)) : plFormsView.errors[code], code, ...(params && { params }) }, status);
+
+/** Język zgłoszenia: z pola `lang`, tylko spośród dostępnych wersji; inaczej PL. */
+function requestLang(data: FormData): Lang {
+  const raw = String(data.get("lang") ?? "").toLowerCase();
+  return isLang(raw) && availableLangs().includes(raw) ? raw : DEFAULT_LANG;
+}
+
+/** Tematy maili w języku zgłoszenia (brak modułu w danym języku → PL). */
+const subjectFor = (form: FormId, lang: Lang) => (getSite(lang).formsView ?? plFormsView).subjects[form];
 
 /* ---------- Limit zgłoszeń (w pamięci instancji) ---------- */
 
@@ -72,19 +92,19 @@ function sameOrigin(request: Request) {
 
 export async function POST(request: Request, { params }: Params) {
   const { form } = await params;
-  if (!isFormId(form)) return json({ error: "Nieznany formularz." }, 404);
-  if (!sameOrigin(request)) return json({ error: "Niedozwolone źródło żądania." }, 403);
+  if (!isFormId(form)) return fail("unknown_form", 404);
+  if (!sameOrigin(request)) return fail("bad_origin", 403);
 
   const ip = clientIp(request);
   if (rateLimited("global", RATE_GLOBAL) || rateLimited(`ip:${ip}`, RATE_PER_IP)) {
-    return json({ error: "Zbyt wiele zgłoszeń. Spróbuj ponownie za kilka minut lub zadzwoń do nas." }, 429);
+    return fail("rate_limited", 429);
   }
 
   let data: FormData;
   try {
     data = await request.formData();
   } catch {
-    return json({ error: "Nieprawidłowe dane formularza." }, 400);
+    return fail("bad_request", 400);
   }
 
   // Honeypot wypełniony albo formularz wysłany natychmiast po otwarciu = bot. Odpowiadamy sukcesem, żeby nie podpowiadać.
@@ -93,12 +113,13 @@ export async function POST(request: Request, { params }: Params) {
     return json({ ok: true });
   }
 
+  const lang = requestLang(data);
   const config = forms[form];
   const missing = [...config.required, "consent"].filter((k) => !String(data.get(k) ?? "").trim());
-  if (missing.length) return json({ error: "Uzupełnij wymagane pola." }, 422);
+  if (missing.length) return fail("missing_fields", 422);
 
   const email = String(data.get("email") ?? "").trim();
-  if (email && (email.length > EMAIL_MAX_LENGTH || !EMAIL_RE.test(email))) return json({ error: "Podaj poprawny adres e-mail." }, 422);
+  if (email && (email.length > EMAIL_MAX_LENGTH || !EMAIL_RE.test(email))) return fail("invalid_email", 422);
 
   let fields: Record<string, string> = {};
   const files: SubmissionFile[] = [];
@@ -106,20 +127,20 @@ export async function POST(request: Request, { params }: Params) {
   let totalText = 0;
   let fieldCount = 0;
   for (const [key, value] of data.entries()) {
-    if (key === "website" || key === "ts") continue;
-    if (++fieldCount > MAX_FIELDS) return json({ error: "Zbyt wiele pól." }, 422);
+    if (key === "website" || key === "ts" || key === "lang") continue;
+    if (++fieldCount > MAX_FIELDS) return fail("too_many_fields", 422);
     if (typeof value === "string") {
       if (value.length > MAX_FIELD_LENGTH || (totalText += value.length) > MAX_TOTAL_TEXT) {
-        return json({ error: "Zbyt długa treść pola." }, 422);
+        return fail("field_too_long", 422);
       }
       fields[key] = fields[key] ? `${fields[key]}, ${value}` : value;
       continue;
     }
     if (value.size === 0) continue;
-    if (files.length >= MAX_FILES) return json({ error: `Maksymalnie ${MAX_FILES} załączników.` }, 422);
-    if (!ALLOWED_FILE_TYPES.test(value.type)) return json({ error: "Dozwolone są tylko zdjęcia i filmy." }, 415);
+    if (files.length >= MAX_FILES) return fail("too_many_files", 422, { max: MAX_FILES });
+    if (!ALLOWED_FILE_TYPES.test(value.type)) return fail("bad_file_type", 415);
     if (value.size > MAX_FILE_SIZE || (totalFiles += value.size) > MAX_TOTAL_FILES_SIZE) {
-      return json({ error: "Załączniki są za duże (łącznie maks. 4 MB). Większe pliki prześlij mailem lub przez WhatsApp." }, 413);
+      return fail("files_too_large", 413);
     }
     files.push({
       field: key,
@@ -131,16 +152,16 @@ export async function POST(request: Request, { params }: Params) {
   }
 
   if (form === "kalkulator-roi") {
-    const checked = validateRoi(fields, request);
-    if (!checked) return json({ error: "Nieprawidłowe dane kalkulatora." }, 422);
+    const checked = validateRoi(fields, request, lang);
+    if (!checked) return fail("invalid_roi", 422);
     fields = checked;
   }
 
   try {
-    await deliver({ form, subject: config.subject, fields, files, receivedAt: new Date().toISOString() });
+    await deliver({ form, lang, subject: subjectFor(form, lang), fields, files, receivedAt: new Date().toISOString() });
   } catch (err) {
     console.error(`[forms:${form}] delivery failed:`, err instanceof Error ? err.message : err);
-    return json({ error: "Nie udało się wysłać. Spróbuj ponownie lub zadzwoń do nas." }, 502);
+    return fail("delivery_failed", 502);
   }
 
   return json({ ok: true });
@@ -152,7 +173,7 @@ export async function POST(request: Request, { params }: Params) {
  * Przepuszcza tylko znane pola, sprawdza liczby według ROI_LIMITS i liczy wynik na serwerze – przeglądarce nie ufamy
  * (nie da się wysłać na dowolny adres spreparowanego „wyniku”). `page_url` tylko z tej domeny.
  */
-function validateRoi(fields: Record<string, string>, request: Request): Record<string, string> | null {
+function validateRoi(fields: Record<string, string>, request: Request, lang: Lang): Record<string, string> | null {
   let parsed: unknown;
   try {
     parsed = JSON.parse(fields.inputs ?? "");
@@ -180,7 +201,8 @@ function validateRoi(fields: Record<string, string>, request: Request): Record<s
     page_url: pageUrl,
     inputs: JSON.stringify({ investment_city: city, ...inputs }),
     results: JSON.stringify(results),
-    results_text: JSON.stringify(formatRoiResults(results)),
+    // Teksty wyników w języku strony (locale liczb, „Niedostępny”, „miesięcy”) – jak na ekranie.
+    results_text: JSON.stringify(formatRoiResults(results, getSite(lang).kalkulatorRoiView?.calculator.format)),
   };
 }
 
@@ -190,6 +212,8 @@ type SubmissionFile = { field: string; name: string; size: number; type: string;
 
 type Submission = {
   form: string;
+  /** Język strony, z której wysłano zgłoszenie. */
+  lang: Lang;
   subject: string;
   fields: Record<string, string>;
   files: SubmissionFile[];

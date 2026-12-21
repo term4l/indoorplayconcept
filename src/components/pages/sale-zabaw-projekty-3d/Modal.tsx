@@ -7,12 +7,14 @@ type Props = {
   open: boolean;
   onClose: () => void;
   label: string;
+  /** aria-label przycisku zamykania (catalog.modalClose). */
+  closeLabel: string;
   variant?: "product" | "contact" | "compare";
   children: ReactNode;
 };
 
 /** Okno modalne (overlay, ×, Escape) – odpowiednik .ipc-modal z ipc.js. */
-export function Modal({ open, onClose, label, variant = "product", children }: Props) {
+export function Modal({ open, onClose, label, closeLabel, variant = "product", children }: Props) {
   useEffect(() => {
     if (!open) return;
     const prev = document.body.style.overflow;
@@ -33,7 +35,7 @@ export function Modal({ open, onClose, label, variant = "product", children }: P
     <div className={styles.modal} role="dialog" aria-modal="true" aria-label={label}>
       <div className={styles.overlay} onClick={onClose} />
       <div className={styles.dialog} data-variant={variant}>
-        <button type="button" className={styles.close} aria-label="Zamknij" onClick={onClose} autoFocus>
+        <button type="button" className={styles.close} aria-label={closeLabel} onClick={onClose} autoFocus>
           ×
         </button>
         {children}

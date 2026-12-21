@@ -5,7 +5,12 @@ import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } fro
 import { AppLink } from "@/components/AppLink";
 import { Form } from "@/components/forms/Form";
 import { ConsentCheckbox, TextArea, TextField } from "@/components/forms/Fields";
+import type { FormTexts } from "@/components/forms/Form";
+import type { FormsViewContent } from "@/data/content/forms-view";
+import type { CatalogLabels } from "@/data/content/projekty-3d-view";
 import type { Project } from "@/data/content/sale-zabaw-projekty-3d";
+import { fmt, fmtNodes } from "@/lib/fmt";
+import type { Lang } from "@/lib/locale";
 import { Modal } from "./Modal";
 import { ProjectCard, projectDims } from "./ProjectCard";
 import { RangeField, snapToStep, type Range } from "./RangeField";
@@ -21,7 +26,6 @@ type Sort = "default" | "sizeAsc" | "sizeDesc";
 type ScaleKey = "s" | "m" | "xl";
 
 const LIMITS: Record<Dim, Range> = { length: [0, 40], width: [0, 30], height: [0, 10] };
-const DIM_LABELS: Record<Dim, string> = { length: "Długość (L)", width: "Szerokość (W)", height: "Wysokość (H)" };
 
 // Skala projektu wynika z przedrostka kodu (życzenie klienta z 24.11.2026): PM = mały → S,
 // PS = średni → M, PD = duży → XL. Suwaki po wybraniu skali pokazują przedział wymiarów (min–max)
@@ -44,11 +48,7 @@ function scaleRanges(list: Project[], key: ScaleKey): Ranges {
   return { length: span("length"), width: span("width"), height: span("height") };
 }
 
-const SORTS: { key: Sort; label: string }[] = [
-  { key: "default", label: "Domyślnie" },
-  { key: "sizeAsc", label: "Rozmiar ↑" },
-  { key: "sizeDesc", label: "Rozmiar ↓" },
-];
+const SORTS: Sort[] = ["default", "sizeAsc", "sizeDesc"];
 
 const fullRanges = (): Ranges => ({ length: LIMITS.length, width: LIMITS.width, height: LIMITS.height });
 
@@ -72,8 +72,14 @@ function filterProjects(list: Project[], q: string, ranges: Ranges, sort: Sort, 
 
 type Inquiry = { heading: string; product: string; dims: string; titles: string };
 
+/** Dane formularza zapytania w języku strony: język, teksty wspólne (formsView), zgoda RODO i adres polityki prywatności. */
+export type CatalogFormProps = { lang: Lang; texts: FormTexts; consent: FormsViewContent["consent"]; privacyHref?: string };
+
 type Props = {
   projects: Project[];
+  /** Teksty katalogu (getSite(lang).projekty3dView.catalog). */
+  labels: CatalogLabels;
+  form: CatalogFormProps;
   /**
    * "grid" – pełny katalog z filtrem i porównaniem (strona Projekty 3D).
    * "slider" – poziomy pasek kart ze strzałkami, bez filtra (tryb .ipc-wrap--slider ze strony głównej).
@@ -124,7 +130,7 @@ function takeReturn(): string | null {
   }
 }
 
-export function ProjectsCatalog({ projects, variant = "grid", autoplay = false }: Props) {
+export function ProjectsCatalog({ projects, labels, form, variant = "grid", autoplay = false }: Props) {
   const isSlider = variant === "slider";
   const [q, setQ] = useState("");
   const [ranges, setRanges] = useState<Ranges>(fullRanges);
@@ -198,7 +204,7 @@ export function ProjectsCatalog({ projects, variant = "grid", autoplay = false }
     if (compare.includes(id)) {
       setCompare((c) => c.filter((x) => x !== id));
     } else if (compare.length >= MAX_COMPARE) {
-      window.alert("Maksymalnie 5 pozycji.");
+      window.alert(labels.maxCompare);
     } else {
       setCompare((c) => [...c, id]);
     }
@@ -210,14 +216,14 @@ export function ProjectsCatalog({ projects, variant = "grid", autoplay = false }
 
   function askAboutProduct(p: Project) {
     setProduct(null);
-    setInquiry({ heading: "Zapytanie o projekt", product: p.title, dims: projectDims(p, UNIT), titles: "" });
+    setInquiry({ heading: labels.inquiry.single, product: p.title, dims: projectDims(p, UNIT), titles: "" });
   }
 
   function askAboutSelected() {
     if (!compared.length) return;
     const titles = compared.map((p) => p.title);
     setCompareOpen(false);
-    setInquiry({ heading: "Zapytanie o wybrane projekty", product: titles.join(", "), dims: "", titles: titles.join("\n") });
+    setInquiry({ heading: labels.inquiry.selected, product: titles.join(", "), dims: "", titles: titles.join("\n") });
   }
 
   return (
@@ -236,10 +242,10 @@ export function ProjectsCatalog({ projects, variant = "grid", autoplay = false }
                   <path d="M3 4h18l-7 8v6l-4 2v-8L3 4z" />
                 </svg>
               </span>
-              <span className={styles.filterText}>Szybki filtr</span>
+              <span className={styles.filterText}>{labels.quickFilter}</span>
             </button>
             <button type="button" className={styles.reset} onClick={reset}>
-              RESET
+              {labels.reset}
             </button>
           </div>
   
@@ -247,8 +253,8 @@ export function ProjectsCatalog({ projects, variant = "grid", autoplay = false }
             <div className={styles.search}>
               <input
                 type="text"
-                aria-label="Szukaj projektów"
-                placeholder="fraza, np. interaktywne, tematyczne, …"
+                aria-label={labels.searchAria}
+                placeholder={labels.searchPlaceholder}
                 value={q}
                 onChange={(e) => {
                   setQ(e.target.value);
@@ -260,7 +266,7 @@ export function ProjectsCatalog({ projects, variant = "grid", autoplay = false }
             <div className={styles.scale}>
               {(["s", "m", "xl"] as const).map((k) => (
                 <button key={k} type="button" data-active={scale === k || undefined} onClick={() => applyScale(k)}>
-                  Skala {k.toUpperCase()}
+                  {fmtNodes(labels.scale, { k: k.toUpperCase() })}
                 </button>
               ))}
             </div>
@@ -268,35 +274,31 @@ export function ProjectsCatalog({ projects, variant = "grid", autoplay = false }
             {(Object.keys(LIMITS) as Dim[]).map((dim) => (
               <RangeField
                 key={dim}
-                label={DIM_LABELS[dim]}
+                label={labels.dims[dim]}
                 min={LIMITS[dim][0]}
                 max={LIMITS[dim][1]}
                 unit={UNIT}
                 value={ranges[dim]}
                 onChange={(v) => setDim(dim, v)}
+                labels={labels.range}
               />
             ))}
   
             <div className={styles.sort}>
               {SORTS.map((s) => (
-                <button
-                  key={s.key}
-                  type="button"
-                  data-active={sort === s.key || undefined}
-                  onClick={() => setSort(s.key)}
-                >
-                  {s.label}
+                <button key={s} type="button" data-active={sort === s || undefined} onClick={() => setSort(s)}>
+                  {labels.sorts[s]}
                 </button>
               ))}
             </div>
   
             <div className={styles.counter} aria-live="polite">
-              Wyniki: {visible.length} / {results.length}
+              {fmtNodes(labels.results, { shown: visible.length, total: results.length })}
             </div>
   
             <div className={styles.tray}>
               <div className={styles.trayHdr}>
-                <span>Porównaj</span>
+                <span>{labels.compare}</span>
                 <span className={styles.trayCount}>{compare.length}</span>
               </div>
               <div>
@@ -304,7 +306,7 @@ export function ProjectsCatalog({ projects, variant = "grid", autoplay = false }
                   <div key={p.id} className={styles.trayRow}>
                     <span className={styles.trayTitle}>{p.title}</span>
                     <span className={styles.trayPrice}>{p.price}</span>
-                    <button type="button" className={styles.trayX} aria-label="Usuń" onClick={() => toggleCompare(p.id)}>
+                    <button type="button" className={styles.trayX} aria-label={labels.remove} onClick={() => toggleCompare(p.id)}>
                       ×
                     </button>
                   </div>
@@ -312,10 +314,10 @@ export function ProjectsCatalog({ projects, variant = "grid", autoplay = false }
               </div>
               <div className={styles.trayActions}>
                 <button type="button" onClick={() => setCompare([])}>
-                  Wyczyść
+                  {labels.clear}
                 </button>
                 <button type="button" onClick={() => setCompareOpen(true)}>
-                  Porównaj
+                  {labels.compare}
                 </button>
               </div>
             </div>
@@ -325,12 +327,17 @@ export function ProjectsCatalog({ projects, variant = "grid", autoplay = false }
 
       <div className={styles.results}>
         {isSlider && (
-          <SliderArrows gridRef={gridRef} autoplay={autoplay ? AUTOPLAY_MS : 0} paused={Boolean(product) || compareOpen || Boolean(inquiry)} />
+          <SliderArrows
+            gridRef={gridRef}
+            autoplay={autoplay ? AUTOPLAY_MS : 0}
+            paused={Boolean(product) || compareOpen || Boolean(inquiry)}
+            labels={{ prev: labels.prevProjects, next: labels.nextProjects }}
+          />
         )}
         <div className={styles.grid} ref={gridRef}>
           {visible.map((p) =>
             isSlider ? (
-              <ProjectCard key={p.id} project={p} variant="slider" onOpen={() => setProduct(p)} />
+              <ProjectCard key={p.id} project={p} variant="slider" onOpen={() => setProduct(p)} labels={labels.card} />
             ) : (
               <ProjectCard
                 key={p.id}
@@ -338,15 +345,16 @@ export function ProjectsCatalog({ projects, variant = "grid", autoplay = false }
                 compared={compare.includes(p.id)}
                 onOpen={() => setProduct(p)}
                 onToggleCompare={() => toggleCompare(p.id)}
+                labels={labels.card}
               />
             ),
           )}
-          {results.length === 0 && <div className={styles.empty}>Brak wyników.</div>}
+          {results.length === 0 && <div className={styles.empty}>{labels.empty}</div>}
         </div>
         {!isSlider && remaining > 0 && (
           <div className={styles.loadMore}>
             <button type="button" onClick={() => setShown((n) => n + PER_PAGE)}>
-              Pokaż więcej ({remaining})
+              {fmtNodes(labels.showMore, { n: remaining })}
             </button>
           </div>
         )}
@@ -354,7 +362,7 @@ export function ProjectsCatalog({ projects, variant = "grid", autoplay = false }
 
       {/* Pływający przycisk porównania (widoczny, gdy są pozycje) */}
       {!isSlider && compare.length > 0 && (
-        <button type="button" className={styles.floatCompare} aria-label="Otwórz porównanie" onClick={() => setCompareOpen(true)}>
+        <button type="button" className={styles.floatCompare} aria-label={labels.openCompare} onClick={() => setCompareOpen(true)}>
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path d="M12 5v14M5 12h14" />
           </svg>
@@ -363,7 +371,7 @@ export function ProjectsCatalog({ projects, variant = "grid", autoplay = false }
       )}
 
       {/* Modal produktu */}
-      <Modal open={Boolean(product)} onClose={closeProduct} label={product?.title ?? "Podgląd projektu"} variant="product">
+      <Modal open={Boolean(product)} onClose={closeProduct} label={product?.title ?? labels.product.label} closeLabel={labels.modalClose} variant="product">
         {product && (
           <div className={styles.productDialog}>
             <div className={styles.productMain}>
@@ -374,31 +382,29 @@ export function ProjectsCatalog({ projects, variant = "grid", autoplay = false }
                 <h3 className={styles.productTitle}>{product.title}</h3>
                 <p className={styles.productDesc}>{product.description}</p>
                 <div className={styles.productMeta}>
-                  <span>Kategoria: {product.category}</span>
+                  <span>{fmtNodes(labels.product.category, { category: product.category })}</span>
                   <span className={styles.sep}>•</span>
-                  <span>Wymiary: {projectDims(product, UNIT)}</span>
+                  <span>{fmtNodes(labels.product.dims, { dims: projectDims(product, UNIT) })}</span>
                 </div>
               </div>
             </div>
             <div className={styles.productSide}>
               <div>
-                <div className={styles.priceLabel}>Cena zestawu</div>
+                <div className={styles.priceLabel}>{labels.product.priceLabel}</div>
                 <div className={styles.priceMain}>
-                  <span className={styles.priceFrom}>od</span>
+                  <span className={styles.priceFrom}>{labels.product.from}</span>
                   <span className={styles.priceValue}>{product.price}</span>
                 </div>
-                <p className={styles.priceNote}>
-                  Cena obejmuje produkcję i dostawę podstawowego układu. Montaż i rozbudowy po audycie.
-                </p>
+                <p className={styles.priceNote}>{labels.product.priceNote}</p>
               </div>
               <div className={styles.productActions}>
                 {product.fullDescUrl && (
                   <AppLink href={product.fullDescUrl} className={styles.btnDark} onClick={() => rememberReturn(product.id)}>
-                    Zobacz pełny opis →
+                    {labels.product.fullDescription}
                   </AppLink>
                 )}
                 <button type="button" className={styles.btnLight} onClick={() => askAboutProduct(product)}>
-                  Zapytaj o projekt →
+                  {labels.product.ask}
                 </button>
               </div>
             </div>
@@ -407,10 +413,10 @@ export function ProjectsCatalog({ projects, variant = "grid", autoplay = false }
       </Modal>
 
       {/* Modal porównania */}
-      <Modal open={compareOpen} onClose={closeCompare} label="Porównanie" variant="compare">
-        <h3 className={styles.compareTitle}>Porównanie</h3>
+      <Modal open={compareOpen} onClose={closeCompare} label={labels.comparison.label} closeLabel={labels.modalClose} variant="compare">
+        <h3 className={styles.compareTitle}>{labels.comparison.title}</h3>
         <div className={styles.cmpGrid}>
-          {compared.length === 0 && <div className={styles.cmpEmpty}>Brak pozycji do porównania.</div>}
+          {compared.length === 0 && <div className={styles.cmpEmpty}>{labels.comparison.empty}</div>}
           {compared.map((p) => (
             <div key={p.id} className={styles.cmpCard}>
               <div className={styles.cmpMedia}>
@@ -420,16 +426,16 @@ export function ProjectsCatalog({ projects, variant = "grid", autoplay = false }
               <div className={styles.cmpPrice}>{p.price}</div>
               <div className={styles.cmpMeta}>
                 <div>
-                  <span className={styles.k}>Kategoria:</span> <span>{p.category}</span>
+                  <span className={styles.k}>{labels.comparison.category}</span> <span>{p.category}</span>
                 </div>
                 <div>
-                  <span className={styles.k}>Wymiary:</span> <span>{projectDims(p, UNIT)}</span>
+                  <span className={styles.k}>{labels.comparison.dims}</span> <span>{projectDims(p, UNIT)}</span>
                 </div>
               </div>
               <div className={styles.cmpDesc}>{p.description}</div>
               {p.badges.length > 0 && (
                 <div className={styles.cmpTags}>
-                  <div className={styles.k}>Tagi:</div>
+                  <div className={styles.k}>{labels.comparison.tags}</div>
                   <div className={styles.badges}>
                     {p.badges.map((b) => (
                       <span key={b} className={styles.badge}>
@@ -447,10 +453,10 @@ export function ProjectsCatalog({ projects, variant = "grid", autoplay = false }
                     setProduct(p);
                   }}
                 >
-                  Podgląd
+                  {labels.comparison.preview}
                 </button>
                 <button type="button" data-remove onClick={() => toggleCompare(p.id)}>
-                  Usuń
+                  {labels.comparison.remove}
                 </button>
               </div>
             </div>
@@ -458,16 +464,16 @@ export function ProjectsCatalog({ projects, variant = "grid", autoplay = false }
         </div>
         <div className={styles.cmpFoot}>
           <button type="button" className={styles.btnLight} disabled={compared.length === 0} onClick={askAboutSelected}>
-            Zapytaj o wybrane projekty →
+            {labels.comparison.askSelected}
           </button>
           <button type="button" className={styles.btnOutline} onClick={closeCompare}>
-            Zamknij
+            {labels.comparison.close}
           </button>
         </div>
       </Modal>
 
       {/* Modal kontaktowy */}
-      <Modal open={Boolean(inquiry)} onClose={closeInquiry} label={inquiry?.heading ?? "Zapytanie o projekt"} variant="contact">
+      <Modal open={Boolean(inquiry)} onClose={closeInquiry} label={inquiry?.heading ?? labels.inquiry.single} closeLabel={labels.modalClose} variant="contact">
         {inquiry && (
           <div className={styles.contactBody}>
             <h3 className={styles.contactTitle}>{inquiry.heading}</h3>
@@ -476,29 +482,31 @@ export function ProjectsCatalog({ projects, variant = "grid", autoplay = false }
               {inquiry.dims && (
                 <>
                   <span className={styles.sep}> • </span>
-                  <span>Wymiary: {inquiry.dims}</span>
+                  <span>{fmtNodes(labels.inquiry.dims, { dims: inquiry.dims })}</span>
                 </>
               )}
             </div>
             <Form
               formId="projekty-3d"
-              submitLabel="Wyślij zapytanie →"
-              successMessage="Dziękujemy za zapytanie. Otrzymaliśmy Twoją wiadomość. Skontaktujemy się z Tobą tak szybko, jak to tylko możliwe."
+              lang={form.lang}
+              texts={form.texts}
+              submitLabel={labels.inquiry.submit}
+              successMessage={labels.inquiry.success}
               className={styles.contactForm}
             >
               <input type="hidden" name="project_title" value={inquiry.product} readOnly />
               <input type="hidden" name="project_dims" value={inquiry.dims} readOnly />
               <input type="hidden" name="project_titles" value={inquiry.titles} readOnly />
-              <TextArea name="message" label="Wiadomość" required placeholder="Opisz lokalizację, termin, dodatkowe potrzeby" />
-              <TextField name="name" label="Imię i nazwisko" required placeholder="Imię i nazwisko" autoComplete="name" />
-              <TextField name="email" type="email" label="Adres e-mail" required placeholder="Adres e-mail" autoComplete="email" />
-              <TextField name="phone" type="tel" label="Nr telefonu" placeholder="Nr telefonu" autoComplete="tel" />
-              <TextField name="location" label="Miasto / kraj" placeholder="Miasto / kraj" />
-              <ConsentCheckbox />
+              <TextArea name="message" label={labels.inquiry.message.label} required placeholder={labels.inquiry.message.placeholder} />
+              <TextField name="name" label={labels.inquiry.name.label} required placeholder={labels.inquiry.name.placeholder} autoComplete="name" />
+              <TextField name="email" type="email" label={labels.inquiry.email.label} required placeholder={labels.inquiry.email.placeholder} autoComplete="email" />
+              <TextField name="phone" type="tel" label={labels.inquiry.phone.label} placeholder={labels.inquiry.phone.placeholder} autoComplete="tel" />
+              <TextField name="location" label={labels.inquiry.location.label} placeholder={labels.inquiry.location.placeholder} />
+              <ConsentCheckbox texts={form.consent} privacyHref={form.privacyHref} />
             </Form>
             <div className={styles.contactCancel}>
               <button type="button" className={styles.btnOutline} onClick={closeInquiry}>
-                Anuluj
+                {labels.inquiry.cancel}
               </button>
             </div>
           </div>
@@ -513,7 +521,17 @@ export function ProjectsCatalog({ projects, variant = "grid", autoplay = false }
  * Z `autoplay` (ms) pasek sam przesuwa się o kartę, a z końca wraca na początek. Pauza, gdy kursor albo fokus jest
  * na sliderze, po interakcji użytkownika, przy otwartym modalu (`paused`), w ukrytej karcie i przy prefers-reduced-motion.
  */
-function SliderArrows({ gridRef, autoplay = 0, paused = false }: { gridRef: RefObject<HTMLDivElement | null>; autoplay?: number; paused?: boolean }) {
+function SliderArrows({
+  gridRef,
+  autoplay = 0,
+  paused = false,
+  labels,
+}: {
+  gridRef: RefObject<HTMLDivElement | null>;
+  autoplay?: number;
+  paused?: boolean;
+  labels: { prev: string; next: string };
+}) {
   const [state, setState] = useState({ scrollable: false, atStart: true, atEnd: false });
   const lastUserActionRef = useRef(0);
 
@@ -589,10 +607,10 @@ function SliderArrows({ gridRef, autoplay = 0, paused = false }: { gridRef: RefO
   return (
     <div className={styles.sliderTop}>
       <div className={styles.sliderArrows} hidden={!state.scrollable}>
-        <button type="button" className={styles.sliderArrow} aria-label="Poprzednie projekty" disabled={state.atStart} onClick={() => step(-1)}>
+        <button type="button" className={styles.sliderArrow} aria-label={labels.prev} disabled={state.atStart} onClick={() => step(-1)}>
           ‹
         </button>
-        <button type="button" className={styles.sliderArrow} aria-label="Następne projekty" disabled={state.atEnd} onClick={() => step(1)}>
+        <button type="button" className={styles.sliderArrow} aria-label={labels.next} disabled={state.atEnd} onClick={() => step(1)}>
           ›
         </button>
       </div>

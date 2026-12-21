@@ -45,9 +45,11 @@ type Props = {
   points: AccessPoints;
   onPlace: (latLng: LatLng) => void;
   onPinMove: (type: AccessType, latLng: LatLng) => void;
+  /** Etykiety aria mapy, pinezek i przycisków zoomu (form.map z języka strony). */
+  labels: { aria: string; parking: string; entrance: string; zoomIn: string; zoomOut: string };
 };
 
-export function AccessMap({ view, onViewChange, points, onPlace, onPinMove }: Props) {
+export function AccessMap({ view, onViewChange, points, onPlace, onPinMove, labels }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const drag = useRef<Drag | null>(null);
   const lastWheel = useRef(0);
@@ -161,7 +163,7 @@ export function AccessMap({ view, onViewChange, points, onPlace, onPinMove }: Pr
       onPointerUp={onPointerUp}
       onPointerCancel={() => (drag.current = null)}
       role="application"
-      aria-label="Mapa: kliknij, aby dodać oznaczenie"
+      aria-label={labels.aria}
     >
       {tiles.map((t) => (
         // Kafelki mapy (zewnętrzne, zmienne) – zwykły <img>, next/image nie ma tu sensu.
@@ -179,7 +181,7 @@ export function AccessMap({ view, onViewChange, points, onPlace, onPinMove }: Pr
             className={styles.pin}
             style={{ left: p.x - origin.x, top: p.y - origin.y, color: PIN_COLORS[type] }}
             onPointerDown={(e) => onPinPointerDown(e, type)}
-            aria-label={type === "parking" ? "Parking serwisu" : "Wejście techniczne"}
+            aria-label={type === "parking" ? labels.parking : labels.entrance}
           >
             <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z" />
@@ -189,10 +191,10 @@ export function AccessMap({ view, onViewChange, points, onPlace, onPinMove }: Pr
       })}
 
       <div className={styles.zoom} onPointerDown={(e) => e.stopPropagation()}>
-        <button type="button" title="Zoom in" aria-label="Zoom in" disabled={zoom >= MAX_ZOOM} onClick={() => zoomAround(view, 1, null, size, onViewChange)}>
+        <button type="button" title={labels.zoomIn} aria-label={labels.zoomIn} disabled={zoom >= MAX_ZOOM} onClick={() => zoomAround(view, 1, null, size, onViewChange)}>
           +
         </button>
-        <button type="button" title="Zoom out" aria-label="Zoom out" disabled={zoom <= MIN_ZOOM} onClick={() => zoomAround(view, -1, null, size, onViewChange)}>
+        <button type="button" title={labels.zoomOut} aria-label={labels.zoomOut} disabled={zoom <= MIN_ZOOM} onClick={() => zoomAround(view, -1, null, size, onViewChange)}>
           −
         </button>
       </div>

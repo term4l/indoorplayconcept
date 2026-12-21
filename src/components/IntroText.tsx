@@ -6,7 +6,7 @@ import styles from "./Magazine.module.css";
 const VISIBLE_WHEN_COLLAPSED = 2;
 
 // Cały tekst jest w HTML od początku (SSR) – zwijanie to tylko CSS, więc Google widzi wszystkie akapity.
-export function IntroText({ paragraphs }: { paragraphs: string[] }) {
+export function IntroText({ paragraphs, labels }: { paragraphs: string[]; /** ui.magazine.introMore / introLess. */ labels: { more: string; less: string } }) {
   const [collapsed, setCollapsed] = useState(true);
 
   return (
@@ -26,7 +26,7 @@ export function IntroText({ paragraphs }: { paragraphs: string[] }) {
           aria-controls="pmag-content"
           onClick={() => setCollapsed((c) => !c)}
         >
-          {collapsed ? "Czytaj więcej" : "Zwiń"}
+          {collapsed ? labels.more : labels.less}
         </button>
       )}
     </div>

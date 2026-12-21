@@ -59,7 +59,9 @@ function Hero({ hero }: { hero: HeroBlock }) {
         {hero.kicker}
       </Kicker>
       <Title className={styles.heroTitle}>{hero.title}</Title>
-      <p className={styles.heroLead}>{hero.lead}</p>
+      <p className={styles.heroLead}>
+        <RichText value={hero.lead} />
+      </p>
     </section>
   );
 }

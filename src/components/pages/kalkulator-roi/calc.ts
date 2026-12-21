@@ -206,11 +206,15 @@ export function calculateRoi(inputs: RoiInputs): RoiResults {
   };
 }
 
+/** Formatowanie wyników w języku strony (kalkulatorRoiView.calculator.format); wartości PL = oryginalny skrypt. */
+export type RoiFormat = { locale: string; paybackUnavailable: string; monthsSuffix: string };
+
 export const PAYBACK_UNAVAILABLE = "Niedostępny (ujemny wynik)";
 export const MONTHS_SUFFIX = "miesięcy";
+export const DEFAULT_ROI_FORMAT: RoiFormat = { locale: "pl-PL", paybackUnavailable: PAYBACK_UNAVAILABLE, monthsSuffix: MONTHS_SUFFIX };
 
-export function formatInt(n: number): string {
-  return Math.round(n).toLocaleString("pl-PL");
+export function formatInt(n: number, locale = DEFAULT_ROI_FORMAT.locale): string {
+  return Math.round(n).toLocaleString(locale);
 }
 
 export function formatFloat(n: number, digits: number): string {
@@ -218,19 +222,19 @@ export function formatFloat(n: number, digits: number): string {
   return n.toFixed(digits);
 }
 
-export function formatPayback(months: number): string {
-  return months === Infinity ? PAYBACK_UNAVAILABLE : `${formatFloat(months, 1)} ${MONTHS_SUFFIX}`;
+export function formatPayback(months: number, format: RoiFormat = DEFAULT_ROI_FORMAT): string {
+  return months === Infinity ? format.paybackUnavailable : `${formatFloat(months, 1)} ${format.monthsSuffix}`;
 }
 
 /** Teksty wyników dokładnie tak, jak wyświetlał je oryginalny skrypt. */
-export function formatRoiResults(r: RoiResults) {
+export function formatRoiResults(r: RoiResults, format: RoiFormat = DEFAULT_ROI_FORMAT) {
   return {
-    monthlyVisitors: formatInt(r.monthlyVisitors),
-    monthlyRevenue: formatInt(r.monthlyRevenue),
-    monthlyBirthdayRevenue: formatInt(r.monthlyBirthdayRevenue),
-    totalMonthlyCost: formatInt(r.totalMonthlyCost),
-    monthlyProfit: formatInt(r.monthlyProfit),
-    payback: formatPayback(r.paybackPeriodMonths),
+    monthlyVisitors: formatInt(r.monthlyVisitors, format.locale),
+    monthlyRevenue: formatInt(r.monthlyRevenue, format.locale),
+    monthlyBirthdayRevenue: formatInt(r.monthlyBirthdayRevenue, format.locale),
+    totalMonthlyCost: formatInt(r.totalMonthlyCost, format.locale),
+    monthlyProfit: formatInt(r.monthlyProfit, format.locale),
+    payback: formatPayback(r.paybackPeriodMonths, format),
     profitNegative: r.monthlyProfit < 0,
   };
 }

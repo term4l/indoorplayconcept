@@ -1,9 +1,14 @@
-import { company, footerColumns } from "@/data/footer";
+import { getSite } from "@/data/i18n";
+import type { Lang } from "@/lib/locale";
 import { AppLink } from "./AppLink";
 import { Icon } from "./Icons";
 import styles from "./Footer.module.css";
 
-export function Footer() {
+export function Footer({ lang = "pl" }: { lang?: Lang }) {
+  const {
+    footer: { company, footerColumns },
+    ui,
+  } = getSite(lang);
   return (
     <footer className={styles.footer}>
       <div className={styles.columns}>
@@ -42,7 +47,7 @@ export function Footer() {
             <ul className={styles.list}>
               {col.links.map((l) => (
                 <li key={l.href}>
-                  <AppLink href={l.href} className={styles.link} plain={l.href === "/pl/"}>
+                  <AppLink href={l.href} className={styles.link} plain={l.href === `/${lang}/`}>
                     {l.label}
                   </AppLink>
                 </li>
@@ -53,7 +58,7 @@ export function Footer() {
       </div>
 
       <div className={styles.bottom}>
-        <p>© {new Date().getFullYear()} Indoor Play Concept. Wszystkie prawa zastrzeżone.</p>
+        <p>© {new Date().getFullYear()} Indoor Play Concept. {ui.footer.rights}</p>
       </div>
     </footer>
   );

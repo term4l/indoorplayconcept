@@ -1,7 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type ChangeEvent, type ReactNode } from "react";
-import { Form } from "@/components/forms/Form";
+import { Form, type FormTexts } from "@/components/forms/Form";
+import type { ServiceFormLabels } from "@/data/content/zgloszenie-serwisowe-view";
+import { fmt, fmtNodes } from "@/lib/fmt";
+import type { Lang } from "@/lib/locale";
 import { AccessMap, type AccessPoints, type AccessType, type LatLng, type MapView } from "./AccessMap";
 import { LucideIcon, type LucideName } from "./LucideIcon";
 import styles from "./ServiceForm.module.css";
@@ -42,7 +45,17 @@ function Field({ label, icon, wide, children }: { label: string; icon?: LucideNa
   );
 }
 
-export function ServiceForm() {
+type Props = {
+  lang: Lang;
+  /** Etykiety formularza (zgloszenieSerwisoweView.form z języka strony). */
+  labels: ServiceFormLabels;
+  /** Teksty wspólne formularzy (formsView). */
+  formTexts: FormTexts;
+  /** Linki WhatsApp / mail / telefon (zgloszenieSerwisoweView.links). */
+  links: { whatsapp: string; mail: string; phone: string };
+};
+
+export function ServiceForm({ lang, labels, formTexts, links }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const addressRefs = useRef<Record<"address" | "postalCode" | "city" | "country", HTMLInputElement | null>>({
@@ -123,7 +136,7 @@ export function ServiceForm() {
       picked.push(f);
       total += f.size;
     }
-    setFilesNote(skipped ? `Pominięto ${skipped} plik(i): łącznie maks. 4 MB i ${MAX_FILES} plików. Większe materiały prześlij mailem lub przez WhatsApp.` : "");
+    setFilesNote(skipped ? fmt(labels.files.skipped, { skipped, max: MAX_FILES }) : "");
     setFiles(picked);
     syncFileInput(picked);
   }
@@ -146,80 +159,71 @@ export function ServiceForm() {
   });
 
   return (
-    <Form
-      formId="zgloszenie-serwisowe"
-      submitLabel="Wyślij zgłoszenie"
-      successMessage="Zgłoszenie wysłane. Dziękujemy! Wrócimy z odpowiedzią możliwie szybko."
-      className={styles.form}
-    >
+    <Form formId="zgloszenie-serwisowe" lang={lang} texts={formTexts} submitLabel={labels.submit} successMessage={labels.success} className={styles.form}>
       <div className={styles.main} ref={rootRef}>
-        <Card icon="user" title="Dane kontaktowe">
+        <Card icon="user" title={labels.contact.heading}>
           <div className={styles.grid}>
-            <Field label="Imię i nazwisko*">
-              <input required type="text" name="name" className={styles.control} placeholder="Jan Kowalski" autoComplete="name" />
+            <Field label={labels.contact.name.label}>
+              <input required type="text" name="name" className={styles.control} placeholder={labels.contact.name.placeholder} autoComplete="name" />
             </Field>
-            <Field label="Telefon*">
-              <input required type="tel" name="phone" className={styles.control} placeholder="+48 ..." autoComplete="tel" />
+            <Field label={labels.contact.phone.label}>
+              <input required type="tel" name="phone" className={styles.control} placeholder={labels.contact.phone.placeholder} autoComplete="tel" />
             </Field>
-            <Field label="E-mail*" wide>
-              <input required type="email" name="email" className={styles.control} placeholder="twoj@mail.pl" autoComplete="email" />
+            <Field label={labels.contact.email.label} wide>
+              <input required type="email" name="email" className={styles.control} placeholder={labels.contact.email.placeholder} autoComplete="email" />
             </Field>
           </div>
         </Card>
 
-        <Card icon="building" title="Obiekt i lokalizacja">
+        <Card icon="building" title={labels.venue.heading}>
           <div className={styles.grid}>
-            <Field label="Nazwa obiektu*">
-              <input required type="text" name="venue" className={styles.control} placeholder="np. FunPark Zielona" />
+            <Field label={labels.venue.venue.label}>
+              <input required type="text" name="venue" className={styles.control} placeholder={labels.venue.venue.placeholder} />
             </Field>
-            <Field label="Miasto*">
-              <input required type="text" {...addressInput("city")} className={styles.control} placeholder="City" autoComplete="address-level2" />
+            <Field label={labels.venue.city.label}>
+              <input required type="text" {...addressInput("city")} className={styles.control} placeholder={labels.venue.city.placeholder} autoComplete="address-level2" />
             </Field>
-            <Field label="Kod pocztowy">
-              <input type="text" {...addressInput("postalCode")} className={styles.control} placeholder="ZIP / Postcode" autoComplete="postal-code" />
+            <Field label={labels.venue.postalCode.label}>
+              <input type="text" {...addressInput("postalCode")} className={styles.control} placeholder={labels.venue.postalCode.placeholder} autoComplete="postal-code" />
             </Field>
-            <Field label="Kraj">
-              <input type="text" {...addressInput("country")} className={styles.control} placeholder="np. Poland / Germany / USA" autoComplete="country-name" />
+            <Field label={labels.venue.country.label}>
+              <input type="text" {...addressInput("country")} className={styles.control} placeholder={labels.venue.country.placeholder} autoComplete="country-name" />
             </Field>
-            <Field label="Adres (ulica, nr)" wide>
+            <Field label={labels.venue.address.label} wide>
               <span className={styles.withIcon}>
                 <LucideIcon name="mapPin" />
-                <input type="text" {...addressInput("address")} className={styles.control} placeholder="Street, number" autoComplete="street-address" />
+                <input type="text" {...addressInput("address")} className={styles.control} placeholder={labels.venue.address.placeholder} autoComplete="street-address" />
               </span>
             </Field>
           </div>
         </Card>
 
         <Card>
-          <Card icon="mapPin" title="Dojazd i parking — wskaż na mapie">
+          <Card icon="mapPin" title={labels.map.heading}>
             <div className={styles.mapGrid}>
               <div className={styles.mapSide}>
-                <div className={styles.mapHelp}>Kliknij na mapę, aby dodać oznaczenia:</div>
-                <div className={styles.mapHint}>
-                  Podpowiedź: po dodaniu możesz <strong>przeciągnąć</strong> pinezkę w dokładne miejsce.
-                </div>
+                <div className={styles.mapHelp}>{labels.map.help}</div>
+                <div className={styles.mapHint}>{labels.map.hint}</div>
                 <div className={styles.buttons}>
                   <button type="button" className={styles.mode} data-active={mode === "parking"} aria-pressed={mode === "parking"} onClick={() => setMode("parking")}>
-                    <LucideIcon name="parking" /> Parking serwisu
+                    <LucideIcon name="parking" />{` ${labels.map.parking}`}
                   </button>
                   <button type="button" className={styles.mode} data-active={mode === "wejscie"} aria-pressed={mode === "wejscie"} onClick={() => setMode("wejscie")}>
-                    <LucideIcon name="door" /> Wejście techniczne
+                    <LucideIcon name="door" />{` ${labels.map.entrance}`}
                   </button>
                 </div>
                 <div className={styles.buttons}>
                   <button type="button" className={styles.clear} onClick={() => clearPoint("parking")}>
-                    Usuń parking
+                    {labels.map.clearParking}
                   </button>
                   <button type="button" className={styles.clear} onClick={() => clearPoint("wejscie")}>
-                    Usuń wejście
+                    {labels.map.clearEntrance}
                   </button>
                 </div>
                 <div className={styles.status}>
-                  <div>
-                    Aktualnie: <strong>{mode}</strong>
-                  </div>
-                  <div>Parking: {formatCoord(points.parking)}</div>
-                  <div>Wejście: {formatCoord(points.wejscie)}</div>
+                  <div>{fmtNodes(labels.map.current, { mode: <strong>{mode}</strong> })}</div>
+                  <div>{fmtNodes(labels.map.parkingStatus, { value: formatCoord(points.parking) })}</div>
+                  <div>{fmtNodes(labels.map.entranceStatus, { value: formatCoord(points.wejscie) })}</div>
                 </div>
                 <input type="hidden" name="access_points_json" value={JSON.stringify(points)} readOnly />
               </div>
@@ -230,48 +234,51 @@ export function ServiceForm() {
                   points={points}
                   onPlace={(latLng) => placePoint(mode, latLng)}
                   onPinMove={placePoint}
+                  labels={labels.map}
                 />
               </div>
             </div>
           </Card>
         </Card>
 
-        <Card icon="alert" title="Opis problemu">
+        <Card icon="alert" title={labels.issue.heading}>
           <div className={styles.grid}>
-            <Field label="Co się dzieje?*" wide>
-              <textarea required name="issue" rows={5} className={styles.control} placeholder="Krótko opisz usterkę…" />
+            <Field label={labels.issue.issue.label} wide>
+              <textarea required name="issue" rows={5} className={styles.control} placeholder={labels.issue.issue.placeholder} />
             </Field>
-            <Field label="Priorytet*">
+            <Field label={labels.issue.priority.label}>
               <select required name="priority" className={styles.control} defaultValue="standard">
-                <option value="standard">Standard (≤120h)</option>
-                <option value="high">Wysoki</option>
-                <option value="critical">Krytyczny (bezpieczeństwo)</option>
+                {labels.issue.priority.options.map((o) => (
+                  <option key={o.value} value={o.value}>
+                    {o.label}
+                  </option>
+                ))}
               </select>
             </Field>
             <div className={styles.dateTime}>
-              <Field label="Preferowana data" icon="calendar">
+              <Field label={labels.issue.date} icon="calendar">
                 <input type="date" name="date" className={styles.control} />
               </Field>
-              <Field label="Godzina" icon="clock">
+              <Field label={labels.issue.time} icon="clock">
                 <input type="time" name="time" className={styles.control} />
               </Field>
             </div>
           </div>
         </Card>
 
-        <Card icon="camera" title="Zdjęcia / wideo (maks. 12 plików)">
+        <Card icon="camera" title={labels.files.heading}>
           <div className={styles.files}>
             <div className={styles.buttons}>
               <label className={styles.outline}>
                 <LucideIcon name="upload" />
-                <span>Dodaj pliki</span>
+                <span>{labels.files.add}</span>
                 <input ref={fileInput} type="file" name="media" multiple accept="image/*,video/*" className="sr-only" onChange={onFilesChange} />
               </label>
-              <a href="https://wa.me/48663960969" target="_blank" rel="noopener noreferrer" className={styles.outline}>
-                <LucideIcon name="message" /> Wyślij przez WhatsApp
+              <a href={links.whatsapp} target="_blank" rel="noopener noreferrer" className={styles.outline}>
+                <LucideIcon name="message" />{` ${labels.files.whatsapp}`}
               </a>
-              <a href="mailto:biuro@indoorplayconcept.com?subject=Materia%C5%82y%20do%20zg%C5%82oszenia" className={styles.outline}>
-                <LucideIcon name="mail" /> Doślij mailem
+              <a href={links.mail} className={styles.outline}>
+                <LucideIcon name="mail" />{` ${labels.files.mail}`}
               </a>
             </div>
             {files.length > 0 && (
@@ -284,7 +291,7 @@ export function ServiceForm() {
                       <div className={styles.fileSize}>{humanMB(f.size)}</div>
                     </div>
                     <button type="button" className={styles.fileRemove} onClick={() => removeFile(i)}>
-                      usuń
+                      {labels.files.remove}
                     </button>
                   </div>
                 ))}
@@ -295,44 +302,34 @@ export function ServiceForm() {
                 {filesNote}
               </p>
             )}
-            <p className={styles.small}>Najlepiej dodać: zdjęcie z dystansu (kontekst), zbliżenie usterki i krótki film (jeśli dotyczy). Łącznie do 4 MB.</p>
+            <p className={styles.small}>{labels.files.note}</p>
           </div>
         </Card>
 
         <Card className={styles.consentCard}>
           <div className={styles.consent}>
             <input id="ipc-sf-rodo" name="consent" value="tak" type="checkbox" required />
-            <label htmlFor="ipc-sf-rodo">
-              Wyrażam zgodę na kontakt w celu obsługi zgłoszenia serwisowego oraz przetwarzanie danych zgodnie z polityką prywatności.
-            </label>
+            <label htmlFor="ipc-sf-rodo">{labels.consent}</label>
           </div>
           <div className={styles.buttons}>
-            <a href="tel:+48663960969" className={styles.outline}>
-              <LucideIcon name="phone" /> Zadzwoń
+            <a href={links.phone} className={styles.outline}>
+              <LucideIcon name="phone" />{` ${labels.call}`}
             </a>
           </div>
         </Card>
       </div>
 
       <aside className={styles.aside}>
-        <h3 className={styles.asideTitle}>Co przyspiesza obsługę?</h3>
+        <h3 className={styles.asideTitle}>{labels.aside.heading}</h3>
         <ul className={styles.checklist}>
-          {[
-            "Zdjęcia/wideo z opisem lokalizacji usterki",
-            "Nazwy modułów, poziom, najbliższe punkty charakterystyczne",
-            "Wzmianka o ostatnim przeglądzie lub wcześniejszych naprawach",
-            "Preferowane okna czasowe (noc, wczesny ranek, po zamknięciu)",
-            "Informacja o dostępie technicznym (wjazd, winda, itp.)",
-          ].map((item) => (
+          {labels.aside.checklist.map((item) => (
             <li key={item}>
               <LucideIcon name="checkCircle" className={styles.check} />
               <span>{item}</span>
             </li>
           ))}
         </ul>
-        <div className={styles.note}>
-          Zgłoszenie przez <strong>WhatsApp</strong> jest darmowe i zwykle najszybsze…
-        </div>
+        <div className={styles.note}>{labels.aside.note}</div>
       </aside>
     </Form>
   );

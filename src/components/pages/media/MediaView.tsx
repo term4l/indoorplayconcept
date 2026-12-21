@@ -2,17 +2,9 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { Form } from "@/components/forms/Form";
 import { Checkbox, TextArea, TextField } from "@/components/forms/Fields";
-import {
-  downloads,
-  factSheet,
-  heroImage,
-  highlights,
-  historyParagraphs,
-  milestones,
-  pressKitUrl,
-  spokespeople,
-  type HighlightIcon,
-} from "@/data/content/media";
+import type { HighlightIcon } from "@/data/content/media";
+import { getSite } from "@/data/i18n";
+import { DEFAULT_LANG, type Lang } from "@/lib/locale";
 import { PageIntro } from "../o-nas/PageIntro";
 import styles from "./Media.module.css";
 
@@ -53,19 +45,19 @@ function Box({ children, className }: { children: ReactNode; className?: string 
   return <div className={[styles.box, className].filter(Boolean).join(" ")}>{children}</div>;
 }
 
-export function MediaView() {
+/** Strona „Media” w języku `lang`: dane z getSite(lang).media, teksty sekcji z mediaView, formularz z formsView. */
+export function MediaView({ lang = DEFAULT_LANG }: { lang?: Lang }) {
+  const { media: content, mediaView: view, formsView } = getSite(lang);
+  if (!content || !view || !formsView) return null;
+  const { downloads, factSheet, heroImage, highlights, historyParagraphs, milestones, pressKitUrl, spokespeople } = content;
+
   return (
     <>
-      <PageIntro
-        kicker="DLA MEDIÓW"
-        title="Media / Press Kit"
-        lead="Historia, logotypy, zdjęcia i kontakt. Wszystko, czego potrzebujesz do publikacji o Indoor Play Concept."
-        image={heroImage}
-      />
+      <PageIntro kicker={view.intro.kicker} title={view.intro.title} lead={view.intro.lead} image={heroImage} />
 
       {/* Historia */}
       <section className={`${styles.section} ${styles.history}`}>
-        <h2 className={styles.h2}>Historia Indoor Play Concept</h2>
+        <h2 className={styles.h2}>{view.historyHeading}</h2>
         <div className={styles.text}>
           {historyParagraphs.map((p) => (
             <p key={p.slice(0, 40)}>{p}</p>
@@ -75,24 +67,8 @@ export function MediaView() {
 
       {/* Krótki opis */}
       <section className={styles.section}>
-        <h2 className={`${styles.h2} ${styles.h2Sm}`}>Krótki opis do artykułów</h2>
-        <div className={styles.text}>
-          <p>
-            <strong>Indoor Play Concept</strong>&nbsp;to europejski producent nowoczesnych stref&nbsp;<em>soft play</em>.
-            Projektujemy i produkujemy konstrukcje dopasowane do potrzeb inwestora, dbając o bezpieczeństwo, trwałość i
-            maksymalny efekt wizualny. Nasze realizacje spełniają wymagania norm<strong>&nbsp;EN 1176/1177&nbsp;</strong>i
-            są projektowane z myślą o przeznaczeniu dla centrów rozrywki
-          </p>
-          <p>
-            Zapewniamy pełny proces – od audytu i koncepcji 3D z kosztorysem, przez produkcję elementów i montaż, aż po
-            serwis oraz modernizacje istniejących obiektów. Wspieramy inwestorów w całej Europie, pomagając tworzyć
-            miejsca, które przyciągają gości, budują społeczność i przynoszą realny zwrot z inwestycji.
-          </p>
-          <p>
-            Wyróżnia nas podejście partnerskie, techniczne zaplecze i wieloletnie doświadczenie w realizacjach dla parków
-            FEC, galerii handlowych, hoteli, kawiarni rodzinnych oraz przestrzeni edukacyjnych.
-          </p>
-        </div>
+        <h2 className={`${styles.h2} ${styles.h2Sm}`}>{view.shortDescription.heading}</h2>
+        <div className={styles.text}>{view.shortDescription.body}</div>
         <div className={`${styles.grid} ${styles.cols2}`}>
           {highlights.map(({ icon, text }) => {
             const { viewBox, d } = highlightIcons[icon];
@@ -110,7 +86,7 @@ export function MediaView() {
 
       {/* Fact sheet */}
       <section className={styles.section}>
-        <h2 className={styles.h2}>Fact sheet</h2>
+        <h2 className={styles.h2}>{view.factSheetHeading}</h2>
         <div className={`${styles.grid} ${styles.cols3} ${styles.gridTight}`}>
           {factSheet.map(({ label, value }) => (
             <Box key={label} className={styles.fact}>
@@ -124,10 +100,10 @@ export function MediaView() {
       {/* Logotypy i materiały */}
       <section className={styles.section}>
         <div className={styles.headRow}>
-          <h2 className={styles.h2}>Logotypy i materiały</h2>
+          <h2 className={styles.h2}>{view.downloads.heading}</h2>
           <a href={pressKitUrl} className={styles.kitButton}>
             <DownloadIcon className={styles.kitIcon} />
-            Pobierz cały perss kit
+            {view.downloads.kitButton}
           </a>
         </div>
         <div className={`${styles.grid} ${styles.cols3} ${styles.gridTight}`}>
@@ -139,7 +115,7 @@ export function MediaView() {
                     {title}
                   </a>
                 </h3>
-                <p>Wysokiej jakości pliki do druku i internetu.</p>
+                <p>{view.downloads.note}</p>
               </div>
               <a href={href} download={pdf ? "pdf" : undefined} className={styles.downloadIcon} aria-hidden="true" tabIndex={-1}>
                 <DownloadIcon />
@@ -151,7 +127,7 @@ export function MediaView() {
 
       {/* Osoby do wypowiedzi */}
       <section className={styles.section}>
-        <h2 className={`${styles.h2} ${styles.h2Sm}`}>Osoby do wypowiedzi</h2>
+        <h2 className={`${styles.h2} ${styles.h2Sm}`}>{view.spokespeopleHeading}</h2>
         <div className={`${styles.grid} ${styles.cols2} ${styles.gridTight}`}>
           {spokespeople.map((person) => (
             <Box key={person.name} className={styles.person}>
@@ -178,7 +154,7 @@ export function MediaView() {
 
       {/* Kamienie milowe */}
       <section className={styles.section}>
-        <h2 className={styles.h2}>Kamienie milowe</h2>
+        <h2 className={styles.h2}>{view.milestonesHeading}</h2>
         <ol className={`${styles.grid} ${styles.cols4} ${styles.milestones}`}>
           {milestones.map(({ year, text }) => (
             <li key={year} className={`${styles.box} ${styles.milestone}`}>
@@ -192,33 +168,25 @@ export function MediaView() {
       {/* Zapytanie prasowe */}
       <section className={styles.formSection}>
         <div className={`${styles.box} ${styles.formCard}`}>
-          <h2 className={`${styles.h2} ${styles.center}`}>Zapytanie prasowe</h2>
-          <p className={styles.formIntro}>Napisz kilka zdań o materiale – wrócimy z odpowiedzią i niezbędnymi informacjami.</p>
+          <h2 className={`${styles.h2} ${styles.center}`}>{view.form.heading}</h2>
+          <p className={styles.formIntro}>{view.form.intro}</p>
           <Form
             formId="media"
-            submitLabel="Wyślij Zapytanie"
-            successMessage="Dziękujemy! Zapytanie zostało wysłane – odezwiemy się wkrótce."
+            lang={lang}
+            texts={formsView}
+            submitLabel={view.form.submit}
+            successMessage={view.form.success}
             className={styles.form}
             compact
           >
-            <TextField label="Imię i nazwisko" name="name" placeholder="Imię i nazwisko" autoComplete="name" required />
-            <TextField label="Redakcja / portal" name="outlet" placeholder="Redakcja / portal" autoComplete="organization" required />
-            <TextField label="E-mail" name="email" type="email" placeholder="anna@example.com" autoComplete="email" required />
-            <TextField label="Telefon" name="phone" type="tel" placeholder="+48 123 123 123" autoComplete="tel" required />
-            <TextArea
-              label="Temat materiału / pytania"
-              name="message"
-              rows={4}
-              placeholder="Temat materiału / pytania"
-              required
-            />
-            <Checkbox
-              name="consent"
-              required
-              label="Wyrażam zgodę na kontakt w sprawie zapytania. Dane wykorzystamy wyłącznie do odpowiedzi."
-            />
+            <TextField label={view.form.fields.name.label} name="name" placeholder={view.form.fields.name.placeholder} autoComplete="name" required />
+            <TextField label={view.form.fields.outlet.label} name="outlet" placeholder={view.form.fields.outlet.placeholder} autoComplete="organization" required />
+            <TextField label={view.form.fields.email.label} name="email" type="email" placeholder={view.form.fields.email.placeholder} autoComplete="email" required />
+            <TextField label={view.form.fields.phone.label} name="phone" type="tel" placeholder={view.form.fields.phone.placeholder} autoComplete="tel" required />
+            <TextArea label={view.form.fields.message.label} name="message" rows={4} placeholder={view.form.fields.message.placeholder} required />
+            <Checkbox name="consent" required label={view.form.consent} />
           </Form>
-          <p className={styles.formNote}>Dla pilnych tematów prosimy o kontakt telefoniczny:&nbsp;+48 663 960 969</p>
+          <p className={styles.formNote}>{view.form.note}</p>
         </div>
       </section>
     </>

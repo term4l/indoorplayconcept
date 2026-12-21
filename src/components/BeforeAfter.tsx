@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import { useCallback, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import type { UiStrings } from "@/data/i18n/types";
+import { fmt } from "@/lib/fmt";
 import styles from "./BeforeAfter.module.css";
 
 type Picture = { src: string; alt: string };
@@ -14,7 +16,8 @@ type Props = {
   /** Atrybut `sizes` dla next/image (obrazy wypełniają kontener). */
   sizes?: string;
   className?: string;
-  label?: string;
+  /** aria-label suwaka i szablon aria-valuetext (ui.beforeAfter z języka strony). */
+  labels: UiStrings["beforeAfter"];
 };
 
 const clamp = (n: number) => Math.min(100, Math.max(0, n));
@@ -24,7 +27,7 @@ const clamp = (n: number) => Math.min(100, Math.max(0, n));
  * obraz „przed” przycięty `clip-path` do pozycji suwaka, pionowa linia (mix-blend-mode: difference) i biały uchwyt.
  * W prototypie suwak reaguje tylko na przeciąganie (nie na najechanie ani klik) – tak samo tutaj; dodatkowo strzałki z klawiatury.
  */
-export function BeforeAfter({ before, after, sizes = "100vw", className, label = "Porównanie przed i po" }: Props) {
+export function BeforeAfter({ before, after, sizes = "100vw", className, labels }: Props) {
   const [pos, setPos] = useState(50);
   const ref = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
@@ -66,11 +69,11 @@ export function BeforeAfter({ before, after, sizes = "100vw", className, label =
       ref={ref}
       className={[styles.root, className].filter(Boolean).join(" ")}
       role="slider"
-      aria-label={label}
+      aria-label={labels.label}
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={value}
-      aria-valuetext={`${value}% przed, ${100 - value}% po`}
+      aria-valuetext={fmt(labels.valueText, { before: value, after: 100 - value })}
       tabIndex={0}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}

@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { AppLink } from "@/components/AppLink";
-import { posts } from "@/data/magazine";
-import { pages, type PageKey, type PageSeo } from "@/data/pages";
+import { getSite } from "@/data/i18n";
+import type { PageKey } from "@/data/pages";
+import { DEFAULT_LANG, type Lang } from "@/lib/locale";
 import { RelatedPosts, relatedHeadingId, relatedPostId } from "./RelatedPosts";
 import { ShareLinks } from "./ShareLinks";
 import { TableOfContents } from "./TableOfContents";
@@ -10,14 +11,6 @@ import styles from "./ArticleLayout.module.css";
 import bodyStyles from "./ArticleBody.module.css";
 
 const RELATED_COUNT = 4;
-
-const PL: Record<string, string> = { ą: "a", ć: "c", ę: "e", ł: "l", ń: "n", ó: "o", ś: "s", ź: "z", ż: "z" };
-const termSlug = (name: string) =>
-  name
-    .toLowerCase()
-    .replace(/[ąćęłńóśźż]/g, (c) => PL[c])
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
 
 /** "2026-07-17T10:00:43+00:00" -> { label: "17/07/2026", archive: "/pl/2026/07/17/" } (format WordPressa). */
 function publishDate(iso: string) {
@@ -33,26 +26,40 @@ function BackArrow() {
   );
 }
 
-type Props = { slug: PageKey; content: ArticleContent };
+type Props = {
+  /** Klucz artykułu w rejestrze stron (slug PL). */
+  slug: PageKey;
+  /** Treść w języku strony (getSite(lang).articles[slug] – strony PL podają moduł wprost). */
+  content: ArticleContent;
+  lang?: Lang;
+};
 
-export function ArticleLayout({ slug, content }: Props) {
-  const page: PageSeo = pages[slug];
-  const article = page.article;
-  if (!article) throw new Error(`Brak metadanych artykułu dla "${slug}"`);
+/**
+ * Układ artykułu Play Magazine: metadane (tytuł, data, kategoria, obraz) z rejestru języka, powiązane wpisy
+ * z getSite(lang).magazine, etykiety z ui.article. Link kategorii tylko, gdy archiwum kategorii istnieje w języku.
+ */
+export function ArticleLayout({ slug, content, lang = DEFAULT_LANG }: Props) {
+  const site = getSite(lang);
+  const page = site.pages[slug];
+  const article = page?.article;
+  if (!page || !article) throw new Error(`Brak metadanych artykułu dla "${slug}" (${lang})`);
+  const { ui, magazine } = site;
 
   const title = article.headline;
   const category = article.articleSection[0];
+  const categoryHref = site.pages["category-wewnetrzne-place-zabaw"]?.path;
+  const backHref = site.pages["play-magazine"]?.path;
   const published = page.datePublished ? publishDate(page.datePublished) : undefined;
-  const related = posts.filter((p) => p.slug !== slug).slice(0, RELATED_COUNT);
+  const related = magazine.posts.filter((p) => p.slug !== slug).slice(0, RELATED_COUNT);
 
   // Spis treści obejmuje nagłówki treści oraz sekcję "Więcej artykułów" (jak w oryginale).
   const toc: TocItem[] = [
     ...content.headings,
     {
-      id: relatedHeadingId,
-      text: "Więcej artykułów",
+      id: relatedHeadingId(ui.article),
+      text: ui.article.more,
       level: 2,
-      children: related.map((p) => ({ id: relatedPostId(p), text: p.title, level: 3 })),
+      children: related.map((p) => ({ id: relatedPostId(ui.article, magazine.postHref(p)), text: p.title, level: 3 })),
     },
   ];
 
@@ -67,10 +74,12 @@ export function ArticleLayout({ slug, content }: Props) {
       <div className={styles.columns}>
         <header className={styles.aside}>
           <div className={styles.asideInner}>
-            <AppLink href="/pl/play-magazine/" className={styles.back}>
-              <BackArrow />
-              <span>Wróc do artykułów</span>
-            </AppLink>
+            {backHref && (
+              <AppLink href={backHref} className={styles.back}>
+                <BackArrow />
+                <span>{ui.article.back}</span>
+              </AppLink>
+            )}
 
             <ul className={styles.meta}>
               {published && (
@@ -78,11 +87,7 @@ export function ArticleLayout({ slug, content }: Props) {
                   <time dateTime={page.datePublished}>{published.label}</time>
                 </li>
               )}
-              {category && (
-                <li>
-                  <a href={`/pl/category/${termSlug(category)}/`}>{category}</a>
-                </li>
-              )}
+              {category && <li>{categoryHref ? <a href={categoryHref}>{category}</a> : category}</li>}
             </ul>
 
             <h1 className={styles.title}>{title}</h1>
@@ -90,16 +95,16 @@ export function ArticleLayout({ slug, content }: Props) {
         </header>
 
         <div className={styles.main}>
-          <TableOfContents items={toc} />
+          <TableOfContents items={toc} title={ui.article.toc} />
           <div className={bodyStyles.body}>{content.body}</div>
         </div>
       </div>
 
       <div className={styles.shareWrap}>
-        <ShareLinks path={page.path} title={title} />
+        <ShareLinks path={page.path} title={title} labels={ui.article} />
       </div>
 
-      <RelatedPosts posts={related} />
+      <RelatedPosts posts={related} hrefFor={magazine.postHref} labels={ui.article} />
     </article>
   );
 }

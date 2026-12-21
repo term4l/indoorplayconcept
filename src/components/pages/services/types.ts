@@ -30,7 +30,8 @@ export type HeroBlock = {
   titleSize: number;
   /** Rozmiar tytułu na telefonie (domyślnie 30). */
   titleSizeMobile?: number;
-  lead: string;
+  /** Lead pod tytułem; może zawierać pogrubioną frazę (oryginał xx: np. „Umbau der Spielhalle”). */
+  lead: Rich;
   /** Kolor leadu (domyślnie #d4d4d4); montaż ma w oryginale #e5e7eb. */
   leadColor?: string;
   /** Rozmiar leadu na telefonie (domyślnie 16). */

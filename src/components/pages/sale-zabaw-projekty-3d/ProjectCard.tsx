@@ -2,7 +2,9 @@
 
 import Image from "next/image";
 import { useState, type KeyboardEvent, type MouseEvent } from "react";
+import type { CatalogLabels } from "@/data/content/projekty-3d-view";
 import type { Project } from "@/data/content/sale-zabaw-projekty-3d";
+import { fmt, fmtNodes } from "@/lib/fmt";
 import styles from "./Projects.module.css";
 
 export const projectDims = (p: Project, unit = "m") => `${p.length}×${p.width}×${p.height} ${unit}`;
@@ -14,6 +16,8 @@ type Props = {
   variant?: "grid" | "slider";
   compared?: boolean;
   onToggleCompare?: () => void;
+  /** Teksty karty (catalog.card z języka strony). */
+  labels: CatalogLabels["card"];
 };
 
 async function copyToClipboard(text: string) {
@@ -30,7 +34,7 @@ async function copyToClipboard(text: string) {
   if (!ok) throw new Error("copy_failed");
 }
 
-export function ProjectCard({ project: p, onOpen, variant = "grid", compared = false, onToggleCompare }: Props) {
+export function ProjectCard({ project: p, onOpen, variant = "grid", compared = false, onToggleCompare, labels }: Props) {
   const isSlider = variant === "slider";
   const [copied, setCopied] = useState(false);
 
@@ -42,7 +46,7 @@ export function ProjectCard({ project: p, onOpen, variant = "grid", compared = f
         setCopied(true);
         window.setTimeout(() => setCopied(false), 1200);
       })
-      .catch(() => window.prompt("Skopiuj link:", link));
+      .catch(() => window.prompt(labels.copyPrompt, link));
   }
 
   function onKeyDown(e: KeyboardEvent<HTMLElement>) {
@@ -59,7 +63,7 @@ export function ProjectCard({ project: p, onOpen, variant = "grid", compared = f
       data-project-id={p.id}
       role="button"
       tabIndex={0}
-      aria-label={`Podgląd: ${p.title}`}
+      aria-label={fmt(labels.preview, { title: p.title })}
       onClick={onOpen}
       onKeyDown={onKeyDown}
     >
@@ -78,7 +82,7 @@ export function ProjectCard({ project: p, onOpen, variant = "grid", compared = f
                   onToggleCompare?.();
                 }}
               >
-                <span>Porównaj</span>
+                <span>{labels.compare}</span>
                 <span className={styles.check} aria-hidden="true">
                   <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
                     <path d="M20.285 6.709a1 1 0 0 1 0 1.414l-10.01 10.01a1 1 0 0 1-1.414 0L3.715 13a1 1 0 1 1 1.414-1.414l4.025 4.025 9.303-9.302a1 1 0 0 1 1.414 0z" />
@@ -89,8 +93,8 @@ export function ProjectCard({ project: p, onOpen, variant = "grid", compared = f
                 type="button"
                 className={`${styles.thumbBtn} ${styles.copyBtn}`}
                 data-copied={copied || undefined}
-                aria-label="Kopiuj link do projektu"
-                title="Kopiuj link do projektu"
+                aria-label={labels.copyLink}
+                title={labels.copyLink}
                 onClick={onCopy}
               >
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -99,7 +103,7 @@ export function ProjectCard({ project: p, onOpen, variant = "grid", compared = f
               </button>
             </div>
           )}
-          <div className={styles.price}>od {p.price}</div>
+          <div className={styles.price}>{fmtNodes(labels.from, { price: p.price })}</div>
         </div>
       </div>
       <div className={styles.txt}>
@@ -107,9 +111,9 @@ export function ProjectCard({ project: p, onOpen, variant = "grid", compared = f
         <div className={styles.row2}>
           <span className={styles.pill}>{p.age}</span>
           <div className={styles.metaLine}>
-            <span className={styles.pill}>Wymiary: {projectDims(p)}</span>
+            <span className={styles.pill}>{fmtNodes(labels.dims, { dims: projectDims(p) })}</span>
             <span className={styles.projNo}>
-              {!isSlider && <span className={styles.projLabel}>Projekt:</span>}
+              {!isSlider && <span className={styles.projLabel}>{labels.project}</span>}
               <span>{p.code}</span>
             </span>
           </div>

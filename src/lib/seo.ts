@@ -1,17 +1,54 @@
 import type { Metadata } from "next";
-import { languages } from "@/data/navigation";
-import { pages, persons, type PageKey, type PageSeo } from "@/data/pages";
+import { availableLangs, getSite } from "@/data/i18n";
+import type { PageKey, PageSeo } from "@/data/pages";
+import { languages, type Lang } from "./locale";
 import { GOOGLE_SITE_VERIFICATION, LOGO_URL, SITE_NAME, SITE_URL, absoluteUrl } from "./site";
 
 type MetaOptions = {
+  /** Wersja językowa (domyślnie PL). */
+  lang?: Lang;
   /** Nadpisuje canonical/url, np. dla kolejnych stron paginacji. */
   path?: string;
   /** Nadpisuje tytuł, np. "… - Strona 2 z 3". */
   title?: string;
 };
 
-export function pageMetadata(key: PageKey, { path, title }: MetaOptions = {}): Metadata {
-  const page: PageSeo = pages[key];
+/** Wpis rejestru SEO strony w danym języku; brak = błąd programisty (strona nie istnieje w tym języku). */
+export function seoPage(key: PageKey, lang: Lang = "pl"): PageSeo {
+  const page = getSite(lang).pages[key];
+  if (!page) throw new Error(`Brak strony „${key}” w rejestrze języka „${lang}”`);
+  return page;
+}
+
+/** Liczba stron listy (Play Magazine / archiwum kategorii) w danym języku; 1 dla zwykłych stron. */
+function listPages(key: PageKey, lang: Lang): number {
+  const { magazine } = getSite(lang);
+  if (key === "play-magazine") return magazine.totalPages();
+  if (key === "category-wewnetrzne-place-zabaw") return magazine.categoryTotalPages();
+  return 1;
+}
+
+/**
+ * Odnośniki hreflang strony: odpowiedniki w dostępnych językach plus x-default → wersja PL (a gdy jej nie ma – sama strona).
+ * Dla kolejnych stron list (…/page/N/) wskazuje N-tą stronę w językach, które mają tyle stron (oryginał xx też miał
+ * hreflang na stronie 2). Używane w <head> (pageMetadata) i w /sitemap.xml.
+ */
+export function hreflangFor(key: PageKey, lang: Lang, url: string): Record<string, string> {
+  const page = seoPage(key, lang);
+  const n = Number(/\/page\/(\d+)\/$/.exec(url)?.[1] ?? 1);
+  const out: Record<string, string> = {};
+  for (const [code, path] of Object.entries(page.hreflang ?? {})) {
+    if (!path || code === "x-default" || !availableLangs().includes(code as Lang)) continue;
+    if (n === 1) out[code] = path;
+    else if (listPages(key, code as Lang) >= n) out[code] = `${path}page/${n}/`;
+  }
+  out["x-default"] = out.pl ?? url;
+  return out;
+}
+
+export function pageMetadata(key: PageKey, { lang = "pl", path, title }: MetaOptions = {}): Metadata {
+  const site = getSite(lang);
+  const page = seoPage(key, lang);
   const url = path ?? page.path;
   const fullTitle = title ?? page.title;
   const isPaged = url !== page.path;
@@ -20,8 +57,8 @@ export function pageMetadata(key: PageKey, { path, title }: MetaOptions = {}): M
 
   // Etykiety twittera jak w Yoast: dla wpisów autor + czas czytania, dla stron sam czas czytania.
   const twitterLabels: [string, string][] = [
-    ...(article ? [["Napisane przez", article.author] as [string, string]] : []),
-    ...(page.readingTime ? [["Szacowany czas czytania", page.readingTime] as [string, string]] : []),
+    ...(article ? [[site.ui.seo.writtenBy, article.author] as [string, string]] : []),
+    ...(page.readingTime ? [[site.ui.seo.readingTime, page.readingTime] as [string, string]] : []),
   ];
 
   return {
@@ -30,12 +67,12 @@ export function pageMetadata(key: PageKey, { path, title }: MetaOptions = {}): M
     authors: article ? [{ name: article.author }] : undefined,
     alternates: {
       canonical: url,
-      languages: isPaged ? undefined : page.hreflang,
+      languages: hreflangFor(key, lang, url),
     },
     openGraph: {
       type: page.ogType ?? "article",
-      locale: "pl_PL",
-      alternateLocale: languages.filter((l) => l.code !== "pl").map((l) => l.ogLocale),
+      locale: site.ogLocale,
+      alternateLocale: languages.filter((l) => l.code !== lang).map((l) => l.ogLocale),
       title: fullTitle,
       description: page.description,
       url,
@@ -83,14 +120,19 @@ export const rootMetadata: Metadata = {
  * Graf schema.org w układzie Yoast: WebPage (+ CollectionPage), obraz główny, okruszki, WebSite, Organization.
  * `extra` pozwala dołożyć węzły specyficzne dla strony (np. FAQPage, ContactPage).
  */
-export function pageJsonLd(key: PageKey, { path, extra = [] }: { path?: string; extra?: object[] } = {}) {
-  const page: PageSeo = pages[key];
+export function pageJsonLd(key: PageKey, { lang = "pl", path, extra = [] }: { lang?: Lang; path?: string; extra?: object[] } = {}) {
+  const site = getSite(lang);
+  const page = seoPage(key, lang);
   const url = absoluteUrl(path ?? page.path);
-  const home = absoluteUrl("/pl/");
+  const home = absoluteUrl(`/${lang}/`);
+  const inLanguage = site.htmlLang;
+  const homeName = site.ui.seo.home;
   const imageId = `${url}#primaryimage`;
   // primaryImage to ścieżka względna (/images/…) – w JSON-LD potrzebny adres bezwzględny.
   const primaryImage = page.primaryImage && absoluteUrl(page.primaryImage);
-  const isHome = page.path === "/pl/";
+  const isHome = page.path === `/${lang}/`;
+  // Autor artykułu: w rejestrze PL @id jest bezwzględny, w pakietach innych języków względny (/en/#/schema/person/…).
+  const authorId = page.article ? (page.article.authorId.startsWith("/") ? absoluteUrl(page.article.authorId) : page.article.authorId) : undefined;
 
   return {
     "@context": "https://schema.org",
@@ -111,7 +153,7 @@ export function pageJsonLd(key: PageKey, { path, extra = [] }: { path?: string; 
         dateModified: page.dateModified,
         description: page.description,
         breadcrumb: { "@id": `${url}#breadcrumb` },
-        inLanguage: "pl-PL",
+        inLanguage,
         ...(!page.collection && { potentialAction: [{ "@type": "ReadAction", target: [url] }] }),
       },
       ...(page.article
@@ -120,7 +162,7 @@ export function pageJsonLd(key: PageKey, { path, extra = [] }: { path?: string; 
               "@type": "Article",
               "@id": `${url}#article`,
               isPartOf: { "@id": url },
-              author: { name: page.article.author, "@id": page.article.authorId },
+              author: { name: page.article.author, "@id": authorId },
               headline: page.article.headline,
               datePublished: page.datePublished,
               dateModified: page.dateModified,
@@ -129,20 +171,20 @@ export function pageJsonLd(key: PageKey, { path, extra = [] }: { path?: string; 
               publisher: { "@id": `${home}#organization` },
               ...(primaryImage && { image: { "@id": imageId }, thumbnailUrl: primaryImage }),
               articleSection: page.article.articleSection,
-              inLanguage: "pl-PL",
+              inLanguage,
             },
           ]
         : []),
       ...(primaryImage
-        ? [{ "@type": "ImageObject", inLanguage: "pl-PL", "@id": imageId, url: primaryImage, contentUrl: primaryImage }]
+        ? [{ "@type": "ImageObject", inLanguage, "@id": imageId, url: primaryImage, contentUrl: primaryImage }]
         : []),
       {
         "@type": "BreadcrumbList",
         "@id": `${url}#breadcrumb`,
         itemListElement: (isHome
-          ? [{ name: "Strona główna" }]
+          ? [{ name: homeName }]
           : [
-              { name: "Strona główna", item: home },
+              { name: homeName, item: home },
               ...(page.breadcrumbParent ? [{ name: page.breadcrumbParent.name, item: absoluteUrl(page.breadcrumbParent.path) }] : []),
               { name: page.breadcrumb },
             ]
@@ -162,7 +204,7 @@ export function pageJsonLd(key: PageKey, { path, extra = [] }: { path?: string; 
             "query-input": { "@type": "PropertyValueSpecification", valueRequired: true, valueName: "search_term_string" },
           },
         ],
-        inLanguage: "pl-PL",
+        inLanguage,
       },
       {
         "@type": "Organization",
@@ -171,7 +213,7 @@ export function pageJsonLd(key: PageKey, { path, extra = [] }: { path?: string; 
         url: home,
         logo: {
           "@type": "ImageObject",
-          inLanguage: "pl-PL",
+          inLanguage,
           "@id": `${home}#/schema/logo/image/`,
           url: LOGO_URL,
           contentUrl: LOGO_URL,
@@ -181,7 +223,7 @@ export function pageJsonLd(key: PageKey, { path, extra = [] }: { path?: string; 
         },
         image: { "@id": `${home}#/schema/logo/image/` },
       },
-      ...(page.article && persons[page.article.authorId] ? [persons[page.article.authorId]] : []),
+      ...(authorId && site.persons[authorId] ? [site.persons[authorId]] : []),
       ...extra,
     ],
   };
