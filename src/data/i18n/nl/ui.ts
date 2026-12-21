@@ -86,7 +86,7 @@ export const ui = {
     xmlNote: "Sitemap voor zoekmachines (XML):",
   },
   carousel: {
-    goToSlide: "Ga naar dia {n}",
+    goToSlide: "Ga naar slide {n}",
     prev: "Vorige",
     next: "Volgende",
     slideOf: "{n} van {total}",

@@ -164,7 +164,7 @@ export const kalkulatorRoiView = {
         suffix: ".",
       },
       invalid: "Veuillez saisir une adresse e-mail valide.",
-      noConsent: "Veuillez cocher le consentement au traitement des données.",
+      noConsent: "Veuillez cocher la case de consentement au traitement des données.",
       sending: "Envoi en cours…",
       sent: "Envoyé ! Vérifiez votre boîte e-mail.",
       failed: "L’envoi du message a échoué. Veuillez réessayer plus tard.",

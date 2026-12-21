@@ -7,7 +7,7 @@
 export const ui = {
   skipToContent: "Zum Inhalt springen",
   nav: {
-    menuLabel: "Menu",
+    menuLabel: "Menü",
     menuToggle: "Menü Umschalter",
     expand: "Aufklappen",
     collapse: "Zuklappen",
@@ -95,7 +95,7 @@ export const ui = {
     xmlNote: "Sitemap für Suchmaschinen (XML):",
   },
   carousel: {
-    goToSlide: "Gehe zu Folie {n}",
+    goToSlide: "Zu Folie {n} wechseln",
     prev: "Voriger",
     next: "Nächster",
     /** aria-label einer Folie: „2 von 5“. */

@@ -34,7 +34,7 @@ export const formsView: FormsViewContent = {
     too_many_fields: "Trop de champs.",
     field_too_long: "Le contenu du champ est trop long.",
     too_many_files: "{max} pièces jointes maximum.",
-    bad_file_type: "Seuls les photos et les vidéos sont acceptées.",
+    bad_file_type: "Seules les photos et les vidéos sont acceptées.",
     files_too_large: "Les pièces jointes sont trop volumineuses (4 Mo maximum au total). Envoyez les fichiers plus volumineux par e-mail ou via WhatsApp.",
     invalid_roi: "Données du calculateur incorrectes.",
     delivery_failed: "L’envoi a échoué. Réessayez ou appelez-nous.",

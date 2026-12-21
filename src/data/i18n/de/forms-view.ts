@@ -26,7 +26,7 @@ export const formsView: FormsViewContent = {
   },
   errors: {
     unknown_form: "Unbekanntes Formular.",
-    bad_origin: "Unzulässige Herkunft der Anfrage.",
+    bad_origin: "Die Anfrage stammt aus einer nicht zulässigen Quelle.",
     rate_limited: "Zu viele Anfragen. Bitte versuchen Sie es in einigen Minuten erneut oder rufen Sie uns an.",
     bad_request: "Ungültige Formulardaten.",
     missing_fields: "Bitte füllen Sie die Pflichtfelder aus.",

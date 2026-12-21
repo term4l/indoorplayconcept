@@ -6,7 +6,7 @@
 export const ui = {
   skipToContent: "Ir al contenido",
   nav: {
-    menuLabel: "Menu",
+    menuLabel: "Menú",
     menuToggle: "Alternar menú",
     expand: "Desplegar",
     collapse: "Contraer",
@@ -51,7 +51,7 @@ export const ui = {
   },
   project: {
     toc: {
-      description: "Descripción del proyecto",
+      description: "Descripción de la realización",
       gallery: "Galería de fotos",
       specs: "Datos técnicos",
       advantages: "Ventajas",
@@ -63,7 +63,7 @@ export const ui = {
     tocTitle: "Índice",
     priceLabel: "Precio del conjunto",
     priceNote: "Precio base. Montaje y adaptaciones tras la auditoría.",
-    cta: "Pide más detalles",
+    cta: "Solicita más detalles",
     readMore: "Más »",
     readMoreAria: "Leer más sobre {title}",
     gallery: {

@@ -135,7 +135,7 @@ export const zgloszenieSerwisoweView = {
       add: "Añadir archivos",
       whatsapp: "Enviar por WhatsApp",
       mail: "Enviar por correo",
-      remove: "quitar",
+      remove: "eliminar",
       skipped: "Se omitieron {skipped} archivo(s): máximo 4 MB en total y {max} archivos. Envía el material más grande por correo o por WhatsApp.",
       note: "Lo ideal: una foto general (contexto), un primer plano de la avería y un vídeo corto (si aplica).",
     },

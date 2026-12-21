@@ -54,7 +54,7 @@ export const ui = {
   },
   project: {
     toc: {
-      description: "Project Overview",
+      description: "Project Description",
       gallery: "Photo Gallery",
       specs: "Technical Data",
       advantages: "Benefits",

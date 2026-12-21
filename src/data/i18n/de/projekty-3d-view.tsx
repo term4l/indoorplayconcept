@@ -110,7 +110,7 @@ export const projekty3dView = {
     empty: "Keine Ergebnisse.",
     showMore: "Mehr anzeigen",
     openCompare: "Vergleichen",
-    maxCompare: "Maximal 5 Positionen.",
+    maxCompare: "Maximal 5 Projekte.",
     prevProjects: "Vorherige Projekte",
     nextProjects: "Nächste Projekte",
     range: { label: "Bereich", left: "Linker Griff", right: "Rechter Griff", from: "von", to: "bis" },
@@ -137,7 +137,7 @@ export const projekty3dView = {
     comparison: {
       label: "Vergleich",
       title: "Vergleich",
-      empty: "Keine Positionen zum Vergleichen.",
+      empty: "Keine Projekte zum Vergleichen.",
       category: "Kategorie:",
       dims: "Maße:",
       tags: "Tags:",

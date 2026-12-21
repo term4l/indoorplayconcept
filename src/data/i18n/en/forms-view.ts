@@ -12,7 +12,7 @@ export const formsView: FormsViewContent = {
     media: "Press enquiry",
     "projekty-3d": "3D project inquiry",
     "kalkulator-roi": "ROI calculator result",
-    kariera: "Application – career",
+    kariera: "Career application",
   },
   sending: "Sending…",
   defaultSuccess: "Thank you! Your message has been sent.",
