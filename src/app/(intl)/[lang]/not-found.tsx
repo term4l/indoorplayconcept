@@ -6,7 +6,8 @@ import { isLang, type Lang } from "@/lib/locale";
 
 async function currentLang(): Promise<Lang> {
   const value = await rootLang();
-  return typeof value === "string" && isLang(value) && sites[value] ? value : "en";
+  // Nieznany prefiks (/xx/…) → dokument i teksty PL, jak na stronie 404 wersji polskiej.
+  return typeof value === "string" && isLang(value) && sites[value] ? value : "pl";
 }
 
 export async function generateMetadata(): Promise<Metadata> {

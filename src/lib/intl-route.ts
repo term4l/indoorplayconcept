@@ -4,10 +4,20 @@ import type { SiteContent } from "@/data/i18n/types";
 import type { PageKey } from "@/data/pages";
 import { isLang, type Lang } from "@/lib/locale";
 
-/** Język z parametru trasy /[lang]/ – tylko zarejestrowane wersje inne niż PL, inaczej 404. */
-export async function intlLang(params: Promise<{ lang: string }>): Promise<Lang> {
+/** Język z parametru trasy /[lang]/, jeśli to zarejestrowana wersja inna niż PL; inaczej undefined. */
+export async function tryIntlLang(params: Promise<{ lang: string }>): Promise<Lang | undefined> {
   const { lang } = await params;
-  if (!isLang(lang) || lang === "pl" || !sites[lang]) notFound();
+  return isLang(lang) && lang !== "pl" && sites[lang] ? lang : undefined;
+}
+
+/**
+ * Język z parametru trasy /[lang]/ – tylko zarejestrowane wersje inne niż PL, inaczej 404.
+ * Wołać z treści strony, nie z generateMetadata: notFound() rzucone przy metadanych omija not-found.tsx
+ * i daje domyślną, angielską stronę 404 Next.
+ */
+export async function intlLang(params: Promise<{ lang: string }>): Promise<Lang> {
+  const lang = await tryIntlLang(params);
+  if (!lang) notFound();
   return lang;
 }
 
