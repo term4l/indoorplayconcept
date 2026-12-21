@@ -6,13 +6,14 @@
 import type { FormsViewContent } from "@/data/content/forms-view";
 
 export const formsView: FormsViewContent = {
+  // Tematy maili do zespołu IPC po polsku z kodem języka formularza (decyzja 21.12.2026).
   subjects: {
-    "zgloszenie-serwisowe": "Service request",
-    dostawcy: "Supplier / partner submission",
-    media: "Press enquiry",
-    "projekty-3d": "3D project inquiry",
-    "kalkulator-roi": "ROI calculator result",
-    kariera: "Career application",
+    "zgloszenie-serwisowe": "Zgłoszenie serwisowe (EN)",
+    dostawcy: "Zgłoszenie dostawcy / partnera (EN)",
+    media: "Zapytanie od mediów (EN)",
+    "projekty-3d": "Zapytanie o projekt 3D (EN)",
+    "kalkulator-roi": "Wynik kalkulatora ROI (EN)",
+    kariera: "Aplikacja – kariera (EN)",
   },
   sending: "Sending…",
   defaultSuccess: "Thank you! Your message has been sent.",
