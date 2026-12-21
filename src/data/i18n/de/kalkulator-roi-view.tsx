@@ -2,6 +2,7 @@
  * Texte der Seite „ROI-Rechner“ (/de/roi-kalkulator/) – 1:1 von indoorplayconcept.com/de/roi-kalkulator/.
  * Struktur und Exportname wie in src/data/content/kalkulator-roi-view.tsx (PL). Texte ohne Gegenstück im Original
  * (E-Mail-Zustimmung, Statusmeldungen, Bereichstitel) sind einfache Übersetzungen – siehe uwagi/braki/de-widoki.md.
+ * Anrede: das Original mischt „du“ und „Sie“ – hier einheitlich „Sie“ (Entscheidung 21.12.2026, uwagi/braki/de-poprawki-2026-12-21.md).
  */
 import type { RoiCalculatorLabels } from "@/data/content/kalkulator-roi-view";
 
@@ -10,7 +11,7 @@ export const kalkulatorRoiView = {
     image: "/images/kalkulator-roi/hero.webp",
     kicker: "ROI-KALKULATOR",
     title: "ROI-Rechner",
-    lead: "Gib deine eigenen Annahmen ein. Sieh dir geschätzte Einnahmen, Kosten und die ungefähre Amortisationszeit an.",
+    lead: "Geben Sie Ihre eigenen Annahmen ein. Sehen Sie sich geschätzte Einnahmen, Kosten und die ungefähre Amortisationszeit an.",
   },
   intro: {
     heading: "Wie hoch ist die Investitionsrendite (ROI) für einen Indoor-Spielplatz?",
@@ -25,8 +26,8 @@ export const kalkulatorRoiView = {
           Funktionalität, Sicherheit und Rentabilität verbinden.
         </p>
         <p>
-          Der ROI-Rechner von Indoor Play Concept ist ein einfaches Tool, mit dem sich abschätzen lässt, wie lange die Amortisation deiner
-          Investition in deinen Spielplatz dauert. Anhand von Daten wie der Bevölkerung im Einzugsgebiet, dem Besucheranteil, dem
+          Der ROI-Rechner von Indoor Play Concept ist ein einfaches Tool, mit dem sich abschätzen lässt, wie lange die Amortisation Ihrer
+          Investition in Ihren Spielplatz dauert. Anhand von Daten wie der Bevölkerung im Einzugsgebiet, dem Besucheranteil, dem
           Ticketpreis oder den Fixkosten lässt sich schnell prüfen, ob die geplante Umsetzung rentabel ist und wann sie beginnt, Gewinn zu
           erwirtschaften.
         </p>
@@ -64,42 +65,42 @@ export const kalkulatorRoiView = {
           Warum sich die Nutzung des Rechners lohnt
         </div>
         <p>
-          Genau deshalb lohnt es sich, sich kurz Zeit zu nehmen und den Rechner auszufüllen. Er hilft dir, das Potenzial deines Parks zu
-          erkennen, falsche Annahmen zu vermeiden und Entscheidungen auf Basis von Fakten zu treffen. Euer Erfolg ist unser Erfolg, je
-          besser du die Zahlen kennst, desto sicherer gestaltest du die Zukunft.
+          Genau deshalb lohnt es sich, sich kurz Zeit zu nehmen und den Rechner auszufüllen. Er hilft Ihnen, das Potenzial Ihres Parks zu
+          erkennen, falsche Annahmen zu vermeiden und Entscheidungen auf Basis von Fakten zu treffen. Ihr Erfolg ist unser Erfolg, je
+          besser Sie die Zahlen kennen, desto sicherer gestalten Sie die Zukunft.
         </p>
-        <p>Starte mit der Analyse. Prüfe, welche Ergebnisse deine Idee in unserem ROI-Rechner liefert, und dann sprechen wir über das Konzept.</p>
+        <p>Starten Sie mit der Analyse. Prüfen Sie, welche Ergebnisse Ihre Idee in unserem ROI-Rechner liefert, und dann sprechen wir über das Konzept.</p>
       </>
     ),
   },
   interpret: {
     heading: "Wie die Ergebnisse zu interpretieren sind",
-    text: "Der Rechner zeigt ein orientierendes Ergebnis auf Basis deiner Angaben. Betrachte es als Ausgangspunkt für ein Gespräch über Budget und Betriebsmodell. Die Ergebnisse hängen vom lokalen Markt und der Organisation der Abläufe ab.",
+    text: "Der Rechner zeigt ein orientierendes Ergebnis auf Basis Ihrer Angaben. Betrachten Sie es als Ausgangspunkt für ein Gespräch über Budget und Betriebsmodell. Die Ergebnisse hängen vom lokalen Markt und der Organisation der Abläufe ab.",
     notes: (
       <>
         <p>Bevölkerung und Besucher: bei einem neuen Standort in der Regel 2-5 % der Bevölkerung pro Monat. Lokal verifizieren.</p>
         <p>Umsatz pro Kind: Eintritt plus Zusatzumsätze (Gastronomie, Automaten, Geburtstage).</p>
-        <p>Personalkosten: abhängig von Einsatzplanung und Fläche. Berücksichtige Pausen, Schulungen und Saisonabhängigkeit.</p>
+        <p>Personalkosten: abhängig von Einsatzplanung und Fläche. Berücksichtigen Sie Pausen, Schulungen und Saisonabhängigkeit.</p>
         <p>Leasing: meist 5-7 Jahre; die Kosten beeinflussen die Amortisationszeit.</p>
       </>
     ),
     tips: {
       heading: "Praxistipps",
       items: [
-        "Analysiere Wochenend- und Wochentagsverkehr – passe die Öffnungszeiten an.",
-        "Plane technische Prüfungen im Voraus (EN 1176/1177).",
-        "Beobachte Kundenfeedback – kleine Anpassungen haben oft große Wirkung.",
-        "Kombiniere Geburtstagspakete mit Gastronomie – das erleichtert Eltern die Entscheidung.",
+        "Analysieren Sie Wochenend- und Wochentagsverkehr – passen Sie die Öffnungszeiten an.",
+        "Planen Sie technische Prüfungen im Voraus (EN 1176/1177).",
+        "Beobachten Sie Kundenfeedback – kleine Anpassungen haben oft große Wirkung.",
+        "Kombinieren Sie Geburtstagspakete mit Gastronomie – das erleichtert Eltern die Entscheidung.",
       ],
     },
   },
   assumptions: {
     heading: "Grundannahmen",
-    text: "Gib deine Daten ein und beobachte, wie sich das Ergebnis verändert. Der Rechner berechnet alles automatisch neu.",
+    text: "Geben Sie Ihre Daten ein und beobachten Sie, wie sich das Ergebnis verändert. Der Rechner berechnet alles automatisch neu.",
   },
   results: {
     heading: "Berechnungsergebnisse",
-    cta: "Lass uns über deine Annahmen sprechen",
+    cta: "Lassen Sie uns über Ihre Annahmen sprechen",
     note: "Die Ergebnisse sind Richtwerte. Gemeinsam prüfen wir das lokale Potenzial und das optimale Betriebsmodell.",
   },
   calculator: {

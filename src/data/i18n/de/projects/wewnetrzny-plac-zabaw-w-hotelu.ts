@@ -64,7 +64,7 @@ export const wewnetrznyPlacZabawWHotelu: ProjectPageData = {
         "full": "/images/sale-zabaw-projekty-3d/pm-pa001.webp",
         "width": 1920,
         "height": 1080,
-        "alt": ""
+        "alt": "3D-Visualisierung des Projekts Indoor-Spielplatz im Hotel – Magische Arena"
       }
     ]
   },

@@ -2,6 +2,7 @@
  * Texte der Seite „3D-Projekte“ (/de/3d-designs-fur-spielzimmer/) und des Projektkatalogs (Karten, Filter, Vergleich, Vorschau, Anfrage) –
  * 1:1 von indoorplayconcept.com/de/3d-designs-fur-spielzimmer/. Struktur und Exportname wie in src/data/content/projekty-3d-view.tsx (PL).
  * Texte ohne Gegenstück im Original sind einfache Übersetzungen (siehe uwagi/braki/de-widoki.md, Abschnitt PROPOZYCJE).
+ * Anrede: „du“ des Originals → einheitlich „Sie“ (Entscheidung 21.12.2026, uwagi/braki/de-poprawki-2026-12-21.md).
  */
 import type { PageKey } from "@/data/pages";
 import type { CatalogLabels } from "@/data/content/projekty-3d-view";
@@ -11,9 +12,9 @@ const links: { page: PageKey; label: string }[] = [{ page: "montaz-sal-zabaw", l
 export const projekty3dView = {
   hero: {
     image: "/images/sale-zabaw-projekty-3d/hero.webp",
-    kicker: "Indoor-Spielplätze: WÄHLE BEWUSST",
+    kicker: "Indoor-Spielplätze: WÄHLEN SIE BEWUSST",
     title: "Indoor-Spielplätze: 3D-Projekte",
-    lead: "Fertige Konzepte für Indoor-Spielplätze, entwickelt mit Blick auf Investoren. Wähle ein Projekt, das wir an deine Fläche und dein Budget anpassen oder neu planen, mit voller Unterstützung in jeder Phase.",
+    lead: "Fertige Konzepte für Indoor-Spielplätze, entwickelt mit Blick auf Investoren. Wählen Sie ein Projekt, das wir an Ihre Fläche und Ihr Budget anpassen oder neu planen, mit voller Unterstützung in jeder Phase.",
     cta: "Projekte ansehen",
   },
   readMore: { more: "Mehr lesen", less: "Weniger anzeigen" },
@@ -58,7 +59,7 @@ export const projekty3dView = {
         <li>und Architekten, die fertige Konzepte für ihre Innenraumprojekte benötigen.</li>
       </ul>
       <p>
-        Wähle einfach den Entwurf, der am besten zum Charakter der Anlage passt, und wir passen ihn an Maße, Raumhöhe, Budget und die Zielaltersgruppe der Nutzer an. Wir können das Konzept auch erweitern, indem wir interaktive Lichtelemente, sensorische Module oder Entspannungsbereiche für Eltern hinzufügen.
+        Wählen Sie einfach den Entwurf, der am besten zum Charakter der Anlage passt, und wir passen ihn an Maße, Raumhöhe, Budget und die Zielaltersgruppe der Nutzer an. Wir können das Konzept auch erweitern, indem wir interaktive Lichtelemente, sensorische Module oder Entspannungsbereiche für Eltern hinzufügen.
       </p>
       <div role="heading" aria-level={2}>
         Warum es sich lohnt, mit einem fertigen Entwurf zu starten
@@ -70,7 +71,7 @@ export const projekty3dView = {
         Wichtig ist auch: Jeder Entwurf für Indoor-Spielplätze wird im realen Maßstab erstellt und ist für die weitere technische Ausarbeitung vorbereitet. So lässt sich präzise einschätzen, wie viel Fläche benötigt wird, um ein optimales Gleichgewicht aus Spiel und Sicherheit zu erreichen. Das ist auch eine hervorragende Grundlage für Gespräche mit Ausführenden oder Innenraumplanern.
       </p>
       <p>
-        Wenn du einen Entwurf aus unserer Datenbank für Indoor-Spielplätze auswählst, erhältst du nicht nur ein Konzept, sondern auch die Unterstützung eines Teams, das jedes Konstruktionsdetail kennt. Wir beraten dich, wie Zonen platziert werden sollten, wo Eingänge sinnvoll sind und wie Akustik oder Beleuchtung gelöst werden können. Für uns ist das Alltag, für dich die Sicherheit, dass die Investition durchdacht ist.
+        Wenn Sie einen Entwurf aus unserer Datenbank für Indoor-Spielplätze auswählen, erhalten Sie nicht nur ein Konzept, sondern auch die Unterstützung eines Teams, das jedes Konstruktionsdetail kennt. Wir beraten Sie, wie Zonen platziert werden sollten, wo Eingänge sinnvoll sind und wie Akustik oder Beleuchtung gelöst werden können. Für uns ist das Alltag, für Sie die Sicherheit, dass die Investition durchdacht ist.
       </p>
       <div role="heading" aria-level={2}>
         Unser Ansatz beim Design
@@ -82,16 +83,16 @@ export const projekty3dView = {
         Wir möchten, dass jeder Entwurf etwas Einzigartiges hat: ein Detail, eine Farbwelt oder ein Layout, das im Gedächtnis bleibt. Uns ist wichtig, dass der Spielraum nicht nur attraktiv ist, sondern auch einen Wert bringt: Entwicklung fördert, verbindet und Kindern echte Freude an Bewegung gibt. Aus genau diesen Emotionen entsteht der nachhaltigste Effekt.
       </p>
       <div role="heading" aria-level={2}>
-        Vertraue auf Erfahrung
+        Vertrauen Sie auf Erfahrung
       </div>
       <p>
-        Indoor Play Concept ist ein Team, das seit Jahren Indoor-Spielplätze entwickelt. Wir verbinden Ästhetik mit Engineering und echter Produktionserfahrung. Deshalb kann jeder Entwurf, den du auf dieser Seite siehst, umgesetzt werden. Er ist nicht nur eine Visualisierung, sondern ein realer Vorschlag zur Umsetzung.
+        Indoor Play Concept ist ein Team, das seit Jahren Indoor-Spielplätze entwickelt. Wir verbinden Ästhetik mit Engineering und echter Produktionserfahrung. Deshalb kann jeder Entwurf, den Sie auf dieser Seite sehen, umgesetzt werden. Er ist nicht nur eine Visualisierung, sondern ein realer Vorschlag zur Umsetzung.
       </p>
       <p>
-        Ob du eine kompakte Spielzone für eine kleine Location suchst oder ein umfangreiches Modulsystem für ein großes Entertainment-Center, wir beginnen mit einem Gespräch. Wir starten damit, zu verstehen, welche Emotionen du bei deinen Gästen auslösen möchtest. Der Rest ist Erfahrung, Leidenschaft und Konsequenz in der Qualität.
+        Ob Sie eine kompakte Spielzone für eine kleine Location suchen oder ein umfangreiches Modulsystem für ein großes Entertainment-Center, wir beginnen mit einem Gespräch. Wir starten damit, zu verstehen, welche Emotionen Sie bei Ihren Gästen auslösen möchten. Der Rest ist Erfahrung, Leidenschaft und Konsequenz in der Qualität.
       </p>
       <p>
-        Jedes Projekt ist für uns eine Geschichte, und die besten Geschichten entstehen, wenn hinter dem Konzept ein Mensch steht, nicht nur ein Computer. Wir laden dich ein, unsere Projekte zu entdecken, die wir jede Woche hinzufügen, und mit uns über deine Idee zu sprechen.
+        Jedes Projekt ist für uns eine Geschichte, und die besten Geschichten entstehen, wenn hinter dem Konzept ein Mensch steht, nicht nur ein Computer. Wir laden Sie ein, unsere Projekte zu entdecken, die wir jede Woche hinzufügen, und mit uns über Ihre Idee zu sprechen.
       </p>
     </>
   ),

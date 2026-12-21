@@ -83,7 +83,7 @@ export const posts: Post[] = [
     title: "Farben im Indoor-Spielplatz: Licht und Materialien ohne Reizüberflutung wählen",
     excerpt: "Ein praktischer Leitfaden für Investoren und Betreiber von Familienunterhaltungszentren.",
     category: "Indoor-Spielplätze",
-    image: { src: "/images/sale-zabaw-projekty-3d/pm-pa001.webp", width: 1920, height: 1080, alt: "" },
+    image: { src: "/images/sale-zabaw-projekty-3d/pm-pa001.webp", width: 1920, height: 1080, alt: "3D-Visualisierung des Projekts Indoor-Spielplatz im Hotel – Magische Arena" },
   },
   {
     slug: "branding-sali-zabaw-jak-stworzyc-marke-ktora-rodziny-zapamietuja",
@@ -97,7 +97,7 @@ export const posts: Post[] = [
     title: "Interaktive Attraktionen für Indoor-Spielplätze: mehr Wiederbesuche ohne Komplettumbau",
     excerpt: "Ein praktischer Leitfaden für Investoren und Betreiber von Familienunterhaltungszentren.",
     category: "Indoor-Spielplätze",
-    image: { src: "/images/sale-zabaw-projekty-3d/pd-pa003.webp", width: 1920, height: 1080, alt: "" },
+    image: { src: "/images/sale-zabaw-projekty-3d/pd-pa003.webp", width: 1920, height: 1080, alt: "3D-Visualisierung des Projekts Indoor-Spielzentrum – Wasserhai" },
   },
   {
     slug: "model-biznesowy-fec-jak-budowac-przychody-wykraczajace-poza-sprzedaz",
@@ -111,14 +111,14 @@ export const posts: Post[] = [
     title: "Lernen durch Spielen: Wie eine gut geplante Spielfläche die Entwicklung von Kindern fördert",
     excerpt: "Ein praktischer Leitfaden für Investoren und Betreiber von Familienunterhaltungszentren.",
     category: "Indoor-Spielplätze",
-    image: { src: "/images/sale-zabaw-projekty-3d/pm-pa007.webp", width: 1920, height: 1080, alt: "" },
+    image: { src: "/images/sale-zabaw-projekty-3d/pm-pa007.webp", width: 1920, height: 1080, alt: "3D-Visualisierung des Projekts Indoor-Spielplatz „Unterwasserwelt“ im Fitnessstudio" },
   },
   {
     slug: "trampoliny-ninja-park-czy-laser-tag-jak-wybrac-atrakcje-fec-ktore",
     title: "Trampoline, Ninja Park oder Laser Tag? So wählen Sie umsatzstarke FEC-Attraktionen",
     excerpt: "Ein praktischer Leitfaden für Investoren und Betreiber von Familienunterhaltungszentren.",
     category: "Indoor-Spielplätze",
-    image: { src: "/images/sale-zabaw-projekty-3d/ps-pa004.webp", width: 1920, height: 1080, alt: "" },
+    image: { src: "/images/sale-zabaw-projekty-3d/ps-pa004.webp", width: 1920, height: 1080, alt: "3D-Visualisierung des Projekts Spielraum im Hotel – Vulkan" },
   },
   {
     slug: "jak-zaprojektowac-dochodowe-family-entertainment-center-10-kluczowych",

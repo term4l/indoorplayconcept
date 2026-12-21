@@ -165,11 +165,11 @@ export const homeView = {
     title: "Softplay Hersteller, Case Studies",
     before: {
       src: "/images/home/przed.webp",
-      alt: "",
+      alt: "FEC Belgien — Modernisierung eines Trampolinparks — vorher",
     },
     after: {
       src: "/images/home/po.webp",
-      alt: "",
+      alt: "FEC Belgien — Modernisierung eines Trampolinparks — nachher",
     },
     cardTitle: "FEC Belgien, Modernisierung eines Trampolinparks",
     tags: "Sicherheit • neue Zonen • vielfältigeres Angebot",

@@ -2,6 +2,7 @@
  * Texte der Seite „Serviceanfrage“ (/de/serviceanfrage/) – 1:1 von indoorplayconcept.com/de/serviceanfrage/.
  * Struktur und Exportname wie in src/data/content/zgloszenie-serwisowe-view.tsx (PL). Texte ohne Gegenstück im Original
  * sind einfache Übersetzungen (siehe uwagi/braki/de-widoki.md, Abschnitt PROPOZYCJE).
+ * Anrede: „du“ des Originals → einheitlich „Sie“ (Entscheidung 21.12.2026, uwagi/braki/de-poprawki-2026-12-21.md).
  */
 import type { ServiceFormLabels } from "@/data/content/zgloszenie-serwisowe-view";
 
@@ -70,7 +71,7 @@ export const zgloszenieSerwisoweView = {
   },
   formSection: {
     heading: "Service-Anfrageformular",
-    intro: "Fülle die Felder unten aus…",
+    intro: "Füllen Sie die Felder unten aus…",
   },
   contact: {
     heading: "Haben Sie Fragen oder möchten Sie lieber sprechen?",
@@ -89,7 +90,7 @@ export const zgloszenieSerwisoweView = {
       heading: "Kontaktdaten",
       name: { label: "Vor- und Nachname*", placeholder: "Max Mustermann" },
       phone: { label: "Telefon*", placeholder: "+48 ..." },
-      email: { label: "E‑Mail*", placeholder: "dein@mail.de" },
+      email: { label: "E‑Mail*", placeholder: "ihre@mail.de" },
     },
     venue: {
       heading: "Anlage & Standort",
@@ -101,10 +102,10 @@ export const zgloszenieSerwisoweView = {
     },
     map: {
       heading: "Anfahrt & Parken — auf der Karte markieren",
-      help: "Klicke auf die Karte, um Markierungen hinzuzufügen:",
+      help: "Klicken Sie auf die Karte, um Markierungen hinzuzufügen:",
       hint: (
         <>
-          Tipp: Nach dem Hinzufügen kannst du den Pin per <strong>Drag & Drop</strong> an die genaue Stelle ziehen.
+          Tipp: Nach dem Hinzufügen können Sie den Pin per <strong>Drag & Drop</strong> an die genaue Stelle ziehen.
         </>
       ),
       parking: "Service-Parkplatz",

@@ -66,7 +66,7 @@ export const wewnetrznaSalaZabaw: ProjectPageData = {
         "full": "/images/sale-zabaw-projekty-3d/pd-pa002.webp",
         "width": 1920,
         "height": 1080,
-        "alt": ""
+        "alt": "3D-Visualisierung des Projekts Indoor-Spielhalle"
       }
     ]
   },

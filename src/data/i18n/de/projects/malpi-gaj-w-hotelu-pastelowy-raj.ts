@@ -66,7 +66,7 @@ export const malpiGajWHoteluPastelowyRaj: ProjectPageData = {
         "full": "/images/sale-zabaw-projekty-3d/pm-pa011.webp",
         "width": 1920,
         "height": 1080,
-        "alt": ""
+        "alt": "3D-Visualisierung des Projekts Softplay im Hotel – Pastellparadies"
       }
     ]
   },
