@@ -21,6 +21,17 @@ export const ui = {
     title: "Page not found",
     back: "Back to Play Magazine",
   },
+  /** Mapa strony dla ludzi – proste teksty interfejsu (PROPOZYCJA; strony nie ma w oryginale). */
+  sitemap: {
+    kicker: "INFORMATION",
+    title: "Sitemap",
+    lead: "All pages of the site in one place: services, indoor playground projects, Play Magazine articles and company information.",
+    projects: "3D indoor playground projects",
+    magazine: "Play Magazine – articles",
+    category: "Category: {name}",
+    rest: "Other pages",
+    xml: "Sitemap for search engines (XML): ",
+  },
   seo: {
     /** Pierwszy okruszek (BreadcrumbList) – nazwa strony głównej. */
     home: "Home",
@@ -41,6 +52,9 @@ export const ui = {
     categoryPrefix: "Category: ",
   },
   article: {
+    /** Kotwice (id) sekcji „Więcej artykułów” i jej wpisów – widoczne w adresie po kliknięciu w spisie treści. */
+    moreId: "more-articles",
+    postId: "post-{slug}",
     back: "Back to articles",
     more: "MORE ARTICLES",
     /** Nagłówek i aria-label spisu treści artykułu. */

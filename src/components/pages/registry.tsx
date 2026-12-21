@@ -10,6 +10,7 @@ import { KalkulatorRoiView } from "@/components/pages/kalkulator-roi/KalkulatorR
 import { KarieraView } from "@/components/pages/kariera/KarieraView";
 import { KontaktView } from "@/components/pages/kontakt/KontaktView";
 import { LegalPage } from "@/components/pages/legal/LegalPage";
+import { MapaStronyView } from "@/components/pages/mapa-strony/MapaStronyView";
 import { MediaView } from "@/components/pages/media/MediaView";
 import { ONasView } from "@/components/pages/o-nas/ONasView";
 import { ProjectLayout } from "@/components/pages/project/ProjectLayout";
@@ -95,6 +96,8 @@ const renderers: Partial<Record<PageKey, Renderer>> = {
   "kalkulator-roi": when(["kalkulatorRoiView", "formsView"], (lang) => <KalkulatorRoiView lang={lang} />),
   "sale-zabaw-projekty-3d": when(["projekty3dView", "projectsCatalog", "formsView"], (lang) => <Projekty3dView lang={lang} />),
   kontakt: when(["kontakt"], (lang) => <KontaktView content={getSite(lang).kontakt} />),
+  // Mapa strony dla ludzi – dane ze stopki, rejestru i magazynu języka (wymagane moduły SiteContent), etykiety z ui.sitemap.
+  "mapa-strony": (lang) => <MapaStronyView lang={lang} />,
   "play-magazine": (lang, page) => <MagazineView lang={lang} page={page} />,
   "category-wewnetrzne-place-zabaw": (lang, page) => <CategoryView lang={lang} page={page} />,
 };

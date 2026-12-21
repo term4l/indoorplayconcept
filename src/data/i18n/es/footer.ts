@@ -69,6 +69,8 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
       { label: "Política de cookies", href: path("polityka-plikow-cookies") },
       { label: "Términos del servicio", href: path("regulamin-serwisu") },
       { label: "Declaración de accesibilidad", href: path("deklaracja-dostepnosci") },
+      // Mapa strony dla ludzi w tym języku (strona nowej witryny; w oryginale nl link „Sitemap” → /nl/sitemap/).
+      { label: "Mapa del sitio", href: path("mapa-strony") },
     ],
   },
 ];

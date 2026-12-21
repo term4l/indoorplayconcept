@@ -540,6 +540,17 @@ export const pages: Partial<Record<PageKey, PageSeo>> = {
       es: "/es/parque-infantil-interior-en-una-bolera-diversion-azul/"
     }
   },
+  // Mapa strony dla ludzi – strona nowej witryny (brak w oryginale; decyzja 21.12.2026). Tytuł i opis: PROPOZYCJA.
+  "mapa-strony": {
+    path: "/de/sitemap/",
+    title: "Sitemap - IndoorPlayConcept",
+    description: "Sitemap von Indoor Play Concept: alle Unterseiten, Leistungen, Indoor-Spielplatzprojekte und Play-Magazine-Artikel an einem Ort.",
+    breadcrumb: "Sitemap",
+    datePublished: "2026-12-21T12:00:00+00:00",
+    dateModified: "2026-12-21T12:00:00+00:00",
+    ogType: "website",
+    hreflang: {pl: "/pl/mapa-strony/", en: "/en/sitemap/", de: "/de/sitemap/", nl: "/nl/sitemap/", fr: "/fr/plan-du-site/", es: "/es/mapa-del-sitio/"},
+  },
   "marketing-sali-zabaw-plan-dzialan-od-koncepcji-do-regularnych-powrotow": {
     path: "/de/marketing-fur-indoor-spielplatze-von-der-idee-zu-regelmaigen/",
     title: "Marketing für Indoor-Spielplätze: von der Idee zu…",

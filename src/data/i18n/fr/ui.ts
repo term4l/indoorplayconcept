@@ -21,6 +21,17 @@ export const ui = {
     title: "La page ne peut pas être trouvée.",
     back: "Retour au Play Magazine",
   },
+  /** Mapa strony dla ludzi – proste teksty interfejsu (PROPOZYCJA; strony nie ma w oryginale). */
+  sitemap: {
+    kicker: "INFORMATIONS",
+    title: "Plan du site",
+    lead: "Toutes les pages du site au même endroit : services, projets d'aires de jeux intérieures, articles Play Magazine et informations sur l'entreprise.",
+    projects: "Projets 3D d'aires de jeux intérieures",
+    magazine: "Play Magazine – articles",
+    category: "Catégorie : {name}",
+    rest: "Autres pages",
+    xml: "Plan du site pour les moteurs de recherche (XML) : ",
+  },
   seo: {
     /** Pierwszy okruszek (BreadcrumbList) – nazwa strony głównej. */
     home: "Page d’accueil",
@@ -41,6 +52,9 @@ export const ui = {
     categoryPrefix: "Catégorie : ",
   },
   article: {
+    /** Kotwice (id) sekcji „Więcej artykułów” i jej wpisów – widoczne w adresie po kliknięciu w spisie treści. */
+    moreId: "plus-d-articles",
+    postId: "article-{slug}",
     back: "Retour aux articles",
     more: "PLUS D'ARTICLES",
     /** Nagłówek i aria-label spisu treści artykułu. */

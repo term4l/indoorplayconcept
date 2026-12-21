@@ -22,6 +22,17 @@ export const ui = {
     title: "Seite nicht gefunden",
     back: "Zurück zum Play Magazine",
   },
+  /** Mapa strony dla ludzi – proste teksty interfejsu (PROPOZYCJA; strony nie ma w oryginale). */
+  sitemap: {
+    kicker: "INFORMATIONEN",
+    title: "Sitemap",
+    lead: "Alle Unterseiten der Website an einem Ort: Leistungen, Indoor-Spielplatzprojekte, Play-Magazine-Artikel und Informationen über das Unternehmen.",
+    projects: "3D-Projekte von Indoor-Spielplätzen",
+    magazine: "Play Magazine – Artikel",
+    category: "Kategorie: {name}",
+    rest: "Weitere Seiten",
+    xml: "Sitemap für Suchmaschinen (XML): ",
+  },
   seo: {
     /** Erster Breadcrumb (BreadcrumbList) – Name der Startseite. */
     home: "Startseite",
@@ -42,6 +53,9 @@ export const ui = {
     categoryPrefix: "Kategorie: ",
   },
   article: {
+    /** Kotwice (id) sekcji „Więcej artykułów” i jej wpisów – widoczne w adresie po kliknięciu w spisie treści. */
+    moreId: "weitere-artikel",
+    postId: "beitrag-{slug}",
     back: "Zurück zu den Artikeln",
     more: "WEITERE ARTIKEL",
     /** Titel und aria-label des Inhaltsverzeichnisses. */

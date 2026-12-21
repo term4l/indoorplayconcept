@@ -22,6 +22,17 @@ export const ui = {
     title: "Nie znaleziono strony",
     back: "Wróć do Play Magazine",
   },
+  /** Mapa strony dla ludzi (/xx/sitemap/ itp.) – w PL 1:1 z komponentu MapaStronyView sprzed wersji językowych. */
+  sitemap: {
+    kicker: "INFORMACJE",
+    title: "Mapa strony",
+    lead: "Wszystkie podstrony serwisu w jednym miejscu: usługi, projekty sal zabaw, artykuły Play Magazine i informacje o firmie.",
+    projects: "Projekty 3D sal zabaw",
+    magazine: "Play Magazine – artykuły",
+    category: "Kategoria: {name}",
+    rest: "Pozostałe strony",
+    xml: "Mapa strony dla wyszukiwarek (XML): ",
+  },
   seo: {
     /** Pierwszy okruszek (BreadcrumbList) – nazwa strony głównej. */
     home: "Strona główna",
@@ -42,6 +53,9 @@ export const ui = {
     categoryPrefix: "Kategoria: ",
   },
   article: {
+    /** Kotwice (id) sekcji „Więcej artykułów” i jej wpisów – widoczne w adresie po kliknięciu w spisie treści. */
+    moreId: "wiecej-artykulow",
+    postId: "wpis-{slug}",
     back: "Wróc do artykułów",
     more: "Więcej artykułów",
     /** Nagłówek i aria-label spisu treści artykułu. */

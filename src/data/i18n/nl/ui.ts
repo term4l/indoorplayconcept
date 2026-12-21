@@ -21,6 +21,17 @@ export const ui = {
     title: "Pagina niet gevonden",
     back: "Terug naar Play Magazine",
   },
+  /** Mapa strony dla ludzi – proste teksty interfejsu (PROPOZYCJA; strony nie ma w oryginale). */
+  sitemap: {
+    kicker: "INFORMATIE",
+    title: "Sitemap",
+    lead: "Alle pagina's van de website op één plek: diensten, indoor speeltuinprojecten, Play Magazine-artikelen en informatie over het bedrijf.",
+    projects: "3D-projecten van indoor speeltuinen",
+    magazine: "Play Magazine – artikelen",
+    category: "Categorie: {name}",
+    rest: "Overige pagina's",
+    xml: "Sitemap voor zoekmachines (XML): ",
+  },
   seo: {
     /** Pierwszy okruszek (BreadcrumbList) – nazwa strony głównej. W oryginale nl (Yoast) po polsku: „Strona główna”. */
     home: "Startpagina",
@@ -41,6 +52,9 @@ export const ui = {
     categoryPrefix: "Categorie: ",
   },
   article: {
+    /** Kotwice (id) sekcji „Więcej artykułów” i jej wpisów – widoczne w adresie po kliknięciu w spisie treści. */
+    moreId: "meer-artikelen",
+    postId: "artikel-{slug}",
     back: "Terug naar artikelen",
     more: "Meer artikelen",
     toc: "Inhoud",

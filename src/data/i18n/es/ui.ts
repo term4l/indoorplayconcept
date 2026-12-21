@@ -21,6 +21,17 @@ export const ui = {
     title: "Página no encontrada",
     back: "Volver a Play Magazine",
   },
+  /** Mapa strony dla ludzi – proste teksty interfejsu (PROPOZYCJA; strony nie ma w oryginale). */
+  sitemap: {
+    kicker: "INFORMACIÓN",
+    title: "Mapa del sitio",
+    lead: "Todas las páginas del sitio en un solo lugar: servicios, proyectos de parques infantiles interiores, artículos de Play Magazine e información sobre la empresa.",
+    projects: "Proyectos 3D de parques infantiles interiores",
+    magazine: "Play Magazine – artículos",
+    category: "Categoría: {name}",
+    rest: "Otras páginas",
+    xml: "Mapa del sitio para buscadores (XML): ",
+  },
   seo: {
     /** Pierwszy okruszek (BreadcrumbList) – nazwa strony głównej. W oryginale es (Yoast) po polsku: „Strona główna”. */
     home: "Inicio",
@@ -41,6 +52,9 @@ export const ui = {
     categoryPrefix: "Categoría: ",
   },
   article: {
+    /** Kotwice (id) sekcji „Więcej artykułów” i jej wpisów – widoczne w adresie po kliknięciu w spisie treści. */
+    moreId: "mas-articulos",
+    postId: "articulo-{slug}",
     back: "Volver a artículos",
     more: "MÁS ARTÍCULOS",
     toc: "Contenido",

@@ -1,7 +1,8 @@
 import { AppLink } from "@/components/AppLink";
-import { footerColumns } from "@/data/footer";
-import { postHref, posts } from "@/data/magazine";
-import { pages, type PageKey, type PageSeo } from "@/data/pages";
+import { getSite } from "@/data/i18n";
+import type { PageKey, PageSeo } from "@/data/pages";
+import { fmt } from "@/lib/fmt";
+import { DEFAULT_LANG, type Lang } from "@/lib/locale";
 import { PageIntro } from "../o-nas/PageIntro";
 import styles from "./MapaStrony.module.css";
 
@@ -9,6 +10,8 @@ import styles from "./MapaStrony.module.css";
  * Mapa strony dla ludzi (/pl/mapa-strony/). W WordPressie link „Mapa strony” w stopce prowadził do mapy XML
  * Yoast z arkuszem XSL; nowe wersje Chrome (sprawdzone w Chrome 156) nie obsługują już XSLT i pokazują ją
  * jako goły tekst, więc stopka linkuje tutaj, a /sitemap.xml zostaje dla wyszukiwarek.
+ * Od 21.12.2026 także w pozostałych językach (/en/sitemap/, /de/sitemap/, /nl/sitemap/, /fr/plan-du-site/,
+ * /es/mapa-del-sitio/) – dane ze stopki, rejestru stron i magazynu danego języka, etykiety z ui.sitemap.
  */
 
 type Group = { title: string; links: { label: string; href: string }[]; wide?: boolean };
@@ -32,8 +35,11 @@ const projectKeys: PageKey[] = [
   "wewnetrzny-plac-zabaw-w-restauracji-potworek",
 ];
 
-function buildGroups(): Group[] {
-  const self = pages[SELF].path;
+function buildGroups(lang: Lang): Group[] {
+  const { pages, footer, magazine, ui } = getSite(lang);
+  const labels = ui.sitemap;
+  const self = pages[SELF]!.path;
+  const prefix = `/${lang}/`;
   const used = new Set<string>([self]);
   const take = (href: string, label: string) => {
     used.add(href);
@@ -41,41 +47,42 @@ function buildGroups(): Group[] {
   };
 
   // Kolumny stopki w tej samej kolejności (bez linku do samej mapy).
-  const groups: Group[] = footerColumns.map((column) => ({
+  const groups: Group[] = footer.footerColumns.map((column) => ({
     title: column.title,
-    links: column.links.filter((link) => link.href !== self && link.href.startsWith("/pl/")).map((link) => take(link.href, link.label)),
+    links: column.links.filter((link) => link.href !== self && link.href.startsWith(prefix)).map((link) => take(link.href, link.label)),
   }));
 
+  // Strony projektów, które istnieją w tym języku.
   groups.push({
-    title: "Projekty 3D sal zabaw",
-    links: projectKeys.map((key) => take(pages[key].path, pages[key].breadcrumb)),
+    title: labels.projects,
+    links: projectKeys.flatMap((key) => (pages[key] ? [take(pages[key].path, pages[key].breadcrumb)] : [])),
   });
 
   const category = pages["category-wewnetrzne-place-zabaw"];
   groups.push({
-    title: "Play Magazine – artykuły",
+    title: labels.magazine,
     wide: true,
-    links: [...posts.map((post) => take(postHref(post), post.title)), take(category.path, `Kategoria: ${category.breadcrumb}`)],
+    links: [
+      ...magazine.posts.map((post) => take(magazine.postHref(post), post.title)),
+      ...(category ? [take(category.path, fmt(labels.category, { name: category.breadcrumb }))] : []),
+    ],
   });
 
   // Wszystko, co jest w rejestrze stron, a nie trafiło wyżej (np. archiwum kategorii) – żeby niczego nie zgubić.
-  const all: PageSeo[] = Object.values(pages);
+  const all = Object.values(pages).filter((page): page is PageSeo => Boolean(page));
   const rest = all.filter((page) => !used.has(page.path));
   if (rest.length) {
-    groups.push({ title: "Pozostałe strony", links: rest.map((page) => take(page.path, page.breadcrumb)) });
+    groups.push({ title: labels.rest, links: rest.map((page) => take(page.path, page.breadcrumb)) });
   }
   return groups;
 }
 
-export function MapaStronyView() {
-  const groups = buildGroups();
+export function MapaStronyView({ lang = DEFAULT_LANG }: { lang?: Lang }) {
+  const labels = getSite(lang).ui.sitemap;
+  const groups = buildGroups(lang);
   return (
     <>
-      <PageIntro
-        kicker="INFORMACJE"
-        title="Mapa strony"
-        lead="Wszystkie podstrony serwisu w jednym miejscu: usługi, projekty sal zabaw, artykuły Play Magazine i informacje o firmie."
-      />
+      <PageIntro kicker={labels.kicker} title={labels.title} lead={labels.lead} />
 
       <section className={styles.section}>
         <div className={styles.groups}>
@@ -93,7 +100,8 @@ export function MapaStronyView() {
           ))}
         </div>
         <p className={styles.note}>
-          Mapa strony dla wyszukiwarek (XML): <a href="/sitemap.xml">/sitemap.xml</a>
+          {labels.xml}
+          <a href="/sitemap.xml">/sitemap.xml</a>
         </p>
       </section>
     </>

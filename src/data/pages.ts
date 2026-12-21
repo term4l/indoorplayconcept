@@ -297,7 +297,8 @@ export const pages = {
     datePublished: "2026-11-23T12:00:00+00:00",
     dateModified: "2026-11-23T12:00:00+00:00",
     ogType: "website",
-    hreflang: {pl: "/pl/mapa-strony/"},
+    // Od 21.12.2026 mapa strony istnieje w każdym języku (strony nowej witryny, brak w oryginale).
+    hreflang: {pl: "/pl/mapa-strony/", en: "/en/sitemap/", de: "/de/sitemap/", nl: "/nl/sitemap/", fr: "/fr/plan-du-site/", es: "/es/mapa-del-sitio/"},
   },
   "marketing-sali-zabaw-plan-dzialan-od-koncepcji-do-regularnych-powrotow": {
     path: "/pl/marketing-sali-zabaw-plan-dzialan-od-koncepcji-do-regularnych-powrotow/",
