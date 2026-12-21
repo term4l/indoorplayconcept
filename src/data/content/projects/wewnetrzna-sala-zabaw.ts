@@ -9,9 +9,9 @@ export const wewnetrznaSalaZabaw: ProjectPageData = {
       "Wewnętrzna sala zabaw zaprojektowana jako jeden duży, dominujący obiekt stanowiący główną atrakcję całego centrum rodzinnego. Projekt opiera się na wyraźnym elemencie „wow” w postaci 14-metrowej zjeżdżalni rodzinnej, rozbudowanej konstrukcji wielopoziomowej oraz dodatkowych stref aktywności, które zwiększają czas pobytu klientów i realnie podnoszą atrakcyjność obiektu."
     ]
   ],
-  "heroImage": "https://indoorplayconcept.com/wp-content/uploads/2026/02/PD-PA002.webp",
+  "heroImage": "/images/sale-zabaw-projekty-3d/pd-pa002.webp",
   "code": "PD-PA002",
-  "dims": "19.5×12.2×6.5 m",
+  "dims": "19.52×12.2×6.5 m",
   "description": {
     "heading": "Wewnętrzna Sala Zabaw opis projektu",
     "codeText": "Kod projektu: PD-PA002",
@@ -62,10 +62,10 @@ export const wewnetrznaSalaZabaw: ProjectPageData = {
     ],
     "images": [
       {
-        "src": "https://indoorplayconcept.com/wp-content/uploads/2026/02/PD-PA002-768x432.webp",
-        "full": "https://indoorplayconcept.com/wp-content/uploads/2026/02/PD-PA002.webp",
-        "width": 768,
-        "height": 432,
+        "src": "/images/sale-zabaw-projekty-3d/pd-pa002.webp",
+        "full": "/images/sale-zabaw-projekty-3d/pd-pa002.webp",
+        "width": 1920,
+        "height": 1080,
         "alt": "Wizualizacja 3D projektu Wewnętrzna Sala Zabaw"
       }
     ]

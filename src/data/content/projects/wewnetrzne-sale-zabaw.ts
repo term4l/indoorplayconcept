@@ -21,9 +21,9 @@ export const wewnetrzneSaleZabaw: ProjectPageData = {
       "pracuje na frekwencję i wizerunek obiektu."
     ]
   ],
-  "heroImage": "https://indoorplayconcept.com/wp-content/uploads/2026/02/PD-PA003.webp",
+  "heroImage": "/images/sale-zabaw-projekty-3d/pd-pa003.webp",
   "code": "PD-PA003",
-  "dims": "17.1×17.1×5 m",
+  "dims": "17.08×17.08×6 m",
   "description": {
     "heading": "Opis projektu",
     "codeText": "Kod projektu: PD-PA003",
@@ -74,10 +74,10 @@ export const wewnetrzneSaleZabaw: ProjectPageData = {
     ],
     "images": [
       {
-        "src": "https://indoorplayconcept.com/wp-content/uploads/2026/02/PD-PA003-768x432.webp",
-        "full": "https://indoorplayconcept.com/wp-content/uploads/2026/02/PD-PA003.webp",
-        "width": 768,
-        "height": 432,
+        "src": "/images/sale-zabaw-projekty-3d/pd-pa003.webp",
+        "full": "/images/sale-zabaw-projekty-3d/pd-pa003.webp",
+        "width": 1920,
+        "height": 1080,
         "alt": "Wizualizacja 3D projektu Wewnętrzna sala zabaw - Wodny Rekin"
       }
     ]

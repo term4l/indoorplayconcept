@@ -9,17 +9,19 @@ import styles from "./Planner.module.css";
  * Podstrona IPC Planner 3D (/pl/zaprojektuj-wlasna-strefe-zabaw/) – port pliku Konsultacja.jsx od klienta
  * (wersja z 26.11.2026: sekcja prezentacji ze zdjęciem laptopa, film w sekcji „kurs” z przyciskiem YouTube).
  * Tailwind → CSS modules, framer-motion (Reveal) pominięte, ikony Lucide z LucideIcon.tsx.
- * Zasoby z kodu klienta: film public/Start.mp4 i zdjęcie hero – jeśli ich nie ma, strona pokazuje zamienniki.
+ * Zasoby z paczki klienta (3.12.2026): film public/video/ipc-planner-3d-instrukcja.mp4 i zdjęcie hero w public/images/ –
+ * jeśli któregoś brakuje, strona pokazuje zamienniki.
  */
 
 /** WAŻNE: adres konfiguratora 3D – klient poda go, gdy aplikacja będzie gotowa; do tego czasu przyciski prowadzą do sekcji #kurs. */
 const PLANNER_URL = "";
-/** Film instruktażowy umieszczony bezpośrednio w public/Start.mp4 (w kodzie klienta). */
-const VIDEO_URL = "/Start.mp4";
+/** Film instruktażowy – wersja skompresowana od klienta (1280×720, 15 s, 2 MB); w jego kodzie public/Start.mp4. */
+export const VIDEO_FILE = "video/ipc-planner-3d-instrukcja.mp4";
+const VIDEO_URL = `/${VIDEO_FILE}`;
 /** Zdjęcie laptopa z IPC Planner 3D – w kodzie klienta wklejone jako base64, u nas plik WebP (1670×942). */
 const PLANNER_PREVIEW = { src: "/ipc-planner-3d-podglad.webp", width: 1670, height: 942 };
-/** Zdjęcie w tle hero z kodu klienta (plik w public/). */
-export const HERO_IMAGE_FILE = "Design your own indoor playground with IPC Planner 3D.png";
+/** Zdjęcie w tle hero z paczki klienta (1600×900; w jego kodzie „Design your own indoor playground with IPC Planner 3D.png”). */
+export const HERO_IMAGE_FILE = "images/zaprojektuj-wlasna-strefe-zabaw/hero.webp";
 /** W kodzie klienta `?view=kontakt` (widok w jego aplikacji); u nas strona kontaktu. */
 const CONTACT_URL = "/pl/kontakt/";
 /** Link do instrukcji / playlisty YouTube z kodu klienta. */
@@ -78,7 +80,7 @@ function Eyebrow({ children }: { children: ReactNode }) {
 }
 
 type Props = {
-  /** Czy public/Start.mp4 istnieje (sprawdzane przy budowaniu). */
+  /** Czy film istnieje w public/ (sprawdzane przy budowaniu). */
   hasVideo: boolean;
   /** Czy zdjęcie hero istnieje w public/. */
   hasHeroImage: boolean;

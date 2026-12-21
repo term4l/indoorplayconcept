@@ -93,7 +93,7 @@ export function DostawcyView() {
         kicker="Współpraca"
         title="Zostań naszym dostawcą"
         lead="Szukamy partnerów produkcyjnych, którzy myślą o jakości, bezpieczeństwie i terminowości tak samo poważnie jak my."
-        image="https://indoorplayconcept.com/wp-content/uploads/2025/12/Supplier.webp"
+        image="/images/dostawcy/hero.webp"
       />
 
       <section className={`${styles.section} ${styles.first}`}>

@@ -14,7 +14,7 @@ export default function PrivacyPolicyPage() {
         title="Polityka Prywatności"
         subtitle="Ochrona i przetwarzanie Twoich danych"
         lead="Dowiedz się jak dbamy o ochronę Twoich danych osobowych."
-        image="https://indoorplayconcept.com/wp-content/uploads/2025/12/photo-1520607162513-77705c0f0d4a.avif"
+        image="/images/strony-prawne/hero.avif"
         sections={privacySections}
       />
     </>

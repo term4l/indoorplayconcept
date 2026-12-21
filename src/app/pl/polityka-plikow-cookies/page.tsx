@@ -14,7 +14,7 @@ export default function CookiePolicyPage() {
         title="Polityka Plików Cookies"
         subtitle="Ochrona i przetwarzanie plików cookies"
         lead="Dowiedz się jak dbamy o ochronę Twoich danych osobowych."
-        image="https://indoorplayconcept.com/wp-content/uploads/2025/12/photo-1520607162513-77705c0f0d4a.avif"
+        image="/images/strony-prawne/hero.avif"
         sections={cookiesSections}
       />
     </>

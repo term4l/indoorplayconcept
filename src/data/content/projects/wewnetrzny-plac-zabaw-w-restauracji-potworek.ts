@@ -12,9 +12,9 @@ export const wewnetrznyPlacZabawWRestauracjiPotworek: ProjectPageData = {
       " to rozbudowana, tematyczna strefa zabaw zaprojektowana jako osobne pomieszczenie w obiektach gastronomicznych. Projekt umożliwia dzieciom aktywną, bezpieczną zabawę podczas wizyt rodzinnych, przyjęć okolicznościowych i wesel, oferując wielopoziomową konstrukcję, zjeżdżalnie i tunele w wyrazistej, przyjaznej stylistyce."
     ]
   ],
-  "heroImage": "https://indoorplayconcept.com/wp-content/uploads/2026/02/PS-PA007.webp",
+  "heroImage": "/images/sale-zabaw-projekty-3d/ps-pa007.webp",
   "code": "PS-PA007",
-  "dims": "13.5×7.3×6 m",
+  "dims": "13.42×7.32×6 m",
   "description": {
     "heading": "Opis projektu Wewnętrzny plac zabaw w restauracji – Potworek",
     "codeText": "Kod projektu: PS-PA007",
@@ -72,10 +72,10 @@ export const wewnetrznyPlacZabawWRestauracjiPotworek: ProjectPageData = {
     ],
     "images": [
       {
-        "src": "https://indoorplayconcept.com/wp-content/uploads/2026/02/PS-PA007-768x432.webp",
-        "full": "https://indoorplayconcept.com/wp-content/uploads/2026/02/PS-PA007.webp",
-        "width": 768,
-        "height": 432,
+        "src": "/images/sale-zabaw-projekty-3d/ps-pa007.webp",
+        "full": "/images/sale-zabaw-projekty-3d/ps-pa007.webp",
+        "width": 1920,
+        "height": 1080,
         "alt": "Wizualizacja 3D projektu Wewnętrzny plac zabaw w restauracji – Potworek"
       }
     ]

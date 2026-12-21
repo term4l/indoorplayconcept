@@ -20,10 +20,10 @@ function HeroPicture() {
   const common = { alt: "", fill: true, priority: true, sizes: "100vw" } as const;
   const {
     props: { srcSet: desktop },
-  } = getImageProps({ ...common, src: "https://indoorplayconcept.com/wp-content/uploads/2025/12/Kontakt.webp" });
+  } = getImageProps({ ...common, src: "/images/kontakt/hero.webp" });
   const {
     props: { srcSet: mobile, ...rest },
-  } = getImageProps({ ...common, src: "https://indoorplayconcept.com/wp-content/uploads/2025/12/N-639.jpg" });
+  } = getImageProps({ ...common, src: "/images/kontakt/hero-mobile.webp" });
 
   return (
     <picture>
