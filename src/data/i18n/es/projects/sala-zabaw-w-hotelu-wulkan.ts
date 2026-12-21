@@ -75,7 +75,7 @@ export const salaZabawWHoteluWulkan: ProjectPageData = {
         "full": "/images/sale-zabaw-projekty-3d/ps-pa004.webp",
         "width": 1920,
         "height": 1080,
-        "alt": ""
+        "alt": "Visualización 3D del proyecto Sala de juegos en un hotel – Volcán"
       }
     ]
   },

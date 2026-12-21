@@ -6,11 +6,11 @@ export const kalkulatorRoiView = {
     image: "/images/kalkulator-roi/hero.webp",
     kicker: "CALCULADORA ROI",
     title: "Calculadora de retorno de la inversión",
-    lead: "Introduce tus propias hipótesis. Consulta los ingresos, costes estimados y el plazo orientativo de recuperación de la inversión.",
+    lead: "Introduzca sus propias hipótesis. Consulte los ingresos, costes estimados y el plazo orientativo de recuperación de la inversión.",
   },
   intro: {
     heading: "¿Cuál es el retorno de la inversión (ROI) de un parque infantil indoor?",
-    readMore: { more: "leer mas", less: "leer menos" },
+    readMore: { more: "leer más", less: "leer menos" },
     description: (
       <>
         <p>
@@ -23,8 +23,8 @@ export const kalkulatorRoiView = {
         </p>
         <p>
           La calculadora ROI de Indoor Play Concept es una herramienta sencilla que permite estimar cuánto tiempo tardará
-          en recuperarse la inversión en tu parque. Con datos como la población en el área de influencia, el porcentaje
-          de visitantes, el precio de la entrada o los costes fijos, puedes comprobar rápidamente si el proyecto previsto
+          en recuperarse la inversión en su parque. Con datos como la población en el área de influencia, el porcentaje
+          de visitantes, el precio de la entrada o los costes fijos, puede comprobar rápidamente si el proyecto previsto
           es rentable y en qué plazo empezará a generar beneficios.
         </p>
         <div role="heading" aria-level={2}>
@@ -62,12 +62,12 @@ export const kalkulatorRoiView = {
           Por qué merece la pena usar la calculadora
         </div>
         <p>
-          Por eso merece la pena dedicar un momento a completar la calculadora. Te permitirá ver el potencial de tu
-          parque, evitar supuestos erróneos y tomar decisiones basadas en hechos. Vuestro éxito es nuestro éxito, cuanto
-          mejor conozcas los números, con más seguridad construirás el futuro.
+          Por eso merece la pena dedicar un momento a completar la calculadora. Le permitirá ver el potencial de su
+          parque, evitar supuestos erróneos y tomar decisiones basadas en hechos. Su éxito es nuestro éxito, cuanto
+          mejor conozca los números, con más seguridad construirá el futuro.
         </p>
         <p>
-          Empieza con el análisis. Comprueba qué resultados obtiene tu idea en nuestra calculadora ROI y luego hablemos
+          Empiece con el análisis. Compruebe qué resultados obtiene su idea en nuestra calculadora ROI y luego hablemos
           del concepto.
         </p>
       </>
@@ -75,32 +75,32 @@ export const kalkulatorRoiView = {
   },
   interpret: {
     heading: "Cómo interpretar los resultados",
-    text: "La calculadora muestra un resultado orientativo basado en tus datos. Trátalo como un punto de partida para hablar del presupuesto y del modelo de operación. Los resultados dependen del mercado local y de la forma de organizar el trabajo.",
+    text: "La calculadora muestra un resultado orientativo basado en sus datos. Trátelo como un punto de partida para hablar del presupuesto y del modelo de operación. Los resultados dependen del mercado local y de la forma de organizar el trabajo.",
     notes: (
       <>
-        <p>Población y visitantes: en un nuevo establecimiento, normalmente 2-5% de la población al mes. Verifícalo a nivel local.</p>
+        <p>Población y visitantes: en un nuevo establecimiento, normalmente 2-5% de la población al mes. Verifíquelo a nivel local.</p>
         <p>Ingresos por niño: entrada + gastos adicionales (restauración, máquinas, cumpleaños).</p>
-        <p>Costes de personal: dependen de los turnos y de la superficie. Ten en cuenta pausas, formación y estacionalidad.</p>
+        <p>Costes de personal: dependen de los turnos y de la superficie. Tenga en cuenta pausas, formación y estacionalidad.</p>
         <p>Leasing: normalmente 5-7 años; su coste influye en el plazo de recuperación.</p>
       </>
     ),
     tips: {
       heading: "Consejos prácticos",
       items: [
-        "Analiza el flujo de fines de semana y de días laborables – ajusta el horario de apertura.",
-        "Planifica las inspecciones técnicas con antelación (EN 1176/1177).",
-        "Supervisa las opiniones de los clientes – pequeños ajustes suelen aportar un gran efecto.",
-        "Combina la oferta de cumpleaños con la restauración – facilita la decisión de los padres.",
+        "Analice el flujo de fines de semana y de días laborables – ajuste el horario de apertura.",
+        "Planifique las inspecciones técnicas con antelación (EN 1176/1177).",
+        "Supervise las opiniones de los clientes – pequeños ajustes suelen aportar un gran efecto.",
+        "Combine la oferta de cumpleaños con la restauración – facilita la decisión de los padres.",
       ],
     },
   },
   assumptions: {
     heading: "Supuestos básicos",
-    text: "Introduce tus datos y observa cómo cambia el resultado. La calculadora recalcula todo automáticamente.",
+    text: "Introduzca sus datos y observe cómo cambia el resultado. La calculadora recalcula todo automáticamente.",
   },
   results: {
     heading: "Resultados del cálculo",
-    cta: "Hablemos de tus supuestos",
+    cta: "Hablemos de sus supuestos",
     note: "Los resultados son orientativos. Juntos verificaremos el potencial local y el modelo de operación óptimo.",
   },
   calculator: {
@@ -160,7 +160,7 @@ export const kalkulatorRoiView = {
         suffix: ".",
       },
       invalid: "Introduzca una dirección de correo válida.",
-      noConsent: "Marca la casilla de consentimiento para el tratamiento de datos.",
+      noConsent: "Marque la casilla de consentimiento para el tratamiento de datos.",
       sending: "Enviando…",
       sent: "¡Enviado! Revise su bandeja de entrada.",
       failed: "No se pudo enviar el mensaje. Inténtelo de nuevo más tarde.",

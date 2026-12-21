@@ -69,7 +69,7 @@ export const malpiGajDzieciecySwiatWRestauracji: ProjectPageData = {
         "full": "/images/sale-zabaw-projekty-3d/pm-pa004.webp",
         "width": 1920,
         "height": 1080,
-        "alt": ""
+        "alt": "Visualización 3D del proyecto Área de soft play « Mundo Infantil » en un restaurante"
       }
     ]
   },

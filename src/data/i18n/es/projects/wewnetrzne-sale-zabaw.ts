@@ -93,7 +93,7 @@ export const wewnetrzneSaleZabaw: ProjectPageData = {
         "full": "/images/sale-zabaw-projekty-3d/pd-pa003.webp",
         "width": 1920,
         "height": 1080,
-        "alt": ""
+        "alt": "Visualización 3D del proyecto Sala de juego interior – Tiburón Acuático"
       }
     ]
   },

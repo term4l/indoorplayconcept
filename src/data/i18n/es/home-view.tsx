@@ -109,8 +109,8 @@ export const homeView = {
   caseStudies: {
     eyebrow: "fabricante de parques infantiles interiores - nuestras realizaciones",
     title: "Estudios de caso",
-    before: { src: "/images/home/przed.webp", alt: "" },
-    after: { src: "/images/home/po.webp", alt: "" },
+    before: { src: "/images/home/przed.webp", alt: "FEC Bélgica — modernización del parque de trampolines — antes" },
+    after: { src: "/images/home/po.webp", alt: "FEC Bélgica — modernización del parque de trampolines — después" },
     cardTitle: "FEC Bélgica - modernización del parque de trampolines",
     tags: "Seguridad • nuevas zonas • oferta más diversa",
     body: (

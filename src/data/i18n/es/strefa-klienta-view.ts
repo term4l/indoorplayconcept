@@ -3,7 +3,7 @@ export const strefaKlientaView = {
   title: "Área de clientes",
   lead: "Introduce tu correo electrónico y tu contraseña para acceder",
   form: {
-    aria: "Fromulario de login",
+    aria: "Formulario de inicio de sesión",
     email: "Correo electrónico",
     password: "Contraseña",
     remember: "Recuérdame",

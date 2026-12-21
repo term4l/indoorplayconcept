@@ -285,7 +285,7 @@ export const przebudowaContent: ServicePageContent = {
               {
                 question: "¿Ayudáis con el marketing después de la modernización?",
                 answer: [
-                  "Sí, compartimos fotos y vídeos de la realización, materiales para redes sociales y recomendaciones promocionales para aumentar el tráfico desde el inicio y activar las ventas más rápido, także po ",
+                  "Sí, compartimos fotos y vídeos de la realización, materiales para redes sociales y recomendaciones promocionales para aumentar el tráfico desde el inicio y activar las ventas más rápido, también después de la ",
                   R,
                   ".",
                 ],

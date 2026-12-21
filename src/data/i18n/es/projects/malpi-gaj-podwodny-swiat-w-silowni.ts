@@ -69,7 +69,7 @@ export const malpiGajPodwodnySwiatWSilowni: ProjectPageData = {
         "full": "/images/sale-zabaw-projekty-3d/pm-pa007.webp",
         "width": 1920,
         "height": 1080,
-        "alt": ""
+        "alt": "Visualización 3D del proyecto Parque infantil interior “Mundo Submarino” en un gimnasio"
       }
     ]
   },

@@ -46,7 +46,7 @@ export const content: ArticleContent = {
             <tr>
               <td>Disponibilidad</td>
               <td>Aparcamiento, comunicación y simplicidad de entrada</td>
-              <td>Tough turn, no seats and poor visibilidad</td>
+              <td>Giro difícil, falta de plazas y poca visibilidad</td>
             </tr>
             <tr>
               <td>Edificio</td>

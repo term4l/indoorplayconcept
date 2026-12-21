@@ -77,7 +77,7 @@ export const salaZabawPinkowoWRestauracji: ProjectPageData = {
         "full": "/images/sale-zabaw-projekty-3d/ps-pa017.webp",
         "width": 1920,
         "height": 1080,
-        "alt": ""
+        "alt": "Visualización 3D del proyecto Sala de juegos « Pinkowo » en un restaurante"
       }
     ]
   },
