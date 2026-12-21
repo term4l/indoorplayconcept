@@ -160,9 +160,9 @@ export const content: ArticleContent = {
         <li><AppLink href="/es/reforma/">Modernización y reconstrucción de salas de juego</AppLink></li>
         <li><AppLink href="/es/calculadora-roi/">ROI Calculator</AppLink></li>
         <li><AppLink href="/es/parques-infantiles-interiores-proyectos-3d/">Proyectos 3D</AppLink></li>
-        <li><AppLink href="/es/consultoria/">Consulta del equipo de la CPI</AppLink></li>
+        <li><AppLink href="/es/contacto/">Consulta del equipo de la CPI</AppLink></li>
       </ul>
-      <p><strong>¿Tiene un diseño o un objeto de trabajo? </strong><AppLink href="/es/consultoria/">Obtenga una consulta con Indoor Play Concept.</AppLink></p>
+      <p><strong>¿Tiene un diseño o un objeto de trabajo? </strong><AppLink href="/es/contacto/">Obtenga una consulta con Indoor Play Concept.</AppLink></p>
     </>
   ),
 };

@@ -195,15 +195,15 @@ const nextConfig: NextConfig = {
         ["/es/play-magazine-6/page/1/", "/es/play-magazine-6/"],
         ["/es/category/parques-infantiles-interiores/page/1/", "/es/category/parques-infantiles-interiores/"],
       ].map(([source, destination]) => ({ source, destination, permanent: true })),
-      // Strony „Bezpłatna konsultacja” z oryginału (en/de/nl/fr/es) nie mają jeszcze odpowiednika na nowej stronie –
-      // TYMCZASOWO (307) do kontaktu w tym samym języku; decyzja klienta w uwagi/2026-12-21-braki-wersje-jezykowe.md.
+      // Strony „bezpłatna konsultacja” oryginału xx (formularz) – nowa witryna ich nie ma; trwale do kontaktu w tym samym
+      // języku (decyzja 21.12.2026). Linki w treści prowadzą już bezpośrednio do kontaktu.
       ...[
         ["/en/consultation/", "/en/contact/"],
         ["/de/beratung/", "/de/kontakt-2/"],
         ["/nl/consultatie/", "/nl/contact-2/"],
         ["/fr/consultation-2/", "/fr/contact-3/"],
         ["/es/consultoria/", "/es/contacto/"],
-      ].map(([source, destination]) => ({ source, destination, permanent: false })),
+      ].map(([source, destination]) => ({ source, destination, permanent: true })),
       // Mapy Yoast z WordPressa → jedna mapa nowej strony (Search Console nie zgłosi błędu pobierania starej mapy).
       ...[
         "/sitemap_index.xml",

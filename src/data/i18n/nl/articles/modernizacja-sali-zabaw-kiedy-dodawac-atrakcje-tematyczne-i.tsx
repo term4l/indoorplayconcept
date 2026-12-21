@@ -121,9 +121,9 @@ export const content: ArticleContent = {
         <li><AppLink href="/nl/verbouwing/">Modernisering en wederopbouw</AppLink></li>
         <li><AppLink href="/nl/audit-van-de-indoorspeeltuin-voor-service-volgens-en-1176-en-en-1177-en-waarom-een-audit-van-de-indoorspeeltuin-ook-een-kans-is-om-je-locatie-verder-te-ontwikkelen/">Audit van de speelkamer vóór de dienst</AppLink></li>
         <li><AppLink href="/nl/service-en-onderhoud-van-soft-play-speelzones/">Speelkamerservice</AppLink></li>
-        <li><AppLink href="/nl/consultatie/">Raadpleging</AppLink></li>
+        <li><AppLink href="/nl/contact-2/">Raadpleging</AppLink></li>
       </ul>
-      <p><strong>Heb je een project of een werkobject? </strong><AppLink href="/nl/consultatie/">Vraag een consult aan met de Indoor Play Concept.</AppLink></p>
+      <p><strong>Heb je een project of een werkobject? </strong><AppLink href="/nl/contact-2/">Vraag een consult aan met de Indoor Play Concept.</AppLink></p>
     </>
   ),
 };

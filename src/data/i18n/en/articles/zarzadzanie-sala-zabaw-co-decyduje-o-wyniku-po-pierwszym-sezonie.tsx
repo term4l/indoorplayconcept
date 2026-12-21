@@ -132,9 +132,9 @@ export const content: ArticleContent = {
         <li><AppLink href="/en/play-area-maintenance-for-soft-play/">Playroom service</AppLink></li>
         <li><AppLink href="/en/investor-faq/">Investor FAQ</AppLink></li>
         <li><AppLink href="/en/roi-calculator/">ROI Calculator</AppLink></li>
-        <li><AppLink href="https://indoorplayconcept.com/en/consultation/">Consultation</AppLink></li>
+        <li><AppLink href="/en/contact/">Consultation</AppLink></li>
       </ul>
-      <p><strong>Do you have a project or a working object? </strong><AppLink href="https://indoorplayconcept.com/en/consultation/">Get a consult with the Indoor Play Concept.</AppLink></p>
+      <p><strong>Do you have a project or a working object? </strong><AppLink href="/en/contact/">Get a consult with the Indoor Play Concept.</AppLink></p>
     </>
   ),
 };

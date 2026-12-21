@@ -117,9 +117,9 @@ export const content: ArticleContent = {
         <li><AppLink href="/de/3d-designs-fur-spielzimmer/">3D-Spielzimmerprojekte</AppLink></li>
         <li><AppLink href="/de/thematischer-indoor-spielraum-schloss/">Thematisches Spielzimmer Castle</AppLink></li>
         <li><AppLink href="/de/indoor-spielzentrum-wasserhai/">Interne Spielzimmer</AppLink></li>
-        <li><AppLink href="/de/beratung/">Projektkonsultation</AppLink></li>
+        <li><AppLink href="/de/kontakt-2/">Projektkonsultation</AppLink></li>
       </ul>
-      <p><strong>Haben Sie ein Projekt oder ein Arbeitsobjekt? </strong><AppLink href="/de/beratung/">Holen Sie sich einen Ratschlag mit dem Indoor Play Concept.</AppLink></p>
+      <p><strong>Haben Sie ein Projekt oder ein Arbeitsobjekt? </strong><AppLink href="/de/kontakt-2/">Holen Sie sich einen Ratschlag mit dem Indoor Play Concept.</AppLink></p>
     </>
   ),
 };

@@ -128,9 +128,9 @@ export const content: ArticleContent = {
         <li><AppLink href="/nl/roi-calculator-2/">ROI-calculator voor een binnenspeeltuin</AppLink></li>
         <li><AppLink href="/nl/indoor-speeltuinen-3d-projecten/">3D-ontwerpen van speeltuinen</AppLink></li>
         <li><AppLink href="/nl/faq-voor-investeerders/">Veelgestelde vragen voor beleggers</AppLink></li>
-        <li><AppLink href="https://indoorplayconcept.com/nl/consultatie/">Beleggingsadvies</AppLink></li>
+        <li><AppLink href="/nl/contact-2/">Beleggingsadvies</AppLink></li>
       </ul>
-      <p><strong>Heeft u een project of een werkobject? </strong><AppLink href="https://indoorplayconcept.com/nl/consultatie/">Regel een adviesgesprek met Indoor Play Concept.</AppLink></p>
+      <p><strong>Heeft u een project of een werkobject? </strong><AppLink href="/nl/contact-2/">Regel een adviesgesprek met Indoor Play Concept.</AppLink></p>
     </>
   ),
 };

@@ -15,7 +15,8 @@ export const serwisContent: ServicePageContent = {
     titleSize: 32,
     titleSizeMobile: 25,
     leadSizeMobile: 13,
-    lead: "Die Wartung Ihrer Anlage sichert den kontinuierlichen Betrieb Ihres soft play Bereichs: schnelle Reaktion, Konformität mit EN 1176/1177 und vollständige Servicedokumentation im Rahmen von Soft Play Service und Inspektionen.",
+    // Pogrubiona fraza jak w oryginale de.
+    lead: ["Die Wartung Ihrer Anlage sichert den kontinuierlichen Betrieb Ihres soft play Bereichs: schnelle Reaktion, Konformität mit EN 1176/1177 und vollständige Servicedokumentation im Rahmen von ", { strong: "Soft Play Service und Inspektionen" }, "."],
   },
   sections: [
     {

@@ -106,7 +106,7 @@ export const content: ArticleContent = {
         <li><AppLink href="/en/indoor-playground-audit-before-servicing-under-en-1176-and-en-1177-and-why-an-indoor-playground-audit-is-also-a-chance-to-grow-your-venue/">Audit of the playroom before the service</AppLink></li>
         <li><AppLink href="/en/playroom-renovation/">Modernisation and reconstruction</AppLink></li>
       </ul>
-      <p><strong>Do you have a project or a working object? </strong><AppLink href="https://indoorplayconcept.com/en/consultation/">Get a consult with the Indoor Play Concept.</AppLink></p>
+      <p><strong>Do you have a project or a working object? </strong><AppLink href="/en/contact/">Get a consult with the Indoor Play Concept.</AppLink></p>
     </>
   ),
 };

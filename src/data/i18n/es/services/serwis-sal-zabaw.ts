@@ -15,7 +15,8 @@ export const serwisContent: ServicePageContent = {
     titleSize: 32,
     titleSizeMobile: 25,
     leadSizeMobile: 13,
-    lead: "El servicio de tu zona soft play garantiza la continuidad de funcionamiento: respuesta rápida, cumplimiento de EN 1176/1177 y documentación completa dentro de Servicio e inspecciones Soft play.",
+    // Pogrubiona fraza jak w oryginale es.
+    lead: ["El servicio de tu zona soft play garantiza la continuidad de funcionamiento: respuesta rápida, cumplimiento de EN 1176/1177 y documentación completa dentro de ", { strong: "Servicio e inspecciones Soft play" }, "."],
   },
   sections: [
     {
@@ -161,7 +162,7 @@ export const serwisContent: ServicePageContent = {
             },
             {
               title: "Componentes originales o equivalentes",
-              text: "Priorizaros piezas originales de nuestra producción. Si atendemos una instalación de otro fabricante, seleccionamos sustitutos certificados con parámetros comparables para mantener la seguridad y la estética.",
+              text: "Priorizamos piezas originales de nuestra producción. Si atendemos una instalación de otro fabricante, seleccionamos sustitutos certificados con parámetros comparables para mantener la seguridad y la estética.",
             },
             {
               title: "Documentación y certificados",

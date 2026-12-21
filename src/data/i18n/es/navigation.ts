@@ -39,9 +39,9 @@ export const mainNav: NavItem[] = [
   { label: currentLanguage.label, href: "#", children: languages, isLanguageSwitcher: true },
 ];
 
-// Botón del encabezado del original es: „RESERVA UNA CONSULTA DE INVERSIÓN” (-> /es/consultoria/, página que la nueva web no tiene).
-// El planner 3D no tiene versión es – el botón lleva al configurador (ver uwagi/braki/es-firmowe.md, „Do dopytania”).
+// Przycisk w nagłówku: jak w PL „IPC PLANNER 3D” → Planner 3D (decyzja 21.12.2026; w oryginale xx „Umów konsultację
+// inwestycyjną” → strona konsultacji, której nowa witryna nie ma – przekierowana 308 na kontakt).
 export const consultationCta = {
-  label: "RESERVA UNA CONSULTA DE INVERSIÓN",
+  label: "IPC PLANNER 3D",
   href: "https://planner3d.indoorplayconcept.com/",
 };

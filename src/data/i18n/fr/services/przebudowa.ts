@@ -16,7 +16,8 @@ export const przebudowaContent: ServicePageContent = {
     titleSize: 40,
     titleSizeMobile: 25,
     leadSizeMobile: 13,
-    lead: "Modernisez votre zone de jeux : grâce au réaménagement de la salle de jeux, nous ajoutons des modules modernes, renforçons la sécurité et augmentons l’attractivité de votre investissement.",
+    // Pogrubiona fraza jak w oryginale fr.
+    lead: ["Modernisez votre zone de jeux : grâce au ", { strong: "réaménagement de la salle de jeux" }, ", nous ajoutons des modules modernes, renforçons la sécurité et augmentons l’attractivité de votre investissement."],
   },
   sections: [
     {
@@ -332,15 +333,9 @@ export const przebudowaContent: ServicePageContent = {
         {
           type: "buttons",
           buttons: [
-            {
-              label: "Parcourir les projets 3D",
-              href: "/fr/3d-ontwerpen-voor-speelkamers/",
-            },
+            { label: "Parcourir les projets 3D", href: "/fr/3d-ontwerpen-voor-speelkamers/" },
+            { label: "Concevez vous-même", href: "https://planner3d.indoorplayconcept.com/" },
             { label: "Contact", href: "/fr/contact-3/" },
-            {
-              label: "Prendre rendez vous pour une consultation",
-              href: "/fr/consultation-2/",
-            },
           ],
         },
       ],

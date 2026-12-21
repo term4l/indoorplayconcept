@@ -156,7 +156,7 @@ export const content: ArticleContent = {
         <li><AppLink href="/de/3d-designs-fur-spielzimmer/">3D Fun Zone Projekte</AppLink></li>
         <li><AppLink href="/de/kontakt-2/">Kontakt</AppLink></li>
       </ul>
-      <p><strong>Haben Sie ein Design oder ein Arbeitsobjekt? </strong><AppLink href="/de/beratung/">Wenden Sie sich an das Indoor Play Concept.</AppLink></p>
+      <p><strong>Haben Sie ein Design oder ein Arbeitsobjekt? </strong><AppLink href="/de/kontakt-2/">Wenden Sie sich an das Indoor Play Concept.</AppLink></p>
     </>
   ),
 };

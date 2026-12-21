@@ -121,9 +121,9 @@ export const content: ArticleContent = {
         <li><AppLink href="/es/reforma/">Modernización y reconstrucción</AppLink></li>
         <li><AppLink href="/es/auditoria-de-la-sala-de-juegos-interior-antes-del-servicio-segun-en-1176-y-en-1177-y-por-que-una-auditoria-de-la-sala-de-juegos-interior-tambien-es-una-oportunidad-para-desarrollar-tu-instalacion/">Auditoría del salón de juegos antes del servicio</AppLink></li>
         <li><AppLink href="/es/servicio-y-mantenimiento-de-zonas-soft-play/">Servicio de sala de juegos</AppLink></li>
-        <li><AppLink href="/es/consultoria/">Consulta</AppLink></li>
+        <li><AppLink href="/es/contacto/">Consulta</AppLink></li>
       </ul>
-      <p><strong>¿Tiene un proyecto o un objeto de trabajo? </strong><AppLink href="/es/consultoria/">Consulta con Indoor Play Concept.</AppLink></p>
+      <p><strong>¿Tiene un proyecto o un objeto de trabajo? </strong><AppLink href="/es/contacto/">Consulta con Indoor Play Concept.</AppLink></p>
     </>
   ),
 };

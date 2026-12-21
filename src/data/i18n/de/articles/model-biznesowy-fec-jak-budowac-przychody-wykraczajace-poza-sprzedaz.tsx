@@ -109,10 +109,10 @@ export const content: ArticleContent = {
       <ul>
         <li><AppLink href="/de/roi-kalkulator/">ROI Rechner</AppLink></li>
         <li><AppLink href="/de/wie-sie-ein-family-entertainment-center-fec-planen-7-schlusselfragen-vor-ihrem-fec-projekt/">Wie man ein Family Entertainment Center plant</AppLink></li>
-        <li><AppLink href="/de/beratung/">Investitionsberatung</AppLink></li>
+        <li><AppLink href="/de/kontakt-2/">Investitionsberatung</AppLink></li>
         <li><AppLink href="/de/faq-fur-investoren/">Investoren FAQ</AppLink></li>
       </ul>
-      <p><strong>Haben Sie ein Projekt oder ein Arbeitsobjekt? </strong><AppLink href="/de/beratung/">Holen Sie sich einen Ratschlag mit dem Indoor Play Concept.</AppLink></p>
+      <p><strong>Haben Sie ein Projekt oder ein Arbeitsobjekt? </strong><AppLink href="/de/kontakt-2/">Holen Sie sich einen Ratschlag mit dem Indoor Play Concept.</AppLink></p>
     </>
   ),
 };

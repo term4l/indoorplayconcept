@@ -18,7 +18,8 @@ export const przebudowaContent: ServicePageContent = {
     titleSize: 40,
     titleSizeMobile: 25,
     leadSizeMobile: 13,
-    lead: "Modernisieren Sie Ihre Spielzone: Mit dem Umbau der Spielhalle integrieren wir moderne Module, erhöhen die Sicherheit und steigern die Attraktivität Ihrer Investition.",
+    // Pogrubiona fraza jak w oryginale de.
+    lead: ["Modernisieren Sie Ihre Spielzone: Mit dem ", { strong: "Umbau der Spielhalle" }, " integrieren wir moderne Module, erhöhen die Sicherheit und steigern die Attraktivität Ihrer Investition."],
   },
   sections: [
     {
@@ -283,7 +284,7 @@ export const przebudowaContent: ServicePageContent = {
               {
                 question: "Unterstützen Sie beim Marketing nach der Modernisierung?",
                 answer:
-                  "Ja. Wir stellen Fotos und Videos der Umsetzung bereit, liefern Social Media Materialien und geben Promotion Tipps, um zum Start die Frequenz zu erhöhen i szybciej „odpalić” sprzedaż.",
+                  "Ja. Wir stellen Fotos und Videos der Umsetzung bereit, liefern Social Media Materialien und geben Promotion Tipps, um zum Start die Besucherfrequenz zu erhöhen und den Verkauf schneller anzukurbeln.",
               },
             ],
           ],
@@ -316,8 +317,8 @@ export const przebudowaContent: ServicePageContent = {
           type: "buttons",
           buttons: [
             { label: "3D Projekte ansehen", href: "/de/3d-designs-fur-spielzimmer/" },
+            { label: "Selbst gestalten", href: "https://planner3d.indoorplayconcept.com/" },
             { label: "Kontakt", href: "/de/kontakt-2/" },
-            { label: "Beratung vereinbaren", href: "https://indoorplayconcept.com/de/beratung/" },
           ],
         },
       ],

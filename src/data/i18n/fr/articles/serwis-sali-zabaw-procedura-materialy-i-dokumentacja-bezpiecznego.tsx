@@ -106,7 +106,7 @@ export const content: ArticleContent = {
         <li><AppLink href="/fr/audit-de-la-salle-de-jeux-interieure-avant-le-service-selon-en-1176-et-en-1177-et-pourquoi-un-audit-de-la-salle-de-jeux-interieure-est-aussi-une-opportunite-de-faire-evoluer-votre-site/">Audit de la salle de jeux avant le service</AppLink></li>
         <li><AppLink href="/fr/reamenagement-2/">Modernisation et reconstruction</AppLink></li>
       </ul>
-      <p><strong>Avez-vous un projet ou un objet de travail? </strong><AppLink href="/fr/consultation-2/">Consultez le Indoor Play Concept.</AppLink></p>
+      <p><strong>Avez-vous un projet ou un objet de travail? </strong><AppLink href="/fr/contact-3/">Consultez le Indoor Play Concept.</AppLink></p>
     </>
   ),
 };

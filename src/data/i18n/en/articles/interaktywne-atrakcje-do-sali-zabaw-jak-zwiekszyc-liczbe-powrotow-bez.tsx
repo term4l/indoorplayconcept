@@ -111,7 +111,7 @@ export const content: ArticleContent = {
         <li><AppLink href="/en/play-area-maintenance-for-soft-play/">Playroom service</AppLink></li>
         <li><AppLink href="/en/contact/">Contact</AppLink></li>
       </ul>
-      <p><strong>Do you have a project or a working object? </strong><AppLink href="/en/consultation/">Get a consult with the Indoor Play Concept.</AppLink></p>
+      <p><strong>Do you have a project or a working object? </strong><AppLink href="/en/contact/">Get a consult with the Indoor Play Concept.</AppLink></p>
     </>
   ),
 };

@@ -128,9 +128,9 @@ export const content: ArticleContent = {
         <li><AppLink href="/es/calculadora-roi/">Calculadora de ROI para un parque infantil interior</AppLink></li>
         <li><AppLink href="/es/parques-infantiles-interiores-proyectos-3d/">Diseños 3D de parques infantiles</AppLink></li>
         <li><AppLink href="/es/faq-para-inversores/">Preguntas frecuentes para inversores</AppLink></li>
-        <li><AppLink href="/es/consultoria/">Consulta de inversión</AppLink></li>
+        <li><AppLink href="/es/contacto/">Consulta de inversión</AppLink></li>
       </ul>
-      <p><strong>¿Tiene un proyecto o un objeto de trabajo? </strong><AppLink href="/es/consultoria/">Concierte una consulta con Indoor Play Concept.</AppLink></p>
+      <p><strong>¿Tiene un proyecto o un objeto de trabajo? </strong><AppLink href="/es/contacto/">Concierte una consulta con Indoor Play Concept.</AppLink></p>
     </>
   ),
 };

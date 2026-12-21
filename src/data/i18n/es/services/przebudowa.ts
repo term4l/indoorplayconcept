@@ -19,7 +19,8 @@ export const przebudowaContent: ServicePageContent = {
     titleSize: 40,
     titleSizeMobile: 25,
     leadSizeMobile: 13,
-    lead: "Moderniza tu zona de juego: realizamos la reforma de la sala de juegos, incorporamos módulos modernos, mejoramos la seguridad y aumentamos el atractivo de tu inversión.",
+    // Pogrubiona fraza jak w oryginale es.
+    lead: ["Moderniza tu zona de juego: realizamos la ", { strong: "reforma de la sala de juegos" }, ", incorporamos módulos modernos, mejoramos la seguridad y aumentamos el atractivo de tu inversión."],
   },
   sections: [
     {
@@ -320,6 +321,7 @@ export const przebudowaContent: ServicePageContent = {
           type: "buttons",
           buttons: [
             { label: "Explorar proyectos 3D", href: "/es/parques-infantiles-interiores-proyectos-3d/" },
+            { label: "Diséñalo tú mismo", href: "https://planner3d.indoorplayconcept.com/" },
             { label: "Contacto", href: "/es/contacto/" },
           ],
         },

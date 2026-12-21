@@ -47,9 +47,9 @@ export const mainNav: NavItem[] = [
   { label: currentLanguage.label, href: "#", children: languages, isLanguageSwitcher: true },
 ];
 
-// Przycisk w nagłówku: etykieta z oryginału en („BOOK AN INVESTMENT CONSULTATION”, w oryginale → /en/consultation/);
-// href jak w PL – Planner 3D (brak wersji en; patrz „Do dopytania” w uwagi/braki/en-firmowe.md).
+// Przycisk w nagłówku: jak w PL „IPC PLANNER 3D” → Planner 3D (decyzja 21.12.2026; w oryginale xx „Umów konsultację
+// inwestycyjną” → strona konsultacji, której nowa witryna nie ma – przekierowana 308 na kontakt).
 export const consultationCta = {
-  label: "BOOK AN INVESTMENT CONSULTATION",
+  label: "IPC PLANNER 3D",
   href: "https://planner3d.indoorplayconcept.com/",
 };

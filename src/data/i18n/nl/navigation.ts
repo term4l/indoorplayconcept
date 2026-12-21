@@ -39,8 +39,8 @@ export const mainNav: NavItem[] = [
   { label: currentLanguage.label, href: "#", children: languages, isLanguageSwitcher: true },
 ];
 
-// Oryginał nl nie ma przycisku w nagłówku. Planner 3D nie ma wersji nl – przycisk prowadzi do wersji PL/EN plannera
-// (patrz uwagi/braki/nl-firmowe.md, „Do dopytania”).
+// Przycisk w nagłówku: jak w PL „IPC PLANNER 3D” → Planner 3D (decyzja 21.12.2026; w oryginale xx „Umów konsultację
+// inwestycyjną” → strona konsultacji, której nowa witryna nie ma – przekierowana 308 na kontakt).
 export const consultationCta = {
   label: "IPC PLANNER 3D",
   href: "https://planner3d.indoorplayconcept.com/",

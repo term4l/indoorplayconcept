@@ -25,7 +25,8 @@ export const przebudowaContent: ServicePageContent = {
     titleSize: 40,
     titleSizeMobile: 25,
     leadSizeMobile: 13,
-    lead: "Moderniseer je speelzone: met de verbouwing van de speelzaal introduceren we moderne modules, verhogen we de veiligheid en maken we je investering aantrekkelijker.",
+    // Pogrubiona fraza jak w oryginale nl.
+    lead: ["Moderniseer je speelzone: met de ", { strong: "verbouwing van de speelzaal" }, " introduceren we moderne modules, verhogen we de veiligheid en maken we je investering aantrekkelijker."],
   },
   sections: [
     {
@@ -293,8 +294,8 @@ export const przebudowaContent: ServicePageContent = {
           type: "buttons",
           buttons: [
             { label: "Bekijk 3D projecten", href: "/nl/indoor-speeltuinen-3d-projecten/" },
+            { label: "Ontwerp het zelf", href: "https://planner3d.indoorplayconcept.com/" },
             { label: "Contact", href: "/nl/contact-2/" },
-            { label: "Plan een consultatie", href: "/nl/consultatie/" },
           ],
         },
       ],

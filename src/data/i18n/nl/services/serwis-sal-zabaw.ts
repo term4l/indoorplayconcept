@@ -15,7 +15,8 @@ export const serwisContent: ServicePageContent = {
     titleSize: 32,
     titleSizeMobile: 25,
     leadSizeMobile: 13,
-    lead: "Service voor jouw soft play zone zorgt voor continuïteit: snelle reactie, naleving van EN 1176/1177 en volledige servicedocumentatie binnen Soft play service en inspecties.",
+    // Pogrubiona fraza jak w oryginale nl.
+    lead: ["Service voor jouw soft play zone zorgt voor continuïteit: snelle reactie, naleving van EN 1176/1177 en volledige servicedocumentatie binnen ", { strong: "Soft play service en inspecties" }, "."],
   },
   sections: [
     {

@@ -18,7 +18,8 @@ export const serwisContent: ServicePageContent = {
     titleSize: 32,
     titleSizeMobile: 25,
     leadSizeMobile: 13,
-    lead: "Le service de votre espace soft play garantit la continuité d’exploitation: réaction rapide, conformité à EN 1176/1177 et documentation de service complète dans le cadre de Service et inspections Soft play.",
+    // Pogrubiona fraza jak w oryginale fr.
+    lead: ["Le service de votre espace soft play garantit la continuité d’exploitation: réaction rapide, conformité à EN 1176/1177 et documentation de service complète dans le cadre de ", { strong: "Service et inspections Soft play" }, "."],
   },
   sections: [
     {

@@ -41,9 +41,9 @@ export const mainNav: NavItem[] = [
   { label: currentLanguage.label, href: "#", children: languages, isLanguageSwitcher: true },
 ];
 
-// Schaltfläche im Kopfbereich: das Original de zeigt „BUCHEN SIE EINE INVESTITIONSBERATUNG“ (-> /de/beratung/, eine Seite,
-// die die neue Website nicht hat). Gemäß Vorgabe führt die Schaltfläche zum 3D-Planer (hat keine deutsche Version).
+// Przycisk w nagłówku: jak w PL „IPC PLANNER 3D” → Planner 3D (decyzja 21.12.2026; w oryginale xx „Umów konsultację
+// inwestycyjną” → strona konsultacji, której nowa witryna nie ma – przekierowana 308 na kontakt).
 export const consultationCta = {
-  label: "BUCHEN SIE EINE INVESTITIONSBERATUNG",
+  label: "IPC PLANNER 3D",
   href: "https://planner3d.indoorplayconcept.com/",
 };
