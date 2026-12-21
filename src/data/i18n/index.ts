@@ -9,10 +9,11 @@ import { site as de } from "./de";
 import { site as en } from "./en";
 import { site as es } from "./es";
 import { site as fr } from "./fr";
+import { site as nl } from "./nl";
 import { site as pl } from "./pl";
 import type { SiteContent } from "./types";
 
-export const sites: Partial<Record<Lang, SiteContent>> = { pl, en, de, fr, es };
+export const sites: Partial<Record<Lang, SiteContent>> = { pl, en, de, nl, fr, es };
 
 export const availableLangs = (): Lang[] => Object.keys(sites) as Lang[];
 /** Języki renderowane przez src/app/(intl)/[lang]/** (wszystkie poza PL). */
