@@ -69,7 +69,7 @@ export const malpiGajDzieciecySwiatWRestauracji: ProjectPageData = {
         "full": "/images/sale-zabaw-projekty-3d/pm-pa004.webp",
         "width": 1920,
         "height": 1080,
-        "alt": ""
+        "alt": "3D-visualisatie van het project Softplay-zone « Kinderwereld » in een restaurant"
       }
     ]
   },

@@ -188,7 +188,7 @@ export const pages: Partial<Record<PageKey, PageSeo>> = {
     path: "/de/",
     title: "Hersteller von Indoor-Spielplätzen für Planung, Bau und Service durch IPC",
     description: "Hersteller von Indoor-Spielplätzen IPC. Wir entwickeln, produzieren, installieren und warten sichere, moderne und attraktive Indoor Spielanlagen",
-    breadcrumb: "Strona główna",
+    breadcrumb: "Startseite",
     datePublished: "2026-02-03T11:34:55+00:00",
     dateModified: "2026-02-04T17:38:18+00:00",
     ogImage: "/images/home/przed.webp",

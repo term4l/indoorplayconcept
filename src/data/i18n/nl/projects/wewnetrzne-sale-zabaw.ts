@@ -92,7 +92,7 @@ export const wewnetrzneSaleZabaw: ProjectPageData = {
         "full": "/images/sale-zabaw-projekty-3d/pd-pa003.webp",
         "width": 1920,
         "height": 1080,
-        "alt": ""
+        "alt": "3D-visualisatie van het project Indoor speelcentrum – Waterhaai"
       }
     ]
   },

@@ -188,7 +188,7 @@ export const pages: Partial<Record<PageKey, PageSeo>> = {
     path: "/fr/",
     title: "Wewnętrzne place zabaw dla dzieci producent Indoor Playground Concept",
     description: "Projektujemy i produkujemy wewnętrzne sale zabaw dla dzieci: kompleksowa obsługa od koncepcji 3D po montaż, serwis i modernizację obiektów w całej Europie.",
-    breadcrumb: "Strona główna",
+    breadcrumb: "Page d’accueil",
     datePublished: "2026-02-03T13:02:50+00:00",
     dateModified: "2026-02-04T16:55:37+00:00",
     ogImage: "/images/home/przed.webp",

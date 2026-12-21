@@ -79,7 +79,7 @@ export const tematycznaSalaZabawZamek: ProjectPageData = {
         "full": "/images/sale-zabaw-projekty-3d/pd-pa001.webp",
         "width": 1920,
         "height": 1080,
-        "alt": ""
+        "alt": "3D-visualisatie van het project Thematische indoor speelruimte – Kasteel"
       }
     ]
   },
@@ -101,7 +101,7 @@ export const tematycznaSalaZabawZamek: ProjectPageData = {
   },
   "faq": {
     "eyebrow": "faq",
-    "heading": "FAQ - Thematische indoor speelruimte – Kasteel`",
+    "heading": "FAQ - Thematische indoor speelruimte – Kasteel",
     "items": [
       {
         "icon": "child",

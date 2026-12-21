@@ -69,7 +69,7 @@ export const malpiGajWKregielniNiebieskaZabawa: ProjectPageData = {
         "full": "/images/sale-zabaw-projekty-3d/pm-pa005.webp",
         "width": 1920,
         "height": 1080,
-        "alt": ""
+        "alt": "3D-visualisatie van het project Indoor-speeltuin in een bowlingcentrum – Blauwe Pret"
       }
     ]
   },

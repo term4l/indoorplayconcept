@@ -69,7 +69,7 @@ export const malpiGajWKregielniNiebieskaZabawa: ProjectPageData = {
         "full": "/images/sale-zabaw-projekty-3d/pm-pa005.webp",
         "width": 1920,
         "height": 1080,
-        "alt": ""
+        "alt": "3D visualization of the project Children’s Indoor Playground in a Bowling Alley – Blue Fun"
       }
     ]
   },

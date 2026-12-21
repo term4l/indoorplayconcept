@@ -84,7 +84,7 @@ export const posts: Post[] = [
     title: "Kleuren in een binnenspeeltuin: licht en materialen kiezen zonder overprikkeling",
     excerpt: "Een praktische gids voor investeerders en exploitanten van familie-entertainmentcentra.",
     category: CATEGORY,
-    image: { src: "/images/sale-zabaw-projekty-3d/pm-pa001.webp", width: 1920, height: 1080, alt: "" },
+    image: { src: "/images/sale-zabaw-projekty-3d/pm-pa001.webp", width: 1920, height: 1080, alt: "3D-visualisatie van het project Indoor-speeltuin in een hotel" },
   },
   {
     slug: "branding-sali-zabaw-jak-stworzyc-marke-ktora-rodziny-zapamietuja",
@@ -98,7 +98,7 @@ export const posts: Post[] = [
     title: "Interactieve attracties voor binnenspeeltuinen: meer herhaalbezoeken zonder volledige verbouwing",
     excerpt: "Een praktische gids voor investeerders en exploitanten van familie-entertainmentcentra.",
     category: CATEGORY,
-    image: { src: "/images/sale-zabaw-projekty-3d/pd-pa003.webp", width: 1920, height: 1080, alt: "" },
+    image: { src: "/images/sale-zabaw-projekty-3d/pd-pa003.webp", width: 1920, height: 1080, alt: "3D-visualisatie van het project Indoor speelcentrum – Waterhaai" },
   },
   {
     slug: "model-biznesowy-fec-jak-budowac-przychody-wykraczajace-poza-sprzedaz",
@@ -112,14 +112,14 @@ export const posts: Post[] = [
     title: "Leren door te spelen: hoe een goed ontworpen speelruimte de ontwikkeling van kinderen ondersteunt",
     excerpt: "Een praktische gids voor investeerders en exploitanten van familie-entertainmentcentra.",
     category: CATEGORY,
-    image: { src: "/images/sale-zabaw-projekty-3d/pm-pa007.webp", width: 1920, height: 1080, alt: "" },
+    image: { src: "/images/sale-zabaw-projekty-3d/pm-pa007.webp", width: 1920, height: 1080, alt: "3D-visualisatie van het project Indoor-speeltuin “Onderwaterwereld” in een sportschool" },
   },
   {
     slug: "trampoliny-ninja-park-czy-laser-tag-jak-wybrac-atrakcje-fec-ktore",
     title: "Trampolines, Ninja Park of Laser Tag? Zo kies je FEC-attracties die de omzet verhogen",
     excerpt: "Een praktische gids voor investeerders en exploitanten van familie-entertainmentcentra.",
     category: CATEGORY,
-    image: { src: "/images/sale-zabaw-projekty-3d/ps-pa004.webp", width: 1920, height: 1080, alt: "" },
+    image: { src: "/images/sale-zabaw-projekty-3d/ps-pa004.webp", width: 1920, height: 1080, alt: "3D-visualisatie van het project Speelruimte in een hotel – Vulkaan" },
   },
   {
     slug: "jak-zaprojektowac-dochodowe-family-entertainment-center-10-kluczowych",

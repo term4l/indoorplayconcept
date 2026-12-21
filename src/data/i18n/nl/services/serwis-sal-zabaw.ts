@@ -315,19 +315,27 @@ export const serwisContent: ServicePageContent = {
             {
               title: "Diagnose en plan",
               subtitle: "Analyse van materiaal, offerte en bezoekdatum.",
+              // PROPOZYCJA (tłumaczenie kroku PL „Diagnoza i plan”): oryginał nl ma w tym kroku zdublowany tekst kroku 3
+              // (plan wizyty), a własnej treści o diagnozie i wycenie nie ma. Do akceptacji – patrz uwagi/braki/nl-poprawki-2026-12-21.md.
               body: [
-                "Je ontvangt het bezoekplan vooraf per e-mail, zodat je precies weet welk deel als eerste buiten gebruik gaat en op welke elementen we ons eerst richten.",
-                "Onze technici werken in fases om niet de hele speelzone te blokkeren en stilstand te minimaliseren. Alle benodigde onderdelen hebben we vóór aankomst al klaarstaan dankzij de voorafgaande analyse van foto’s en materiaal.",
-                "Daardoor voeren we de meeste reparaties direct ter plekke uit, zonder extra bezoek en zonder onnodige vertraging.",
+                "We analyseren alle toegestuurde foto’s en materialen om de omvang van het defect precies te begrijpen. Daarna maken we een offerte voor onderdelen en arbeid en sturen we je een kostenraming met een voorgestelde uitvoeringsdatum.",
+                [
+                  "Na goedkeuring van de kostenraming sturen we een ",
+                  { strong: "proforma-factuur" },
+                  " ter betaling – dit geldt als je geen gebruik maakt van onze servicepakketten.",
+                ],
+                "Alles verloopt digitaal, zodat de reactietijd zo kort mogelijk is.",
               ],
             },
             {
               title: "Servicebezoek",
               subtitle: "Uitvoering en communicatie met de klant.",
+              // Oryginał nl ma tu 3 akapity PO POLSKU (błąd oryginału); to ten sam tekst o planie wizyty, który oryginał nl
+              // podaje po niderlandzku w kroku 2 – użyto tego tłumaczenia. Krok 2 wymaga własnej treści (patrz uwagi/braki/nl-poprawki-2026-12-21.md).
               body: [
-                "Plan wizyty otrzymasz z wyprzedzeniem na swój adres e-mail — dzięki temu będziesz dokładnie wiedzieć, która strefa zostanie wyłączona jako pierwsza i na jakich elementach skupimy się w pierwszej kolejności.",
-                "Nasi technicy pracują etapami, by nie blokować całej strefy zabaw i ograniczyć przestoje do minimum. Wszystkie potrzebne części mamy przygotowane przed przyjazdem ekipy — dzięki wcześniejszej analizie zdjęć i materiałów.",
-                "Dzięki temu większość napraw wykonujemy od razu na miejscu, bez konieczności ponownej wizyty i bez niepotrzebnych opóźnień.",
+                "Je ontvangt het bezoekplan vooraf per e-mail, zodat je precies weet welk deel als eerste buiten gebruik gaat en op welke elementen we ons eerst richten.",
+                "Onze technici werken in fases om niet de hele speelzone te blokkeren en stilstand te minimaliseren. Alle benodigde onderdelen hebben we vóór aankomst al klaarstaan dankzij de voorafgaande analyse van foto’s en materiaal.",
+                "Daardoor voeren we de meeste reparaties direct ter plekke uit, zonder extra bezoek en zonder onnodige vertraging.",
               ],
             },
             {

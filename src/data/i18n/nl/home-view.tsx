@@ -134,11 +134,11 @@ export const homeView = {
     title: "Softplay fabrikant, Case Studies",
     before: {
       src: "/images/home/przed.webp",
-      alt: "",
+      alt: "FEC België – modernisering van trampolinepark – voor",
     },
     after: {
       src: "/images/home/po.webp",
-      alt: "",
+      alt: "FEC België – modernisering van trampolinepark – na",
     },
     cardTitle: "FEC België, modernisering van trampolinepark",
     tags: "Veiligheid • nieuwe zones • een diverser aanbod",

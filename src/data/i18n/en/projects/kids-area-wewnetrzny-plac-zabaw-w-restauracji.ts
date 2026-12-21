@@ -68,7 +68,7 @@ export const kidsAreaWewnetrznyPlacZabawWRestauracji: ProjectPageData = {
         "full": "/images/sale-zabaw-projekty-3d/ps-pa001.webp",
         "width": 1920,
         "height": 1080,
-        "alt": ""
+        "alt": "3D visualization of the project Kids Area – Indoor Playground in a Restaurant"
       }
     ]
   },

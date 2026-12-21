@@ -68,7 +68,7 @@ export const kidsAreaWewnetrznyPlacZabawWRestauracji: ProjectPageData = {
         "full": "/images/sale-zabaw-projekty-3d/ps-pa001.webp",
         "width": 1920,
         "height": 1080,
-        "alt": ""
+        "alt": "3D-visualisatie van het project Kids Area – Indoor speeltuin in een restaurant"
       }
     ]
   },

@@ -187,7 +187,7 @@ export const pages: Partial<Record<PageKey, PageSeo>> = {
     path: "/nl/",
     title: "Fabrikant van Indoor Speeltuinen met ontwerp, bouw en service door IPC",
     description: "Fabrikant van Indoor Speeltuinen IPC. Wij ontwerpen, realiseren, installeren en onderhouden veilige en aantrekkelijke indoor speelconcepten voor elk project",
-    breadcrumb: "Strona główna",
+    breadcrumb: "Startpagina",
     datePublished: "2026-02-03T12:13:49+00:00",
     dateModified: "2026-02-04T17:29:00+00:00",
     ogImage: "/images/home/przed.webp",

@@ -188,7 +188,7 @@ export const pages: Partial<Record<PageKey, PageSeo>> = {
     path: "/es/",
     title: "Fabricante de parques infantiles interiores con experiencia IPC",
     description: "Fabricante de parques infantiles interiores IPC. Diseñamos, fabricamos, instalamos y damos mantenimiento a áreas de juego indoor seguras y atractivas",
-    breadcrumb: "Strona główna",
+    breadcrumb: "Inicio",
     datePublished: "2026-02-03T13:30:19+00:00",
     dateModified: "2026-02-04T17:28:26+00:00",
     ogImage: "/images/home/przed.webp",

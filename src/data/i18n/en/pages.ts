@@ -188,7 +188,7 @@ export const pages: Partial<Record<PageKey, PageSeo>> = {
     path: "/en/",
     title: "Indoor playground manufacturer for design, production and installation by IPC",
     description: "Indoor playground manufacturer IPC. We design, manufacture, install and service safe, innovative and durable indoor playgrounds worldwide",
-    breadcrumb: "Strona główna",
+    breadcrumb: "Home",
     datePublished: "2026-02-03T10:48:38+00:00",
     dateModified: "2026-02-04T17:39:08+00:00",
     ogImage: "/images/home/przed.webp",

@@ -65,7 +65,7 @@ export const malpiGajPodwodnySwiatWSilowni: ProjectPageData = {
         "full": "/images/sale-zabaw-projekty-3d/pm-pa007.webp",
         "width": 1920,
         "height": 1080,
-        "alt": ""
+        "alt": "3D visualization of the project Children’s Indoor Playground “Underwater World” in a Gym"
       }
     ]
   },

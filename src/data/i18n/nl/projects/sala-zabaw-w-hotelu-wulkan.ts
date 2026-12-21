@@ -74,7 +74,7 @@ export const salaZabawWHoteluWulkan: ProjectPageData = {
         "full": "/images/sale-zabaw-projekty-3d/ps-pa004.webp",
         "width": 1920,
         "height": 1080,
-        "alt": ""
+        "alt": "3D-visualisatie van het project Speelruimte in een hotel – Vulkaan"
       }
     ]
   },
