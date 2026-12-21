@@ -19,7 +19,7 @@ const extraProjects: Project[] = [
     category: "soft-play",
     description:
       "L’aire de jeux intérieure dans une salle de sport – Monde Sous-marin – est une zone de jeu compacte pour les enfants plus jeunes comme plus âgés, conçue spécialement pour…",
-    price: "15 667,00 €",
+    price: "15 677,00 €",
     length: 7.32,
     width: 3.66,
     height: 3.5,

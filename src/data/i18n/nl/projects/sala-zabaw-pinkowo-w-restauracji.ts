@@ -71,7 +71,15 @@ export const salaZabawPinkowoWRestauracji: ProjectPageData = {
         " in een restaurant, met platforms, doorgangen, softplay-obstakels en het pastelkleurenpalet. De visualisaties helpen om de schaal van het project, de functionaliteit en de geschiktheid voor smalle horecaruimtes te beoordelen."
       ]
     ],
-    "images": []
+    "images": [
+      {
+        "src": "/images/sale-zabaw-projekty-3d/ps-pa017.webp",
+        "full": "/images/sale-zabaw-projekty-3d/ps-pa017.webp",
+        "width": 1920,
+        "height": 1080,
+        "alt": ""
+      }
+    ]
   },
   "specs": {
     "eyebrow": "SOFT PLAY",

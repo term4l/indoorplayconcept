@@ -19,6 +19,6 @@ export const contactItems: { text: string; href?: string }[] = [
   { text: "🧭 37-450 Stalowa Wola" },
   { text: "🏷️ NIF-IVA: PL8672111678" },
   { text: "📞 +48 663 960 969", href: "tel:+48663960969" },
-  { text: "info@indoorplayconcept.com" },
+  { text: "hello@indoorplayconcept.com" },
   { text: "🗓️ Horario de atención: lun–vie 8:00–16:00", href: "tel:+48663960969" },
 ];

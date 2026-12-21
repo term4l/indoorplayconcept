@@ -54,7 +54,15 @@ export const wewnetrznyPlacZabawWRestauracjiPotworek: ProjectPageData = {
         "De galerij toont de ruime, meerlaagse opstelling van de indoor speeltuin in een restaurant, met glijbanen, tunnels, platforms en een grafisch thema geïnspireerd op de “monsterwereld”. De visualisaties helpen om de schaal, functionaliteit en geschiktheid voor grote horecaruimtes te beoordelen."
       ]
     ],
-    "images": []
+    "images": [
+      {
+        "src": "/images/sale-zabaw-projekty-3d/ps-pa007.webp",
+        "full": "/images/sale-zabaw-projekty-3d/ps-pa007.webp",
+        "width": 1920,
+        "height": 1080,
+        "alt": ""
+      }
+    ]
   },
   "specs": {
     "eyebrow": "SOFT PLAY",

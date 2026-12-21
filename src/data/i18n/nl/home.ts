@@ -22,7 +22,7 @@ const extraProjects: Project[] = [
     category: "soft-play",
     description:
       "De indoor speelruimte in de sportschool – Onderwaterwereld – is een compacte speelzone voor jongere en oudere kinderen, speciaal ontworpen voor fitnessclubs en sportscholen. Deze oplossing maakt het mogelijk dat ouders comfortabel kunnen trainen, terwijl kinderen veilig en betrokken spelen in een afgebakende ruimte.",
-    price: "15 667,00 €",
+    price: "15 677,00 €",
     length: 7.32,
     width: 3.66,
     height: 3.5,

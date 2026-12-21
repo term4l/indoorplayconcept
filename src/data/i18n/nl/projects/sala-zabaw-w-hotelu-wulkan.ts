@@ -68,7 +68,15 @@ export const salaZabawWHoteluWulkan: ProjectPageData = {
         "-concept voor een speelruimte in een hotel, met de centrale themastructuur, glijbanen en zones voor actief spelen. De visualisaties helpen om de schaal van het project, de functionaliteit en de geschiktheid voor grote, afgebakende hotelruimtes te beoordelen."
       ]
     ],
-    "images": []
+    "images": [
+      {
+        "src": "/images/sale-zabaw-projekty-3d/ps-pa004.webp",
+        "full": "/images/sale-zabaw-projekty-3d/ps-pa004.webp",
+        "width": 1920,
+        "height": 1080,
+        "alt": ""
+      }
+    ]
   },
   "specs": {
     "eyebrow": "SOFT PLAY",

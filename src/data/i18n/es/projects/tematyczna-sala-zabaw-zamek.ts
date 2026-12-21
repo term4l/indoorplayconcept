@@ -93,7 +93,7 @@ export const tematycznaSalaZabawZamek: ProjectPageData = {
       [
         "Una altura de construcción de ",
         {
-          "b": "6,50 m"
+          "b": "6,00 m"
         },
         " permite aprovechar plenamente el volumen del recinto y aumentar la superficie de juego sin ampliar la huella, lo cual es especialmente importante en grandes naves y parques de ocio."
       ]

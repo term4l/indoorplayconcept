@@ -5,21 +5,6 @@ export type { Project } from "@/data/content/sale-zabaw-projekty-3d";
 
 export const projects: Project[] = [
   {
-    "id": "3581",
-    "title": "Indoor speeltuin",
-    "code": "PD-PA002",
-    "image": "/images/sale-zabaw-projekty-3d/pd-pa002.webp",
-    "category": "soft-play",
-    "description": "Een indoor speeltuin ontworpen als één groot, dominant object - de hoofdattractie van het hele familiecentrum. Het concept draait om een duidelijke “wow”-factor: een 14 meter lange familieglijbaan, een uitgebreide…",
-    "price": "112 918,00 €",
-    "length": 19.52,
-    "width": 12.2,
-    "height": 6.5,
-    "age": "Leeftijd:4+",
-    "badges": [],
-    "fullDescUrl": "/nl/indoor-speeltuin/"
-  },
-  {
     "id": "3583",
     "title": "Indoor speelruimtes",
     "code": "PD-PA003",
@@ -33,6 +18,21 @@ export const projects: Project[] = [
     "age": "Leeftijd:4+",
     "badges": [],
     "fullDescUrl": "/nl/indoor-speelcentrum-waterhaai/"
+  },
+  {
+    "id": "3581",
+    "title": "Indoor speeltuin",
+    "code": "PD-PA002",
+    "image": "/images/sale-zabaw-projekty-3d/pd-pa002.webp",
+    "category": "soft-play",
+    "description": "Een indoor speeltuin ontworpen als één groot, dominant object - de hoofdattractie van het hele familiecentrum. Het concept draait om een duidelijke “wow”-factor: een 14 meter lange familieglijbaan, een uitgebreide…",
+    "price": "112 918,00 €",
+    "length": 19.52,
+    "width": 12.2,
+    "height": 6.5,
+    "age": "Leeftijd:4+",
+    "badges": [],
+    "fullDescUrl": "/nl/indoor-speeltuin/"
   },
   {
     "id": "3576",
@@ -146,7 +146,7 @@ export const projects: Project[] = [
     "image": "/images/sale-zabaw-projekty-3d/pm-pa007.webp",
     "category": "soft-play",
     "description": "De indoor speelruimte in de sportschool – Onderwaterwereld – is een compacte speelzone voor jongere en oudere kinderen, speciaal ontworpen voor fitnessclubs en sportscholen. Deze oplossing maakt het mogelijk dat…",
-    "price": "15 667,00 €",
+    "price": "15 677,00 €",
     "length": 7.32,
     "width": 3.66,
     "height": 3.5,

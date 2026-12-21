@@ -85,7 +85,7 @@ export const tematycznaSalaZabawZamek: ProjectPageData = {
       [
         "Une hauteur de structure de ",
         {
-          "b": "6,50 m"
+          "b": "6,00 m"
         },
         " permet d’exploiter pleinement le volume du site et d’augmenter la capacité de jeu sans agrandir l’emprise au sol, ce qui est particulièrement important dans les grandes halles et les parcs de loisirs."
       ]

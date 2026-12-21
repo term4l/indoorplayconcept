@@ -144,7 +144,7 @@ export const projects: Project[] = [
     "image": "/images/sale-zabaw-projekty-3d/pm-pa007.webp",
     "category": "soft-play",
     "description": "The gym indoor playground – Underwater World – is a compact play zone for younger and older children, designed specifically for fitness clubs and gyms. This solution allows parents to…",
-    "price": "15 667,00 €",
+    "price": "15 677,00 €",
     "length": 7.32,
     "width": 3.66,
     "height": 3.5,

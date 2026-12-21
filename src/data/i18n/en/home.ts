@@ -19,7 +19,7 @@ const extraProjects: Project[] = [
     category: "soft-play",
     description:
       "The gym indoor playground – Underwater World – is a compact play zone for younger and older children, designed specifically for fitness clubs and gyms. This solution allows parents to…",
-    price: "15 667,00 €",
+    price: "15 677,00 €",
     length: 7.32,
     width: 3.66,
     height: 3.5,
@@ -253,9 +253,9 @@ export const aboutChecks = [
 
 export const aboutStats: { value: string; label: string }[] = [
   { value: "150+", label: "installed venues" },
-  { value: "6–10 tyg.", label: "typical implementation time" },
+  { value: "6–10 weeks", label: "typical implementation time" },
   { value: "9.1", label: "NPS" },
-  { value: "2 lata", label: "Warranty" },
+  { value: "2 years", label: "Warranty" },
 ];
 
 /* ---------- Kontakt ---------- */

@@ -86,7 +86,15 @@ export const wewnetrzneSaleZabaw: ProjectPageData = {
         ", met de centrale speelroute, balanceerzones en het duidelijk uitgewerkte onderwaterthema. De visualisaties helpen om de werkelijke schaal van de constructie, de dominante rol in de ruimte en het potentieel als hoofdattractie van grote indoor speelcentra te beoordelen."
       ]
     ],
-    "images": []
+    "images": [
+      {
+        "src": "/images/sale-zabaw-projekty-3d/pd-pa003.webp",
+        "full": "/images/sale-zabaw-projekty-3d/pd-pa003.webp",
+        "width": 1920,
+        "height": 1080,
+        "alt": ""
+      }
+    ]
   },
   "specs": {
     "eyebrow": "SOFT PLAY",

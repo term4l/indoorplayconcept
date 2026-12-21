@@ -38,7 +38,7 @@ export const tematycznaSalaZabawZamek: ProjectPageData = {
             "Das Projekt wurde gemäß den aktuellen Sicherheitsnormen für kommerzielle Konstruktionen für Kinder ab 4 Jahren entwickelt. Alle Aktivzonen sind durch ein System von Schutznetzen gesichert, und die Nutzungselemente werden in Softplay-Technologie ausgeführt, um das Verletzungsrisiko zu reduzieren."
           ],
           [
-            "Aus Investorensicht ist nicht nur der Schutz der Kinder wichtig, sondern auch die einfache Kontrolle und Aufsicht. Die offene, übersichtliche Konstruktion ermöglicht Personal und Eltern einen постоянigen Sichtkontakt (continuous visual contact) zu den Kindern, selbst bei sehr großen Spielflächen. Ergonomische Plattformhöhen, breite Durchgänge und klare Verkehrswege verringern Kollisionen und Bewegungs-Konflikte, was den Nutzungskomfort direkt erhöht und die Zahl notwendiger Eingriffe durch das Personal reduziert."
+            "Aus Investorensicht ist nicht nur der Schutz der Kinder wichtig, sondern auch die einfache Kontrolle und Aufsicht. Die offene, übersichtliche Konstruktion ermöglicht Personal und Eltern einen ständigen Sichtkontakt zu den Kindern, selbst bei sehr großen Spielflächen. Ergonomische Plattformhöhen, breite Durchgänge und klare Verkehrswege verringern Kollisionen und Bewegungs-Konflikte, was den Nutzungskomfort direkt erhöht und die Zahl notwendiger Eingriffe durch das Personal reduziert."
           ]
         ]
       },
@@ -52,7 +52,7 @@ export const tematycznaSalaZabawZamek: ProjectPageData = {
             " wurde als modulares System entwickelt und bietet Investoren hohe Flexibilität sowohl in der Realisierungsphase als auch künftig. Der Aufbau kann an die konkrete Kubatur des Objekts angepasst werden, und das Schlossmotiv kann erweitert oder durch eine andere thematische Erzählung ersetzt werden."
           ],
           [
-            "Das Projekt ermöglicht eine stufenweise Erweiterung, sodass das Angebot mit der wachsenden Popularität des Objekts ausgebaut werden kann – ohne Schließung der Spielhalle oder Austausch der gesamten Konstruktion. Die Personalisierung von Farben und Grafiken sorgt dafür, dass der Spielraum mit der visuellen Identität einer Marke, einer Kette oder eines конкретen Standorts übereinstimmt."
+            "Das Projekt ermöglicht eine stufenweise Erweiterung, sodass das Angebot mit der wachsenden Popularität des Objekts ausgebaut werden kann – ohne Schließung der Spielhalle oder Austausch der gesamten Konstruktion. Die Personalisierung von Farben und Grafiken sorgt dafür, dass der Spielraum mit der visuellen Identität einer Marke, einer Kette oder eines konkreten Standorts übereinstimmt."
           ]
         ]
       }
@@ -90,7 +90,7 @@ export const tematycznaSalaZabawZamek: ProjectPageData = {
       [
         "Eine Konstruktionshöhe von ",
         {
-          "b": "6,50 m"
+          "b": "6,00 m"
         },
         " ermöglicht die vollständige Nutzung der Raumkubatur und erhöht die Spielfläche, ohne die Grundfläche zu vergrößern – besonders wichtig in großen Hallen und Freizeitparks."
       ]

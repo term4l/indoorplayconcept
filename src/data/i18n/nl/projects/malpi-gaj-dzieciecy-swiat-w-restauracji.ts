@@ -63,7 +63,15 @@ export const malpiGajDzieciecySwiatWRestauracji: ProjectPageData = {
         "De galerij toont een voorbeeldconfiguratie van de softplay-zone in een restaurant – « Kinderwereld », met de meerlaagse constructie, de plaatsing van attracties en de schaal van de inrichting ten opzichte van de beschikbare ruimte. De visualisaties helpen om de functionaliteit van het project en de impact op de organisatie van de restaurantruimte te beoordelen."
       ]
     ],
-    "images": []
+    "images": [
+      {
+        "src": "/images/sale-zabaw-projekty-3d/pm-pa004.webp",
+        "full": "/images/sale-zabaw-projekty-3d/pm-pa004.webp",
+        "width": 1920,
+        "height": 1080,
+        "alt": ""
+      }
+    ]
   },
   "specs": {
     "eyebrow": "SOFT PLAY",

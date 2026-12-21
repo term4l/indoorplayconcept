@@ -21,7 +21,7 @@ const extraProjects: Project[] = [
     category: "soft-play",
     description:
       "Der Indoor-Spielplatz im Fitnessstudio – Unterwasserwelt – ist eine kompakte Spielzone für jüngere und ältere Kinder, die speziell für Fitnessclubs und Fitnessstudios konzipiert wurde. Die Lösung ermöglicht Eltern ein komfortables…",
-    price: "15 667,00 €",
+    price: "15 677,00 €",
     length: 7.32,
     width: 3.66,
     height: 3.5,

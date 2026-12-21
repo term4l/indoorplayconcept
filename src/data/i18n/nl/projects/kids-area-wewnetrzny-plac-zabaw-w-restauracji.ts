@@ -62,7 +62,15 @@ export const kidsAreaWewnetrznyPlacZabawWRestauracji: ProjectPageData = {
         "De galerij laat de meerlaagse opbouw zien, met een softplayzone en grotere behendigheidselementen. De visualisaties tonen hoe een indoor speeltuin in een restaurant kan functioneren als een aparte ruimte, terwijl het geheel passend blijft bij het karakter van de horecazaak."
       ]
     ],
-    "images": []
+    "images": [
+      {
+        "src": "/images/sale-zabaw-projekty-3d/ps-pa001.webp",
+        "full": "/images/sale-zabaw-projekty-3d/ps-pa001.webp",
+        "width": 1920,
+        "height": 1080,
+        "alt": ""
+      }
+    ]
   },
   "specs": {
     "eyebrow": "SOFT PLAY",

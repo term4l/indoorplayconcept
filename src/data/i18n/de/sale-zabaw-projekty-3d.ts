@@ -4,21 +4,6 @@ import type { Project } from "@/data/content/sale-zabaw-projekty-3d";
 
 export const projects: Project[] = [
   {
-    "id": "3581",
-    "title": "Indoor-Spielplatz",
-    "code": "PD-PA002",
-    "image": "/images/sale-zabaw-projekty-3d/pd-pa002.webp",
-    "category": "soft-play",
-    "description": "Ein Indoor-Spielplatz, der als ein großes, dominantes Objekt konzipiert ist - als Hauptattraktion des gesamten Familienzentrums. Das Projekt basiert auf einem klaren „Wow“-Effekt in Form einer 14 Meter langen Familienrutsche,…",
-    "price": "112 918,00 €",
-    "length": 19.52,
-    "width": 12.2,
-    "height": 6.5,
-    "age": "Alter:4+",
-    "badges": [],
-    "fullDescUrl": "/de/indoor-spielhalle/"
-  },
-  {
     "id": "3583",
     "title": "Indoor-Spielbereiche",
     "code": "PD-PA003",
@@ -32,6 +17,21 @@ export const projects: Project[] = [
     "age": "Alter:4+",
     "badges": [],
     "fullDescUrl": "/de/indoor-spielzentrum-wasserhai/"
+  },
+  {
+    "id": "3581",
+    "title": "Indoor-Spielplatz",
+    "code": "PD-PA002",
+    "image": "/images/sale-zabaw-projekty-3d/pd-pa002.webp",
+    "category": "soft-play",
+    "description": "Ein Indoor-Spielplatz, der als ein großes, dominantes Objekt konzipiert ist - als Hauptattraktion des gesamten Familienzentrums. Das Projekt basiert auf einem klaren „Wow“-Effekt in Form einer 14 Meter langen Familienrutsche,…",
+    "price": "112 918,00 €",
+    "length": 19.52,
+    "width": 12.2,
+    "height": 6.5,
+    "age": "Alter:4+",
+    "badges": [],
+    "fullDescUrl": "/de/indoor-spielhalle/"
   },
   {
     "id": "3576",
@@ -145,7 +145,7 @@ export const projects: Project[] = [
     "image": "/images/sale-zabaw-projekty-3d/pm-pa007.webp",
     "category": "soft-play",
     "description": "Der Indoor-Spielplatz im Fitnessstudio – Unterwasserwelt – ist eine kompakte Spielzone für jüngere und ältere Kinder, die speziell für Fitnessclubs und Fitnessstudios konzipiert wurde. Die Lösung ermöglicht Eltern ein komfortables…",
-    "price": "15 667,00 €",
+    "price": "15 677,00 €",
     "length": 7.32,
     "width": 3.66,
     "height": 3.5,

@@ -58,7 +58,15 @@ export const wewnetrznyPlacZabawWHotelu: ProjectPageData = {
         "De projectgalerij toont een voorbeeldconfiguratie van de opbouw, de ruimtelijke indeling en het toegepaste kleurenschema. De visualisaties laten de relatie zien tussen de soft play-zone en de grotere speelconstructie, de plaatsing van attracties en het karakter van de volledige ruimte. Het beeldmateriaal helpt bij het beoordelen van de functionaliteit van het ontwerp en de geschiktheid voor een hotelruimte die uitsluitend bestemd is als speeltuin."
       ]
     ],
-    "images": []
+    "images": [
+      {
+        "src": "/images/sale-zabaw-projekty-3d/pm-pa001.webp",
+        "full": "/images/sale-zabaw-projekty-3d/pm-pa001.webp",
+        "width": 1920,
+        "height": 1080,
+        "alt": ""
+      }
+    ]
   },
   "specs": {
     "eyebrow": "SOFT PLAY",

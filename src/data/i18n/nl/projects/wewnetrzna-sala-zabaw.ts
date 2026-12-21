@@ -60,11 +60,19 @@ export const wewnetrznaSalaZabaw: ProjectPageData = {
         "De galerij toont het volledige bereik van het indoor speeltuinproject: de schaal van de constructie, de centrale rol van de familieslide, de indeling van het sportveld en de zone met elektrische voertuigen. De visualisaties helpen om de functionaliteit, de overzichtelijkheid en het commerciële potentieel van het project in grote ruimtes te beoordelen."
       ]
     ],
-    "images": []
+    "images": [
+      {
+        "src": "/images/sale-zabaw-projekty-3d/pd-pa002.webp",
+        "full": "/images/sale-zabaw-projekty-3d/pd-pa002.webp",
+        "width": 1920,
+        "height": 1080,
+        "alt": ""
+      }
+    ]
   },
   "specs": {
     "eyebrow": "SOFT PLAY",
-    "heading": "Technische Daten Soft Play - Indoor-Spielhalle",
+    "heading": "Technische gegevens soft play – Indoor speeltuin",
     "body": [
       [
         "Het project is uitgevoerd in soft play-technologie op een stabiele frameconstructie die geschikt is voor intensief commercieel gebruik. De gebruikte materialen zijn duurzaam, slijtvast en eenvoudig schoon te houden, wat resulteert in lagere exploitatiekosten."

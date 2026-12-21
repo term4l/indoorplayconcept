@@ -93,7 +93,7 @@ export const tematycznaSalaZabawZamek: ProjectPageData = {
       [
         "A structure height of ",
         {
-          "b": "6.50 m"
+          "b": "6.00 m"
         },
         " allows full use of the venue’s volume and increases play capacity without expanding the footprint – particularly valuable in large halls and amusement parks."
       ]

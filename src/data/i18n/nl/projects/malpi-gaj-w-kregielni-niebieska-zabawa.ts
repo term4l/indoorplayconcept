@@ -63,7 +63,15 @@ export const malpiGajWKregielniNiebieskaZabawa: ProjectPageData = {
         "De galerij toont de ruimtelijke opzet van het project: de meerlaagse constructie, de actieve speelzones en hun relatie met de entertainmentruimte. De visualisaties maken het makkelijker om de schaal van het project en de geschiktheid voor een bowlinginterieur te beoordelen."
       ]
     ],
-    "images": []
+    "images": [
+      {
+        "src": "/images/sale-zabaw-projekty-3d/pm-pa005.webp",
+        "full": "/images/sale-zabaw-projekty-3d/pm-pa005.webp",
+        "width": 1920,
+        "height": 1080,
+        "alt": ""
+      }
+    ]
   },
   "specs": {
     "eyebrow": "SOFT PLAY",

@@ -55,7 +55,15 @@ export const wewnetrznyPlacZabawWKregielni: ProjectPageData = {
         "De galerij toont de meerlaagse indeling van de indoor speeltuin in een bowlingcentrum, met klimzones, platforms en de centrale ruimte voor groepsspel. De visualisaties helpen om de schaal van het project, de functionaliteit en de aansluiting op de bowlingruimte te beoordelen."
       ]
     ],
-    "images": []
+    "images": [
+      {
+        "src": "/images/sale-zabaw-projekty-3d/ps-pa002.webp",
+        "full": "/images/sale-zabaw-projekty-3d/ps-pa002.webp",
+        "width": 1920,
+        "height": 1080,
+        "alt": ""
+      }
+    ]
   },
   "specs": {
     "eyebrow": "SOFT PLAY",

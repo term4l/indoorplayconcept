@@ -59,7 +59,15 @@ export const malpiGajPodwodnySwiatWSilowni: ProjectPageData = {
         "De galerij toont een voorbeeldrealisatie en laat zien hoe een indoor-speeltuin in een sportschool kan worden geïntegreerd in de ruimte van een fitnessclub. De visualisaties helpen bij het beoordelen van de schaal van het project, de zone-indeling en de geschiktheid voor het interieur van de sportlocatie."
       ]
     ],
-    "images": []
+    "images": [
+      {
+        "src": "/images/sale-zabaw-projekty-3d/pm-pa007.webp",
+        "full": "/images/sale-zabaw-projekty-3d/pm-pa007.webp",
+        "width": 1920,
+        "height": 1080,
+        "alt": ""
+      }
+    ]
   },
   "specs": {
     "eyebrow": "SOFT PLAY",

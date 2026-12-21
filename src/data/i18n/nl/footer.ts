@@ -15,7 +15,7 @@ export const company = {
     { icon: "building", text: "37-450 Stalowa Wola, Poland" },
     { icon: "globe", text: "Btw-nummer: PL8672111678" },
     { icon: "phone", text: "+48 663 960 969", href: "tel:+48663960969" },
-    { icon: "envelope", text: "info@indoorplayconcept.com", href: "mailto:info@indoorplayconcept.com" },
+    { icon: "envelope", text: "hello@indoorplayconcept.com", href: "mailto:hello@indoorplayconcept.com" },
     { icon: "calendar", text: "Openingstijden: ma–vr 8:00–16:00" },
   ] satisfies ContactLine[],
   social: [
@@ -69,6 +69,8 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
       { label: "Cookiebeleid", href: path("polityka-plikow-cookies") },
       { label: "Servicevoorwaarden", href: path("regulamin-serwisu") },
       { label: "Toegankelijkheidsverklaring", href: path("deklaracja-dostepnosci") },
+      // Mapa strony dla ludzi w tym języku (strona nowej witryny; w oryginale nl link „Sitemap” → /nl/sitemap/).
+      { label: "Sitemap", href: path("mapa-strony") },
     ],
   },
 ];

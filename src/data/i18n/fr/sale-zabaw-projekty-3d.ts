@@ -5,21 +5,6 @@ export type { Project } from "@/data/content/sale-zabaw-projekty-3d";
 
 export const projects: Project[] = [
   {
-    "id": "3581",
-    "title": "Aire de jeux intérieure",
-    "code": "PD-PA002",
-    "image": "/images/sale-zabaw-projekty-3d/pd-pa002.webp",
-    "category": "soft-play",
-    "description": "Une aire de jeux intérieure conçue comme une seule structure grande et dominante - l’attraction principale de tout le centre familial. Le projet repose sur un véritable effet « wow…",
-    "price": "112 918,00 €",
-    "length": 19.52,
-    "width": 12.2,
-    "height": 6.5,
-    "age": "Âge:4+",
-    "badges": [],
-    "fullDescUrl": "/fr/salle-de-jeux-interieure/"
-  },
-  {
     "id": "3583",
     "title": "Aires de jeux intérieures",
     "code": "PD-PA003",
@@ -33,6 +18,21 @@ export const projects: Project[] = [
     "age": "Âge:4+",
     "badges": [],
     "fullDescUrl": "/fr/salle-de-jeux-interieure-requin-aquatique/"
+  },
+  {
+    "id": "3581",
+    "title": "Aire de jeux intérieure",
+    "code": "PD-PA002",
+    "image": "/images/sale-zabaw-projekty-3d/pd-pa002.webp",
+    "category": "soft-play",
+    "description": "Une aire de jeux intérieure conçue comme une seule structure grande et dominante - l’attraction principale de tout le centre familial. Le projet repose sur un véritable effet « wow…",
+    "price": "112 918,00 €",
+    "length": 19.52,
+    "width": 12.2,
+    "height": 6.5,
+    "age": "Âge:4+",
+    "badges": [],
+    "fullDescUrl": "/fr/salle-de-jeux-interieure/"
   },
   {
     "id": "3576",
@@ -146,7 +146,7 @@ export const projects: Project[] = [
     "image": "/images/sale-zabaw-projekty-3d/pm-pa007.webp",
     "category": "soft-play",
     "description": "L’aire de jeux intérieure dans une salle de sport – Monde Sous-marin – est une zone de jeu compacte pour les enfants plus jeunes comme plus âgés, conçue spécialement pour…",
-    "price": "15 667,00 €",
+    "price": "15 677,00 €",
     "length": 7.32,
     "width": 3.66,
     "height": 3.5,

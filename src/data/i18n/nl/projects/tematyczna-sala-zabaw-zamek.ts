@@ -62,7 +62,7 @@ export const tematycznaSalaZabawZamek: ProjectPageData = {
     ]
   },
   "gallery": {
-    "eyebrow": "Thematischer Indoor-Spielraum – Schloss - Projektvisualisierung",
+    "eyebrow": "Thematische indoor speelruimte – Kasteel – projectvisualisatie",
     "heading": "Projectgalerij - Thematische indoor speelruimte – Kasteel",
     "intro": [
       [
@@ -73,7 +73,15 @@ export const tematycznaSalaZabawZamek: ProjectPageData = {
         ", met de centrale themastructuur, zijplatforms en het meerlaagse karakter van de opbouw. De visualisaties helpen om realistisch te beoordelen hoe het project functioneert in grote commerciële ruimtes en welke rol het speelt als dominant element van de hele locatie."
       ]
     ],
-    "images": []
+    "images": [
+      {
+        "src": "/images/sale-zabaw-projekty-3d/pd-pa001.webp",
+        "full": "/images/sale-zabaw-projekty-3d/pd-pa001.webp",
+        "width": 1920,
+        "height": 1080,
+        "alt": ""
+      }
+    ]
   },
   "specs": {
     "eyebrow": "SOFT PLAY",
@@ -85,7 +93,7 @@ export const tematycznaSalaZabawZamek: ProjectPageData = {
       [
         "Een constructiehoogte van ",
         {
-          "b": "6,50 m"
+          "b": "6,00 m"
         },
         " maakt het mogelijk om de volledige ruimte-inhoud te benutten en de speelcapaciteit te vergroten zonder de footprint uit te breiden – vooral belangrijk in grote hallen en pretparken."
       ]

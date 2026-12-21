@@ -5,21 +5,6 @@ export type { Project } from "@/data/content/sale-zabaw-projekty-3d";
 
 export const projects: Project[] = [
   {
-    "id": "3581",
-    "title": "Parque infantil interior",
-    "code": "PD-PA002",
-    "image": "/images/sale-zabaw-projekty-3d/pd-pa002.webp",
-    "category": "soft-play",
-    "description": "Un parque infantil interior diseñado como una única estructura grande y dominante - la atracción principal de todo el centro familiar. El proyecto se basa en un claro efecto “wow”…",
-    "price": "112 918,00 €",
-    "length": 19.52,
-    "width": 12.2,
-    "height": 6.5,
-    "age": "Edad:4+",
-    "badges": [],
-    "fullDescUrl": "/es/sala-de-juegos-interior/"
-  },
-  {
     "id": "3583",
     "title": "Áreas de juego interiores",
     "code": "PD-PA003",
@@ -33,6 +18,21 @@ export const projects: Project[] = [
     "age": "Edad:4+",
     "badges": [],
     "fullDescUrl": "/es/sala-de-juego-interior-tiburon-acuatico/"
+  },
+  {
+    "id": "3581",
+    "title": "Parque infantil interior",
+    "code": "PD-PA002",
+    "image": "/images/sale-zabaw-projekty-3d/pd-pa002.webp",
+    "category": "soft-play",
+    "description": "Un parque infantil interior diseñado como una única estructura grande y dominante - la atracción principal de todo el centro familiar. El proyecto se basa en un claro efecto “wow”…",
+    "price": "112 918,00 €",
+    "length": 19.52,
+    "width": 12.2,
+    "height": 6.5,
+    "age": "Edad:4+",
+    "badges": [],
+    "fullDescUrl": "/es/sala-de-juegos-interior/"
   },
   {
     "id": "3576",
@@ -146,7 +146,7 @@ export const projects: Project[] = [
     "image": "/images/sale-zabaw-projekty-3d/pm-pa007.webp",
     "category": "soft-play",
     "description": "El parque infantil interior en el gimnasio – Mundo Submarino – es una zona de juego compacta para niños más pequeños y mayores, diseñada especialmente para clubes de fitness y…",
-    "price": "15 667,00 €",
+    "price": "15 677,00 €",
     "length": 7.32,
     "width": 3.66,
     "height": 3.5,

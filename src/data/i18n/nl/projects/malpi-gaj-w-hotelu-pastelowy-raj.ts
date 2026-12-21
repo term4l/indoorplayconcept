@@ -60,7 +60,15 @@ export const malpiGajWHoteluPastelowyRaj: ProjectPageData = {
         "De galerij toont de compacte opstelling, het pastelkleurenpalet en de lage elementen die speciaal zijn bedoeld voor de jongste hotelgasten. De visualisaties helpen om de schaal van het project te beoordelen en te zien hoe het in de hotelruimte past."
       ]
     ],
-    "images": []
+    "images": [
+      {
+        "src": "/images/sale-zabaw-projekty-3d/pm-pa011.webp",
+        "full": "/images/sale-zabaw-projekty-3d/pm-pa011.webp",
+        "width": 1920,
+        "height": 1080,
+        "alt": ""
+      }
+    ]
   },
   "specs": {
     "eyebrow": "SOFT PLAY",

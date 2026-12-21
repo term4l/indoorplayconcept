@@ -22,7 +22,7 @@ const extraProjects: Project[] = [
     category: "soft-play",
     description:
       "El parque infantil interior en el gimnasio – Mundo Submarino – es una zona de juego compacta para niños más pequeños y mayores, diseñada especialmente para clubes de fitness y…",
-    price: "15 667,00 €",
+    price: "15 677,00 €",
     length: 7.32,
     width: 3.66,
     height: 3.5,
