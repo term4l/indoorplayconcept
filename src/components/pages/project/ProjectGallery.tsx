@@ -3,13 +3,21 @@
 import Image from "next/image";
 import { useCallback, useEffect, useState, type MouseEvent } from "react";
 import type { GalleryImage } from "@/data/content/projects/types";
+import type { UiStrings } from "@/data/i18n/types";
+import { fmt } from "@/lib/fmt";
 import styles from "./Project.module.css";
+
+type Props = {
+  images: GalleryImage[];
+  /** ui.project z języka strony: szablon „Powiększ: {alt}” i przyciski lightboxa. */
+  labels: Pick<UiStrings["project"], "zoom" | "gallery">;
+};
 
 /**
  * Galeria wizualizacji z lightboxem (zamiennik lightboxa Elementora).
  * Miniatura jest zwykłym linkiem do pełnego pliku – bez JS działa jak w oryginale.
  */
-export function ProjectGallery({ images }: { images: GalleryImage[] }) {
+export function ProjectGallery({ images, labels }: Props) {
   const [index, setIndex] = useState<number | null>(null);
   const close = useCallback(() => setIndex(null), []);
   const count = images.length;
@@ -45,7 +53,7 @@ export function ProjectGallery({ images }: { images: GalleryImage[] }) {
       <div className={styles.gallery}>
         {images.map((img, i) => (
           <figure key={img.full} className={styles.galleryItem}>
-            <a href={img.full} onClick={(e) => open(e, i)} aria-label={`Powiększ: ${img.alt}`}>
+            <a href={img.full} onClick={(e) => open(e, i)} aria-label={fmt(labels.zoom, { alt: img.alt })}>
               <Image src={img.src} alt={img.alt} width={img.width} height={img.height} sizes="(max-width: 767px) 100vw, 95vw" />
             </a>
           </figure>
@@ -55,15 +63,15 @@ export function ProjectGallery({ images }: { images: GalleryImage[] }) {
       {current && (
         <div className={styles.lightbox} role="dialog" aria-modal="true" aria-label={current.alt}>
           <div className={styles.lightboxOverlay} onClick={close} />
-          <button type="button" className={styles.lightboxClose} aria-label="Zamknij" onClick={close} autoFocus>
+          <button type="button" className={styles.lightboxClose} aria-label={labels.gallery.close} onClick={close} autoFocus>
             ×
           </button>
           {count > 1 && (
             <>
-              <button type="button" className={styles.lightboxPrev} aria-label="Poprzednie zdjęcie" onClick={() => step(-1)}>
+              <button type="button" className={styles.lightboxPrev} aria-label={labels.gallery.prev} onClick={() => step(-1)}>
                 ‹
               </button>
-              <button type="button" className={styles.lightboxNext} aria-label="Następne zdjęcie" onClick={() => step(1)}>
+              <button type="button" className={styles.lightboxNext} aria-label={labels.gallery.next} onClick={() => step(1)}>
                 ›
               </button>
             </>

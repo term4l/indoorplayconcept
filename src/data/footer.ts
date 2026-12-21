@@ -4,8 +4,10 @@ export type ContactIcon = "marker" | "building" | "globe" | "phone" | "envelope"
 export type SocialNetwork = "instagram" | "linkedin" | "facebook" | "youtube";
 
 export type ContactLine = { icon: ContactIcon; text: string; href?: string };
+export type SocialLink = { network: SocialNetwork; label: string; href: string };
+export type Company = { name: string; contact: ContactLine[]; social: SocialLink[] };
 
-export const company = {
+export const company: Company = {
   name: "Indoor Play Concept",
   contact: [
     { icon: "marker", text: "Aleje Jana Pawła II 13/220A" },
@@ -14,13 +16,13 @@ export const company = {
     { icon: "phone", text: "+48 663 960 969", href: "tel:+48663960969" },
     { icon: "envelope", text: "hello@indoorplayconcept.com", href: "mailto:hello@indoorplayconcept.com" },
     { icon: "calendar", text: "Godziny otwarcia: Pon – Pia 8:00 – 16:00" },
-  ] satisfies ContactLine[],
+  ],
   social: [
     { network: "instagram", label: "Instagram", href: "https://www.instagram.com/indoorplayconcept/" },
     { network: "linkedin", label: "Linkedin", href: "https://www.linkedin.com/company/indoorplayconcept" },
     { network: "facebook", label: "Facebook", href: "https://www.facebook.com/IndoorPlayConcept" },
     { network: "youtube", label: "Youtube", href: "https://www.youtube.com/@IndoorPlayConcept" },
-  ] satisfies { network: SocialNetwork; label: string; href: string }[],
+  ],
 };
 
 export const footerColumns: { title: string; links: NavLink[] }[] = [

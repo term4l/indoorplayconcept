@@ -1,4 +1,5 @@
 import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from "react";
+import type { FormsViewContent } from "@/data/content/forms-view";
 import styles from "./forms.module.css";
 
 type Base = { label: ReactNode; name: string; hint?: ReactNode; full?: boolean };
@@ -38,9 +39,9 @@ export function SelectField({
   hint,
   full,
   options,
-  placeholder = "Wybierz…",
+  placeholder,
   ...input
-}: Base & SelectHTMLAttributes<HTMLSelectElement> & { options: string[]; placeholder?: string }) {
+}: Base & SelectHTMLAttributes<HTMLSelectElement> & { options: string[]; /** Pierwsza, nieaktywna opcja (formsView.selectPlaceholder). */ placeholder: string }) {
   return (
     <Wrap label={label} name={name} hint={hint} full={full} required={input.required}>
       <select id={`f-${name}`} name={name} className={styles.control} defaultValue="" {...input}>
@@ -74,16 +75,16 @@ export function Checkbox({ name, label, required, value = "tak" }: { name: strin
   );
 }
 
-/** Standardowa zgoda RODO – link do polityki prywatności. */
-export function ConsentCheckbox() {
+/** Standardowa zgoda RODO – link do polityki prywatności (adres z rejestru języka; bez adresu zostaje sam tekst). */
+export function ConsentCheckbox({ texts, privacyHref }: { texts: FormsViewContent["consent"]; privacyHref?: string }) {
   return (
     <Checkbox
       name="consent"
       required
       label={
         <>
-          Wyrażam zgodę na przetwarzanie moich danych osobowych w celu obsługi zapytania zgodnie z{" "}
-          <a href="/pl/polityka-prywatnosci/">Polityką prywatności</a>. *
+          {texts.text} {privacyHref ? <a href={privacyHref}>{texts.linkLabel}</a> : texts.linkLabel}
+          {texts.suffix}
         </>
       }
     />

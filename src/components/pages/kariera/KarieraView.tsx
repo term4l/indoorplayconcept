@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { AppLink } from "@/components/AppLink";
-import { APPLY_HREF, careerHero, jobOffers, recruitmentSteps, whyUs, type CareerTile, type JobOffer } from "@/data/content/kariera";
+import type { CareerTile, JobOffer } from "@/data/content/kariera";
+import { getSite } from "@/data/i18n";
+import { DEFAULT_LANG, type Lang } from "@/lib/locale";
 import styles from "./Kariera.module.css";
 
 /** Ikona Font Awesome „dot-circle” używana w listach Elementora. */
@@ -25,7 +27,7 @@ function Tiles({ items }: { items: CareerTile[] }) {
   );
 }
 
-function Offer({ offer }: { offer: JobOffer }) {
+function Offer({ offer, applyHref, applyLabel }: { offer: JobOffer; applyHref: string; applyLabel: string }) {
   return (
     <article className={styles.offer}>
       <div className={styles.offerHead}>
@@ -33,8 +35,8 @@ function Offer({ offer }: { offer: JobOffer }) {
           <h3 className={styles.tileTitle}>{offer.title}</h3>
           <p className={styles.offerType}>{offer.type}</p>
         </div>
-        <AppLink href={APPLY_HREF} className={styles.apply}>
-          Aplikuj teraz
+        <AppLink href={applyHref} className={styles.apply}>
+          {applyLabel}
         </AppLink>
       </div>
       <div className={styles.columns}>
@@ -57,7 +59,12 @@ function Offer({ offer }: { offer: JobOffer }) {
   );
 }
 
-export function KarieraView() {
+/** Kariera w języku `lang`: hero, kafelki i oferty z getSite(lang).kariera, nagłówki sekcji z karieraView. */
+export function KarieraView({ lang = DEFAULT_LANG }: { lang?: Lang }) {
+  const { kariera: content, karieraView: view } = getSite(lang);
+  if (!content || !view) return null;
+  const { APPLY_HREF, careerHero, jobOffers, recruitmentSteps, whyUs } = content;
+
   return (
     <>
       <section className={styles.hero}>
@@ -70,22 +77,22 @@ export function KarieraView() {
       </section>
 
       <section className={styles.section}>
-        <h2 className={styles.h2}>DLACZEGO WARTO</h2>
+        <h2 className={styles.h2}>{view.whyHeading}</h2>
         <Tiles items={whyUs} />
       </section>
       <hr className={styles.divider} />
 
       <section className={styles.section}>
-        <h2 className={styles.h2}>Jak wygląda rekrutacja</h2>
+        <h2 className={styles.h2}>{view.recruitmentHeading}</h2>
         <Tiles items={recruitmentSteps} />
       </section>
       <hr className={styles.divider} />
 
       <section className={`${styles.section} ${styles.offers}`}>
-        <h2 className={styles.h2}>Aktualne oferty</h2>
+        <h2 className={styles.h2}>{view.offersHeading}</h2>
         <div className={styles.offerList}>
           {jobOffers.map((offer) => (
-            <Offer key={offer.title} offer={offer} />
+            <Offer key={offer.title} offer={offer} applyHref={APPLY_HREF} applyLabel={view.apply} />
           ))}
         </div>
       </section>

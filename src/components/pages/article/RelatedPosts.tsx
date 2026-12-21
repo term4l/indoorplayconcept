@@ -1,21 +1,31 @@
 import Image from "next/image";
 import { AppLink } from "@/components/AppLink";
-import { postHref, type Post } from "@/data/magazine";
+import type { UiStrings } from "@/data/i18n/types";
+import type { Post } from "@/data/magazine";
+import { fmt } from "@/lib/fmt";
 import styles from "./ArticleLayout.module.css";
 
 export const relatedHeadingId = "wiecej-artykulow";
 export const relatedPostId = (p: Post) => `wpis-${p.slug}`;
 
+type Props = {
+  posts: Post[];
+  /** Adres wpisu (magazine.postHref z języka strony). */
+  hrefFor: (p: Post) => string;
+  /** ui.article z języka strony (nagłówek „Więcej artykułów”, „Czytaj więcej”). */
+  labels: Pick<UiStrings["article"], "more" | "readMore" | "readMoreAria">;
+};
+
 /** Sekcja "Więcej artykułów" – 4 najnowsze wpisy poza bieżącym (jak widget Posts w Elementorze). */
-export function RelatedPosts({ posts }: { posts: Post[] }) {
+export function RelatedPosts({ posts, hrefFor, labels }: Props) {
   return (
     <section className={styles.related} aria-labelledby={relatedHeadingId}>
       <h2 id={relatedHeadingId} className={styles.relatedHeading}>
-        Więcej artykułów
+        {labels.more}
       </h2>
       <div className={styles.relatedGrid} role="list">
         {posts.map((p) => {
-          const href = postHref(p);
+          const href = hrefFor(p);
           return (
             <article key={p.slug} className={styles.post} role="listitem">
               <AppLink href={href} className={styles.postThumb} tabIndex={-1} aria-hidden="true">
@@ -28,8 +38,8 @@ export function RelatedPosts({ posts }: { posts: Post[] }) {
                 <div className={styles.postExcerpt}>
                   <p>{p.excerpt}</p>
                 </div>
-                <AppLink href={href} className={styles.readMore} aria-label={`Read more about ${p.title}`}>
-                  Czytaj więcej &gt;&gt;
+                <AppLink href={href} className={styles.readMore} aria-label={fmt(labels.readMoreAria, { title: p.title })}>
+                  {labels.readMore}
                 </AppLink>
               </div>
             </article>

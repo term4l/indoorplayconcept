@@ -1,11 +1,15 @@
 import Link from "next/link";
 import type { ComponentProps } from "react";
-import { magazinePage } from "@/data/magazine";
-import { pageByPath } from "@/data/pages";
+import { hreflangGroups } from "@/data/i18n/alternates";
 
-// Trasy obsługiwane przez Next.js idą przez <Link> (prefetch, nawigacja kliencka).
-// Pozostałe adresy (inne języki, nieprzeniesione strony WordPressa) to zwykłe <a>.
-const isAppRoute = (href: string) => Boolean(pageByPath(href)) || href.startsWith(magazinePage.path);
+// Trasy obsługiwane przez Next.js (we wszystkich językach) idą przez <Link> (prefetch, nawigacja kliencka).
+// Pozostałe adresy (kotwice, zewnętrzne, nieprzeniesione strony WordPressa) to zwykłe <a>.
+// Lista adresów pochodzi z hreflang rejestru PL; paginacja list (…/page/N/) jest podtrasą strony listy.
+const appPaths = new Set<string>(hreflangGroups.flatMap((g) => Object.values(g)));
+const listPaths = hreflangGroups
+  .filter((g) => g.pl === "/pl/play-magazine/" || g.pl === "/pl/category/wewnetrzne-place-zabaw/")
+  .flatMap((g) => Object.values(g));
+const isAppRoute = (href: string) => appPaths.has(href) || listPaths.some((p) => href.startsWith(p + "page/"));
 
 type Props = Omit<ComponentProps<"a">, "href"> & {
   href: string;

@@ -1,4 +1,5 @@
 import type { LegalSection } from "@/components/pages/legal/LegalPage";
+import type { LegalPageContent } from "@/data/i18n/types";
 
 // Treść prawna – przeniesiona 1:1 z oryginalnej strony.
 
@@ -149,3 +150,12 @@ export const cookiesSections: LegalSection[] = [
     ),
   },
 ];
+
+/** Hero + sekcje strony (teksty hero 1:1 z oryginału). */
+export const cookiesPage: LegalPageContent = {
+  title: "Polityka Plików Cookies",
+  subtitle: "Ochrona i przetwarzanie plików cookies",
+  lead: "Dowiedz się jak dbamy o ochronę Twoich danych osobowych.",
+  image: "/images/strony-prawne/hero.avif",
+  sections: cookiesSections,
+};

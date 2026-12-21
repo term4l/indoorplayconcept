@@ -1,4 +1,5 @@
 import type { LegalSection } from "@/components/pages/legal/LegalPage";
+import type { LegalPageContent } from "@/data/i18n/types";
 
 // Treść deklaracji – przeniesiona 1:1 z oryginalnej strony.
 
@@ -113,3 +114,17 @@ export const accessibilitySections: LegalSection[] = [
     ),
   },
 ];
+
+/** Hero + sekcje strony (teksty hero 1:1 z oryginału). */
+export const accessibilityPage: LegalPageContent = {
+  title: "Deklaracja dostępności",
+  subtitle: (
+    <>
+      Dostępność serwisu <br />
+      indoorplayconcept.com
+    </>
+  ),
+  lead: "Chcemy, aby każdy — w tym osoby z niepełnosprawnościami — mógł wygodnie korzystać z naszego serwisu. Poniżej opisujemy stan zgodności i sposób zgłaszania problemów.",
+  image: "/images/play-magazine/marketing-sali-zabaw.avif",
+  sections: accessibilitySections,
+};

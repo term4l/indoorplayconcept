@@ -1,4 +1,5 @@
 import type { LegalSection } from "@/components/pages/legal/LegalPage";
+import type { LegalPageContent } from "@/data/i18n/types";
 
 // Treść prawna – przeniesiona 1:1 z oryginalnej strony.
 
@@ -100,3 +101,12 @@ export const termsSections: LegalSection[] = [
     ),
   },
 ];
+
+/** Hero + sekcje strony (teksty hero 1:1 z oryginału). */
+export const termsPage: LegalPageContent = {
+  title: "Regulamin serwisu",
+  subtitle: "Zasady korzystania ze strony",
+  lead: "Przejrzyste zasady, odpowiedzialność i prawa użytkowników.",
+  image: "/images/strony-prawne/hero.avif",
+  sections: termsSections,
+};

@@ -174,3 +174,11 @@ export const postsForPage = (page: number) =>
 
 export const pagePath = (page: number) =>
   page <= 1 ? magazinePage.path : `${magazinePage.path}page/${page}/`;
+
+/* ---------- Archiwum kategorii „wewnętrzne place zabaw” (/pl/category/wewnetrzne-place-zabaw/) ---------- */
+
+export const categoryName = "wewnętrzne place zabaw";
+export const categoryBasePath = "/pl/category/wewnetrzne-place-zabaw/";
+export const categoryPosts = () => posts.filter((p) => p.category === categoryName);
+export const categoryTotalPages = () => Math.max(1, Math.ceil(categoryPosts().length / POSTS_PER_PAGE));
+export const categoryPagePath = (page: number) => (page <= 1 ? categoryBasePath : `${categoryBasePath}page/${page}/`);

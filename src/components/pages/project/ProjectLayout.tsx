@@ -2,25 +2,26 @@ import Image from "next/image";
 import { AppLink } from "@/components/AppLink";
 import { Icon } from "@/components/Icons";
 import { ProjectsCatalog } from "@/components/pages/sale-zabaw-projekty-3d/ProjectsCatalog";
-import { postHref, posts, type Post } from "@/data/magazine";
-import { similarProjects } from "@/data/content/projects/similar";
 import type { Paragraph, ProjectPageData } from "@/data/content/projects/types";
+import { getSite } from "@/data/i18n";
+import type { UiStrings } from "@/data/i18n/types";
+import type { Post } from "@/data/magazine";
+import { fmt } from "@/lib/fmt";
+import { DEFAULT_LANG, type Lang } from "@/lib/locale";
 import { FaqIcon } from "./FaqIcon";
 import { ProjectGallery } from "./ProjectGallery";
 import { RichText } from "./RichText";
 import styles from "./Project.module.css";
 
-// Spis treści jest identyczny na wszystkich stronach projektów (kotwica "#Zalety" w oryginale nie ma celu).
-const TOC = [
-  { href: "#opis", label: "Opis Realizacji" },
-  { href: "#galeria", label: "Galeria Zdjęć" },
-  { href: "#dane", label: "Dane Techniczne" },
-  { href: "#Zalety", label: "Zalety" },
-  { href: "#artykuly", label: "Artykuły" },
-  { href: "#podobne", label: "Podobne Projekty" },
+// Spis treści jest identyczny na wszystkich stronach projektów (kotwica "#Zalety" w oryginale nie ma celu); etykiety z ui.project.toc.
+const TOC: { href: string; key: keyof UiStrings["project"]["toc"] }[] = [
+  { href: "#opis", key: "description" },
+  { href: "#galeria", key: "gallery" },
+  { href: "#dane", key: "specs" },
+  { href: "#Zalety", key: "advantages" },
+  { href: "#artykuly", key: "articles" },
+  { href: "#podobne", key: "similar" },
 ];
-
-const ARTICLE_EXCERPT = "Praktyczny poradnik dla inwestorów i operatorów rodzinnych centrów rozrywki.";
 
 /** Nagłówek sekcji: h3 (nadtytuł) + h2 + opcjonalny wstęp – jak w oryginale. */
 function SectionHead({
@@ -51,8 +52,7 @@ function SectionHead({
   );
 }
 
-function ArticleCard({ post }: { post: Post }) {
-  const href = postHref(post);
+function ArticleCard({ post, href, labels }: { post: Post; href: string; labels: UiStrings["project"] }) {
   return (
     <article className={styles.post} role="listitem">
       <AppLink href={href} className={styles.postThumb} tabIndex={-1}>
@@ -63,19 +63,30 @@ function ArticleCard({ post }: { post: Post }) {
           <AppLink href={href}>{post.title}</AppLink>
         </h3>
         <div className={styles.postExcerpt}>
-          <p>{ARTICLE_EXCERPT}</p>
+          <p>{labels.articleExcerpt}</p>
         </div>
-        <AppLink href={href} className={styles.postMore} aria-label={`Read more about ${post.title}`}>
-          WIĘCEJ »
+        <AppLink href={href} className={styles.postMore} aria-label={fmt(labels.readMoreAria, { title: post.title })}>
+          {labels.readMore}
         </AppLink>
       </div>
     </article>
   );
 }
 
-export function ProjectLayout({ data }: { data: ProjectPageData }) {
+/**
+ * Strona projektu 3D: treść `data` (getSite(lang).projectPages[slug] – strony PL podają moduł wprost), artykuły
+ * z getSite(lang).magazine, podobne projekty z similarProjects, etykiety z ui.project, katalog z projekty3dView.
+ */
+export function ProjectLayout({ data, lang = DEFAULT_LANG }: { data: ProjectPageData; lang?: Lang }) {
+  const site = getSite(lang);
+  const labels = site.ui.project;
+  const { magazine } = site;
   const { description: desc, gallery, specs, faq, articles, similar } = data;
-  const articlePosts = articles.slugs.map((slug) => posts.find((p) => p.slug === slug)).filter((p): p is Post => Boolean(p));
+  const articlePosts = articles.slugs.map((slug) => magazine.posts.find((p) => p.slug === slug)).filter((p): p is Post => Boolean(p));
+  const contactHref = site.pages.kontakt?.path;
+  const similarProjects = site.similarProjects?.similarProjects;
+  const catalog = site.projekty3dView?.catalog;
+  const forms = site.formsView;
 
   return (
     <div className={styles.page}>
@@ -95,12 +106,12 @@ export function ProjectLayout({ data }: { data: ProjectPageData }) {
       <div id="opis" className={styles.opis}>
         <nav className={styles.toc} aria-labelledby="spis-tresci">
           <h3 id="spis-tresci" className={styles.tocTitle}>
-            Spis treści
+            {labels.tocTitle}
           </h3>
           <ul className={styles.tocList}>
             {TOC.map((item) => (
               <li key={item.href}>
-                <a href={item.href}>{item.label}</a>
+                <a href={item.href}>{labels.toc[item.key]}</a>
               </li>
             ))}
           </ul>
@@ -113,9 +124,9 @@ export function ProjectLayout({ data }: { data: ProjectPageData }) {
               <h3 className={styles.descCode}>{desc.codeText}</h3>
             </div>
             <div className={styles.priceBox}>
-              <h3 className={styles.priceLabel}>Cena zestawu</h3>
+              <h3 className={styles.priceLabel}>{labels.priceLabel}</h3>
               <h2 className={styles.priceValue}>{desc.price}</h2>
-              <h3 className={styles.priceNote}>Cena bazowa. Montaż i adaptacje po audycie.</h3>
+              <h3 className={styles.priceNote}>{labels.priceNote}</h3>
             </div>
           </div>
 
@@ -126,17 +137,19 @@ export function ProjectLayout({ data }: { data: ProjectPageData }) {
             </div>
           ))}
 
-          <AppLink href="/pl/kontakt/" className={styles.ctaButton}>
-            Zapytaj się o szczegóły
-            <Icon name="arrowRight" className={styles.ctaIcon} />
-          </AppLink>
+          {contactHref && (
+            <AppLink href={contactHref} className={styles.ctaButton}>
+              {labels.cta}
+              <Icon name="arrowRight" className={styles.ctaIcon} />
+            </AppLink>
+          )}
         </div>
       </div>
 
       {/* Galeria */}
       <section id="galeria" className={styles.section}>
         <SectionHead eyebrow={gallery.eyebrow} heading={gallery.heading} intro={gallery.intro} size="sm" />
-        <ProjectGallery images={gallery.images} />
+        <ProjectGallery images={gallery.images} labels={labels} />
       </section>
 
       {/* Dane techniczne + FAQ */}
@@ -167,7 +180,7 @@ export function ProjectLayout({ data }: { data: ProjectPageData }) {
         <SectionHead eyebrow={articles.eyebrow} heading={articles.heading} intro={articles.intro} align="start" />
         <div className={styles.posts} role="list">
           {articlePosts.map((post) => (
-            <ArticleCard key={post.slug} post={post} />
+            <ArticleCard key={post.slug} post={post} href={magazine.postHref(post)} labels={labels} />
           ))}
         </div>
       </section>
@@ -175,7 +188,14 @@ export function ProjectLayout({ data }: { data: ProjectPageData }) {
       {/* Podobne projekty – slider wtyczki IPC (karta → podgląd → formularz zapytania) */}
       <section id="podobne" className={styles.section} data-last>
         <SectionHead eyebrow={similar.eyebrow} heading={similar.heading} intro={similar.intro} />
-        <ProjectsCatalog projects={similarProjects} variant="slider" />
+        {similarProjects && catalog && forms && (
+          <ProjectsCatalog
+            projects={similarProjects}
+            variant="slider"
+            labels={catalog}
+            form={{ lang, texts: forms, consent: forms.consent, privacyHref: site.pages["polityka-prywatnosci"]?.path }}
+          />
+        )}
       </section>
     </div>
   );

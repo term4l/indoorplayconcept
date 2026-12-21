@@ -1,9 +1,18 @@
 import Image from "next/image";
-import { postHref, type Post } from "@/data/magazine";
+import type { UiStrings } from "@/data/i18n/types";
+import type { Post } from "@/data/magazine";
+import { fmt } from "@/lib/fmt";
 import styles from "./Magazine.module.css";
 
-export function PostCard({ post }: { post: Post }) {
-  const href = postHref(post);
+type Props = {
+  post: Post;
+  /** Adres wpisu (magazine.postHref z języka strony). */
+  href: string;
+  /** ui.magazine z języka strony. */
+  labels: Pick<UiStrings["magazine"], "readMore" | "readMoreAria">;
+};
+
+export function PostCard({ post, href, labels }: Props) {
 
   return (
     <article className={styles.card} role="listitem">
@@ -24,8 +33,8 @@ export function PostCard({ post }: { post: Post }) {
         <div className={styles.excerpt}>
           <p>{post.excerpt}</p>
         </div>
-        <a href={href} className={styles.readMore} aria-label={`Czytaj dalej: ${post.title}`} tabIndex={-1}>
-          Czytaj dalej »
+        <a href={href} className={styles.readMore} aria-label={fmt(labels.readMoreAria, { title: post.title })} tabIndex={-1}>
+          {labels.readMore}
         </a>
       </div>
     </article>
