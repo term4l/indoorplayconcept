@@ -3,7 +3,7 @@ import { Albert_Sans, Poppins, Roboto } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { rootMetadata } from "@/lib/seo";
-import "./globals.css";
+import "@/app/globals.css";
 
 const albert = Albert_Sans({
   subsets: ["latin", "latin-ext"],
