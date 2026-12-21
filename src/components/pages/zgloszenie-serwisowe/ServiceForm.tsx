@@ -270,7 +270,7 @@ export function ServiceForm() {
               <a href="https://wa.me/48663960969" target="_blank" rel="noopener noreferrer" className={styles.outline}>
                 <LucideIcon name="message" /> Wyślij przez WhatsApp
               </a>
-              <a href="mailto:serwis@ipc.com?subject=Materia%C5%82y%20do%20zg%C5%82oszenia" className={styles.outline}>
+              <a href="mailto:biuro@indoorplayconcept.com?subject=Materia%C5%82y%20do%20zg%C5%82oszenia" className={styles.outline}>
                 <LucideIcon name="mail" /> Doślij mailem
               </a>
             </div>

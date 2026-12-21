@@ -13,8 +13,8 @@ import styles from "./Planner.module.css";
  * jeśli któregoś brakuje, strona pokazuje zamienniki.
  */
 
-/** WAŻNE: adres konfiguratora 3D – klient poda go, gdy aplikacja będzie gotowa; do tego czasu przyciski prowadzą do sekcji #kurs. */
-const PLANNER_URL = "";
+/** Adres konfiguratora 3D (od klienta, 21.12.2026). Pusty → przyciski prowadzą do sekcji #kurs. */
+const PLANNER_URL = "https://planner3d.indoorplayconcept.com/";
 /** Film instruktażowy – wersja skompresowana od klienta (1280×720, 15 s, 2 MB); w jego kodzie public/Start.mp4. */
 export const VIDEO_FILE = "video/ipc-planner-3d-instrukcja.mp4";
 const VIDEO_URL = `/${VIDEO_FILE}`;
