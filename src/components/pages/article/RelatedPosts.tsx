@@ -7,9 +7,10 @@ import styles from "./ArticleLayout.module.css";
 
 type Labels = Pick<UiStrings["article"], "more" | "readMore" | "readMoreAria" | "moreId" | "postId">;
 
-/** Kotwice sekcji i wpisów w języku strony (PL: „wiecej-artykulow”, „wpis-…”). */
+/** Kotwice sekcji i wpisów w języku strony (PL: „wiecej-artykulow”, „wpis-…”); slug wpisu z jego adresu w tym języku. */
 export const relatedHeadingId = (labels: Pick<Labels, "moreId">) => labels.moreId;
-export const relatedPostId = (labels: Pick<Labels, "postId">, p: Post) => fmt(labels.postId, { slug: p.slug });
+export const relatedPostId = (labels: Pick<Labels, "postId">, href: string) =>
+  fmt(labels.postId, { slug: href.split("/").filter(Boolean).pop() ?? "" });
 
 type Props = {
   posts: Post[];
@@ -35,7 +36,7 @@ export function RelatedPosts({ posts, hrefFor, labels }: Props) {
                 <Image src={p.image.src} alt="" fill sizes="(max-width: 1024px) 100vw, 30vw" />
               </AppLink>
               <div className={styles.postText}>
-                <h3 id={relatedPostId(labels, p)} className={styles.postTitle}>
+                <h3 id={relatedPostId(labels, href)} className={styles.postTitle}>
                   <AppLink href={href}>{p.title}</AppLink>
                 </h3>
                 <div className={styles.postExcerpt}>

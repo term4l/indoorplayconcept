@@ -59,7 +59,7 @@ export function ArticleLayout({ slug, content, lang = DEFAULT_LANG }: Props) {
       id: relatedHeadingId(ui.article),
       text: ui.article.more,
       level: 2,
-      children: related.map((p) => ({ id: relatedPostId(ui.article, p), text: p.title, level: 3 })),
+      children: related.map((p) => ({ id: relatedPostId(ui.article, magazine.postHref(p)), text: p.title, level: 3 })),
     },
   ];
 
