@@ -48,12 +48,15 @@ export function ProjectGallery({ images, labels }: Props) {
 
   const current = index === null ? null : images[index];
 
+  // Przy pustym alt (oryginały w innych językach) etykieta bez końcowego „: ”.
+  const zoomLabel = (alt: string) => (alt ? fmt(labels.zoom, { alt }) : fmt(labels.zoom, { alt: "" }).replace(/[\s:]+$/, ""));
+
   return (
     <>
       <div className={styles.gallery}>
         {images.map((img, i) => (
           <figure key={img.full} className={styles.galleryItem}>
-            <a href={img.full} onClick={(e) => open(e, i)} aria-label={fmt(labels.zoom, { alt: img.alt })}>
+            <a href={img.full} onClick={(e) => open(e, i)} aria-label={zoomLabel(img.alt)}>
               <Image src={img.src} alt={img.alt} width={img.width} height={img.height} sizes="(max-width: 767px) 100vw, 95vw" />
             </a>
           </figure>
