@@ -5,12 +5,13 @@
  */
 import type { PageKey } from "@/data/pages";
 import { DEFAULT_LANG, type Lang } from "@/lib/locale";
+import { site as en } from "./en";
 import { site as es } from "./es";
 import { site as fr } from "./fr";
 import { site as pl } from "./pl";
 import type { SiteContent } from "./types";
 
-export const sites: Partial<Record<Lang, SiteContent>> = { pl, fr, es };
+export const sites: Partial<Record<Lang, SiteContent>> = { pl, en, fr, es };
 
 export const availableLangs = (): Lang[] => Object.keys(sites) as Lang[];
 /** Języki renderowane przez src/app/(intl)/[lang]/** (wszystkie poza PL). */
