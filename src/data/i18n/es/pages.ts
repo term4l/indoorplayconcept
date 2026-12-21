@@ -83,7 +83,7 @@ export const pages: Partial<Record<PageKey, PageSeo>> = {
   },
   "category-wewnetrzne-place-zabaw": {
     path: "/es/category/parques-infantiles-interiores/",
-    title: "Archiwa parques infantiles interiores - IndoorPlayConcept",
+    title: "Archivo: parques infantiles interiores - IndoorPlayConcept",
     breadcrumb: "parques infantiles interiores",
     collection: true,
     hreflang: {
@@ -697,8 +697,8 @@ export const pages: Partial<Record<PageKey, PageSeo>> = {
   },
   "o-nas": {
     path: "/es/sobre-nosotros/",
-    title: "O nas Indoor Play Concept producent wewnętrznych sal zabaw, parków trampolin i torów ninja |IndoorPlayConcept",
-    description: "Indoor Play Concept to europejski producent sal zabaw, parków trampolin i torów ninja. Oferujemy projekt, produkcję, montaż i serwis obiektów dla dzieci.",
+    title: "Sobre nosotros Indoor Play Concept fabricante de salas de juegos interiores, parques de trampolines y circuitos ninja |IndoorPlayConcept",
+    description: "Indoor Play Concept es un fabricante europeo de salas de juegos, parques de trampolines y circuitos ninja. Ofrecemos diseño, producción, montaje y servicio de instalaciones para niños.",
     breadcrumb: "Sobre nosotros",
     datePublished: "2026-01-30T13:55:50+00:00",
     dateModified: "2026-02-04T19:11:12+00:00",
@@ -768,8 +768,8 @@ export const pages: Partial<Record<PageKey, PageSeo>> = {
   },
   przebudowa: {
     path: "/es/reforma/",
-    title: "Przebudowa sal zabaw dla dzieci Indoor Play Concept kompleksowa modernizacja obiektów",
-    description: "Przebudowa sal zabaw z Indoor Play Concept to modernizacja, wymiana wyposażenia i poprawa bezpieczeństwa, aby twój obiekt znów przyciągał rodziny.",
+    title: "Reforma de salas de juegos infantiles Indoor Play Concept modernización integral de instalaciones",
+    description: "La reforma de salas de juegos con Indoor Play Concept es modernización, sustitución del equipamiento y mejora de la seguridad para que tu instalación vuelva a atraer a las familias.",
     breadcrumb: "REFORMA",
     datePublished: "2026-01-31T18:22:47+00:00",
     dateModified: "2026-02-04T19:00:16+00:00",
@@ -930,8 +930,8 @@ export const pages: Partial<Record<PageKey, PageSeo>> = {
   },
   "serwis-sal-zabaw": {
     path: "/es/servicio-y-mantenimiento-de-zonas-soft-play/",
-    title: "Serwis sal zabaw Indoor Playground Concept - przeglądy, naprawy i części",
-    description: "Serwis sal zabaw od Indoor Playground Concept to regularne przeglądy, naprawy konstrukcji i szybka wymiana części, aby twoja sala zabaw była zawsze bezpieczna.",
+    title: "Servicio de salas de juegos Indoor Playground Concept - revisiones, reparaciones y repuestos",
+    description: "El servicio de salas de juegos de Indoor Playground Concept consiste en revisiones periódicas, reparaciones de la estructura y sustitución rápida de piezas para que tu sala de juegos sea siempre segura.",
     breadcrumb: "Servicio y mantenimiento de zonas soft play",
     datePublished: "2026-01-31T20:15:26+00:00",
     dateModified: "2026-02-04T19:10:39+00:00",
@@ -1230,8 +1230,8 @@ export const pages: Partial<Record<PageKey, PageSeo>> = {
   },
   "zgloszenie-serwisowe": {
     path: "/es/solicitud-de-servicio/",
-    title: "Zgłoszenie serwisowe Indoor Playground Concept dla sal zabaw",
-    description: "Zgłoszenie serwisowe dla twojej sali zabaw wyślesz online. Zgłoś usterkę, przegląd lub awarię, a nasz serwis szybko skontaktuje się z tobą.",
+    title: "Solicitud de servicio Indoor Playground Concept para salas de juegos",
+    description: "Envía en línea la solicitud de servicio para tu sala de juegos. Informa de una avería, revisión o fallo y nuestro servicio se pondrá en contacto contigo rápidamente.",
     breadcrumb: "Solicitud de servicio",
     datePublished: "2026-01-31T17:38:29+00:00",
     dateModified: "2026-02-04T19:12:16+00:00",

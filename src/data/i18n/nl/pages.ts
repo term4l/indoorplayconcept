@@ -83,7 +83,7 @@ export const pages: Partial<Record<PageKey, PageSeo>> = {
   },
   "category-wewnetrzne-place-zabaw": {
     path: "/nl/category/binnenspeeltuinen/",
-    title: "Archiwa binnenspeeltuinen - IndoorPlayConcept",
+    title: "Archief: binnenspeeltuinen - IndoorPlayConcept",
     breadcrumb: "binnenspeeltuinen",
     collection: true,
     hreflang: {
@@ -98,6 +98,7 @@ export const pages: Partial<Record<PageKey, PageSeo>> = {
   "deklaracja-dostepnosci": {
     path: "/nl/toegankelijkheidsverklaring/",
     title: "Toegankelijkheidsverklaring - IndoorPlayConcept",
+    description: "Toegankelijkheidsverklaring van IPC. Informatie over het waarborgen van digitale toegankelijkheid en de toegang tot content over het ontwerp en de realisatie van indoor speelruimtes.",
     breadcrumb: "Toegankelijkheidsverklaring",
     datePublished: "2026-01-29T12:01:15+00:00",
     dateModified: "2026-02-04T19:15:04+00:00",
@@ -113,8 +114,8 @@ export const pages: Partial<Record<PageKey, PageSeo>> = {
   },
   dostawcy: {
     path: "/nl/samenwerking/",
-    title: "Samenwerking - IndoorPlayConcept - Postaw na Profesjonalizm i Jakość",
-    description: "Współpraca z Indoor Playground Concept: projektujemy i budujemy kreatywne sale zabaw, które przyciągają rodziny i realnie zwiększają zyski.",
+    title: "Samenwerking - IndoorPlayConcept - Kies voor professionaliteit en kwaliteit",
+    description: "Samenwerking met Indoor Playground Concept: we ontwerpen en bouwen creatieve speelzalen die gezinnen aantrekken en de winst echt verhogen.",
     breadcrumb: "Samenwerking",
     datePublished: "2026-01-29T13:07:00+00:00",
     dateModified: "2026-02-04T19:07:34+00:00",
@@ -319,8 +320,8 @@ export const pages: Partial<Record<PageKey, PageSeo>> = {
   },
   "kalkulator-roi": {
     path: "/nl/roi-calculator-2/",
-    title: "Kalkulator ROI dla wewnętrznego placu zabaw - dokładnie oblicz zwrot z inwestycji i zyski w swojej sali zabaw |IndoorPlayConcept",
-    description: "Kalkulator ROI pomoże ocenić opłacalność budowy wewnętrznego placu zabaw, przewidzieć zwrot z inwestycji i zyski twojego obiektu w czasie.",
+    title: "ROI-calculator voor een indoor speeltuin - bereken nauwkeurig het rendement op investering en de winst van je speelzaal |IndoorPlayConcept",
+    description: "De ROI-calculator helpt je de rentabiliteit van de bouw van een indoor speeltuin te beoordelen en het rendement op investering en de winst van je locatie in de loop van de tijd te voorspellen.",
     breadcrumb: "ROI-CALCULATOR",
     datePublished: "2026-01-29T14:57:36+00:00",
     dateModified: "2026-02-04T19:37:45+00:00",
@@ -336,8 +337,8 @@ export const pages: Partial<Record<PageKey, PageSeo>> = {
   },
   kariera: {
     path: "/nl/carriere-2/",
-    title: "Carrière chez IPC, spécialiste des aires de jeux et loisirs indoor",
-    description: "Carrière chez IPC. Rejoignez une équipe experte en conception, installation et maintenance de salles de jeux intérieures et parcs de loisirs indoor",
+    title: "Carrière bij IPC, specialist in indoor speeltuinen en indoor leisure",
+    description: "Carrière bij IPC. Word lid van een deskundig team in ontwerp, installatie en onderhoud van indoor speelruimtes en indoor leisureparken.",
     breadcrumb: "Carrière",
     datePublished: "2026-01-29T21:00:03+00:00",
     dateModified: "2026-02-04T18:55:51+00:00",
@@ -523,7 +524,7 @@ export const pages: Partial<Record<PageKey, PageSeo>> = {
   "malpi-gaj-w-kregielni-niebieska-zabawa": {
     path: "/nl/indoor-speeltuin-in-een-bowlingcentrum-blauwe-pret/",
     title: "Indoor-speeltuin in een bowlingcentrum – Blauwe Pret - IndoorPlayConcept",
-    description: "Indoor-Spielplatz in einer Bowlingbahn: sichere Spielzone für Familien, längere Aufenthalte, mehr Umsatz, modular und EN-zertifiziert.",
+    description: "Indoor-speeltuin in een bowlingcentrum: veilige speelzone voor gezinnen, langer verblijf, meer omzet, modulair en EN-gecertificeerd.",
     breadcrumb: "Indoor-speeltuin in een bowlingcentrum – Blauwe Pret",
     datePublished: "2026-02-06T18:30:23+00:00",
     dateModified: "2026-02-09T19:51:56+00:00",
@@ -767,8 +768,8 @@ export const pages: Partial<Record<PageKey, PageSeo>> = {
   },
   przebudowa: {
     path: "/nl/verbouwing/",
-    title: "Przebudowa sal zabaw dla dzieci Indoor Play Concept kompleksowa modernizacja obiektów",
-    description: "Przebudowa sal zabaw z Indoor Play Concept to modernizacja, wymiana wyposażenia i poprawa bezpieczeństwa, aby twój obiekt znów przyciągał rodziny.",
+    title: "Verbouwing van speelzalen voor kinderen Indoor Play Concept complete modernisering van locaties",
+    description: "Verbouwing van speelzalen met Indoor Play Concept betekent modernisering, vervanging van de uitrusting en meer veiligheid, zodat je locatie weer gezinnen aantrekt.",
     breadcrumb: "VERBOUWING",
     datePublished: "2026-01-31T18:37:50+00:00",
     dateModified: "2026-02-04T19:16:39+00:00",
@@ -930,8 +931,8 @@ export const pages: Partial<Record<PageKey, PageSeo>> = {
   },
   "serwis-sal-zabaw": {
     path: "/nl/service-en-onderhoud-van-soft-play-speelzones/",
-    title: "Serwis sal zabaw Indoor Playground Concept - przeglądy, naprawy i części",
-    description: "Serwis sal zabaw od Indoor Playground Concept to regularne przeglądy, naprawy konstrukcji i szybka wymiana części, aby twoja sala zabaw była zawsze bezpieczna.",
+    title: "Service voor speelzalen Indoor Playground Concept - inspecties, reparaties en onderdelen",
+    description: "De service voor speelzalen van Indoor Playground Concept omvat periodieke inspecties, reparaties van de constructie en snelle vervanging van onderdelen, zodat je speelzaal altijd veilig is.",
     breadcrumb: "Service en onderhoud van soft play speelzones",
     datePublished: "2026-01-31T19:51:32+00:00",
     dateModified: "2026-02-04T19:08:05+00:00",
@@ -1079,7 +1080,7 @@ export const pages: Partial<Record<PageKey, PageSeo>> = {
   "wewnetrzne-sale-zabaw": {
     path: "/nl/indoor-speelcentrum-waterhaai/",
     title: "Indoor speelcentrum – Waterhaai - IndoorPlayConcept",
-    description: "Indoor-Spielzentrum: sichere, modulare Spielwelt nach EN 1176/1177. Zieht Familien an, verlängert Besuche, steigert Umsatz. Für Hotels, Gastro und FECs!",
+    description: "Indoor speelcentrum: veilige, modulaire speelwereld volgens EN 1176/1177. Trekt gezinnen aan, verlengt bezoeken, verhoogt omzet. Voor hotels, horeca en FEC’s!",
     breadcrumb: "Indoor speelcentrum – Waterhaai",
     datePublished: "2026-02-07T20:36:29+00:00",
     dateModified: "2026-02-09T20:25:01+00:00",
@@ -1230,8 +1231,8 @@ export const pages: Partial<Record<PageKey, PageSeo>> = {
   },
   "zgloszenie-serwisowe": {
     path: "/nl/serviceaanvraag/",
-    title: "Zgłoszenie serwisowe Indoor Playground Concept dla sal zabaw",
-    description: "Zgłoszenie serwisowe dla twojej sali zabaw wyślesz online. Zgłoś usterkę, przegląd lub awarię, a nasz serwis szybko skontaktuje się z tobą.",
+    title: "Serviceaanvraag Indoor Playground Concept voor speelzalen",
+    description: "Dien de serviceaanvraag voor je speelzaal online in. Meld een defect, inspectie of storing en onze servicedienst neemt snel contact met je op.",
     breadcrumb: "Serviceaanvraag",
     datePublished: "2026-01-31T17:29:42+00:00",
     dateModified: "2026-02-04T19:09:41+00:00",

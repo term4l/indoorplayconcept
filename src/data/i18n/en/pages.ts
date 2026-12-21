@@ -83,7 +83,7 @@ export const pages: Partial<Record<PageKey, PageSeo>> = {
   },
   "category-wewnetrzne-place-zabaw": {
     path: "/en/category/indoor-playgrounds/",
-    title: "Archiwa indoor playgrounds - IndoorPlayConcept",
+    title: "Archive: indoor playgrounds - IndoorPlayConcept",
     breadcrumb: "indoor playgrounds",
     collection: true,
     hreflang: {
@@ -320,8 +320,8 @@ export const pages: Partial<Record<PageKey, PageSeo>> = {
   },
   "kalkulator-roi": {
     path: "/en/roi-calculator/",
-    title: "Kalkulator ROI dla wewnętrznego placu zabaw - dokładnie oblicz zwrot z inwestycji i zyski w swojej sali zabaw |IndoorPlayConcept",
-    description: "Kalkulator ROI pomoże ocenić opłacalność budowy wewnętrznego placu zabaw, przewidzieć zwrot z inwestycji i zyski twojego obiektu w czasie.",
+    title: "ROI calculator for an indoor playground - accurately calculate the return on investment and profits of your play area |IndoorPlayConcept",
+    description: "The ROI calculator helps you assess the profitability of building an indoor playground and forecast the return on investment and profits of your venue over time.",
     breadcrumb: "ROI CALCULATOR",
     datePublished: "2026-01-29T14:45:09+00:00",
     dateModified: "2026-02-04T19:36:21+00:00",
@@ -1003,7 +1003,7 @@ export const pages: Partial<Record<PageKey, PageSeo>> = {
   "tematyczna-sala-zabaw-zamek": {
     path: "/en/themed-indoor-playroom-castle/",
     title: "Themed Soft Play – Castle - IndoorPlayConcept",
-    description: "Tematyczna Sala Zabaw: bezpieczna, spójna scenografia i moduły, które przyciągają rodziny, wydłużają pobyt i zwiększają przychody.",
+    description: "Themed Soft Play: safe, coherent theming and modules that attract families, extend visits and increase revenue.",
     breadcrumb: "Themed Soft Play – Castle",
     datePublished: "2026-02-07T20:11:49+00:00",
     dateModified: "2026-02-09T20:19:21+00:00",
@@ -1230,8 +1230,8 @@ export const pages: Partial<Record<PageKey, PageSeo>> = {
   },
   "zgloszenie-serwisowe": {
     path: "/en/service-request/",
-    title: "Zgłoszenie serwisowe Indoor Playground Concept dla sal zabaw",
-    description: "Zgłoszenie serwisowe dla twojej sali zabaw wyślesz online. Zgłoś usterkę, przegląd lub awarię, a nasz serwis szybko skontaktuje się z tobą.",
+    title: "Indoor Playground Concept service request for play areas",
+    description: "Submit a service request for your play area online. Report a fault, an inspection or a breakdown and our service team will contact you quickly.",
     breadcrumb: "Service Request",
     datePublished: "2026-01-31T17:20:38+00:00",
     dateModified: "2026-02-04T19:09:04+00:00",

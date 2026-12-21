@@ -83,7 +83,7 @@ export const pages: Partial<Record<PageKey, PageSeo>> = {
   },
   "category-wewnetrzne-place-zabaw": {
     path: "/fr/category/terrains-de-jeux-interieurs/",
-    title: "Archiwa terrains de jeux intérieurs - IndoorPlayConcept",
+    title: "Archives : terrains de jeux intérieurs - IndoorPlayConcept",
     breadcrumb: "terrains de jeux intérieurs",
     collection: true,
     hreflang: {
@@ -186,8 +186,8 @@ export const pages: Partial<Record<PageKey, PageSeo>> = {
   },
   home: {
     path: "/fr/",
-    title: "Wewnętrzne place zabaw dla dzieci producent Indoor Playground Concept",
-    description: "Projektujemy i produkujemy wewnętrzne sale zabaw dla dzieci: kompleksowa obsługa od koncepcji 3D po montaż, serwis i modernizację obiektów w całej Europie.",
+    title: "Aires de jeux intérieures pour enfants fabricant Indoor Playground Concept",
+    description: "Nous concevons et fabriquons des salles de jeux intérieures pour enfants : prise en charge complète, du concept 3D au montage, au service et à la modernisation des sites dans toute l’Europe.",
     breadcrumb: "Page d’accueil",
     datePublished: "2026-02-03T13:02:50+00:00",
     dateModified: "2026-02-04T16:55:37+00:00",
@@ -914,8 +914,8 @@ export const pages: Partial<Record<PageKey, PageSeo>> = {
   },
   "sale-zabaw-projekty-3d": {
     path: "/fr/3d-ontwerpen-voor-speelkamers/",
-    title: "Projekty 3D sal zabaw Indoor Playground Concept - zrealizowane wizualizacje i koncepcje",
-    description: "Odkryj nasze projekty 3D sal zabaw. Zobacz gotowe koncepcje, realistyczne wizualizacje i zrealizowane obiekty zaprojektowane przez Indoor Playground Concept.",
+    title: "Projets 3D d’aires de jeux intérieures Indoor Playground Concept - visualisations et concepts réalisés",
+    description: "Découvrez nos projets 3D d’aires de jeux intérieures. Parcourez des concepts prêts à l’emploi, des visualisations réalistes et des sites réalisés, conçus par Indoor Playground Concept.",
     breadcrumb: "Aires de jeux intérieures Projets 3D",
     datePublished: "2026-02-02T19:23:47+00:00",
     dateModified: "2026-02-04T18:26:26+00:00",
@@ -931,8 +931,8 @@ export const pages: Partial<Record<PageKey, PageSeo>> = {
   },
   "serwis-sal-zabaw": {
     path: "/fr/service-et-maintenance-des-espaces-soft-play/",
-    title: "Serwis sal zabaw Indoor Playground Concept - przeglądy, naprawy i części",
-    description: "Serwis sal zabaw od Indoor Playground Concept to regularne przeglądy, naprawy konstrukcji i szybka wymiana części, aby twoja sala zabaw była zawsze bezpieczna.",
+    title: "Service des salles de jeux Indoor Playground Concept - inspections, réparations et pièces",
+    description: "Le service des salles de jeux d’Indoor Playground Concept : inspections régulières, réparations des structures et remplacement rapide des pièces, pour que votre salle de jeux reste toujours sûre.",
     breadcrumb: "Service et maintenance des espaces soft play",
     datePublished: "2026-01-31T20:04:21+00:00",
     dateModified: "2026-02-04T19:08:33+00:00",

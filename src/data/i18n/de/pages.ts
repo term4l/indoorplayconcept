@@ -83,7 +83,7 @@ export const pages: Partial<Record<PageKey, PageSeo>> = {
   },
   "category-wewnetrzne-place-zabaw": {
     path: "/de/category/indoor-spielplatze/",
-    title: "Archiwa Indoor-Spielplätze - IndoorPlayConcept",
+    title: "Archiv: Indoor-Spielplätze - IndoorPlayConcept",
     breadcrumb: "Indoor-Spielplätze",
     collection: true,
     hreflang: {
@@ -114,8 +114,8 @@ export const pages: Partial<Record<PageKey, PageSeo>> = {
   },
   dostawcy: {
     path: "/de/zusammenarbeit/",
-    title: "Zusammenarbeit - IndoorPlayConcept - Postaw na Profesjonalizm i Jakość",
-    description: "Współpraca z Indoor Playground Concept: projektujemy i budujemy kreatywne sale zabaw, które przyciągają rodziny i realnie zwiększają zyski.",
+    title: "Zusammenarbeit - IndoorPlayConcept - Setzen Sie auf Professionalität und Qualität",
+    description: "Zusammenarbeit mit Indoor Playground Concept: Wir planen und bauen kreative Spielhallen, die Familien anziehen und den Gewinn spürbar steigern.",
     breadcrumb: "Zusammenarbeit",
     datePublished: "2026-01-29T12:42:55+00:00",
     dateModified: "2026-02-04T19:17:43+00:00",
@@ -320,8 +320,8 @@ export const pages: Partial<Record<PageKey, PageSeo>> = {
   },
   "kalkulator-roi": {
     path: "/de/roi-kalkulator/",
-    title: "Kalkulator ROI dla wewnętrznego placu zabaw - dokładnie oblicz zwrot z inwestycji i zyski w swojej sali zabaw |IndoorPlayConcept",
-    description: "Kalkulator ROI pomoże ocenić opłacalność budowy wewnętrznego placu zabaw, przewidzieć zwrot z inwestycji i zyski twojego obiektu w czasie.",
+    title: "ROI-Kalkulator für einen Indoor-Spielplatz - berechnen Sie genau die Investitionsrendite und die Gewinne Ihrer Spielhalle |IndoorPlayConcept",
+    description: "Der ROI-Kalkulator hilft Ihnen, die Rentabilität des Baus eines Indoor-Spielplatzes zu bewerten und die Investitionsrendite sowie die Gewinne Ihrer Anlage im Zeitverlauf vorherzusagen.",
     breadcrumb: "ROI-KALKULATOR",
     datePublished: "2026-01-29T14:50:46+00:00",
     dateModified: "2026-02-04T19:37:05+00:00",
@@ -697,8 +697,8 @@ export const pages: Partial<Record<PageKey, PageSeo>> = {
   },
   "o-nas": {
     path: "/de/uber-uns/",
-    title: "O nas Indoor Play Concept producent wewnętrznych sal zabaw, parków trampolin i torów ninja |IndoorPlayConcept",
-    description: "Indoor Play Concept to europejski producent sal zabaw, parków trampolin i torów ninja. Oferujemy projekt, produkcję, montaż i serwis obiektów dla dzieci.",
+    title: "Über uns Indoor Play Concept Hersteller von Indoor-Spielplätzen, Trampolinparks und Ninja-Parcours |IndoorPlayConcept",
+    description: "Indoor Play Concept ist ein europäischer Hersteller von Indoor-Spielplätzen, Trampolinparks und Ninja-Parcours. Wir bieten Planung, Produktion, Montage und Service von Anlagen für Kinder.",
     breadcrumb: "Über uns",
     datePublished: "2026-01-30T13:19:23+00:00",
     dateModified: "2026-02-04T19:15:35+00:00",
@@ -768,8 +768,8 @@ export const pages: Partial<Record<PageKey, PageSeo>> = {
   },
   przebudowa: {
     path: "/de/umbau/",
-    title: "Przebudowa sal zabaw dla dzieci Indoor Play Concept kompleksowa modernizacja obiektów",
-    description: "Przebudowa sal zabaw z Indoor Play Concept to modernizacja, wymiana wyposażenia i poprawa bezpieczeństwa, aby twój obiekt znów przyciągał rodziny.",
+    title: "Umbau von Kinderspielhallen Indoor Play Concept umfassende Modernisierung von Anlagen",
+    description: "Der Umbau von Spielhallen mit Indoor Play Concept bedeutet Modernisierung, Austausch der Ausstattung und mehr Sicherheit, damit Ihre Anlage wieder Familien anzieht.",
     breadcrumb: "UMBAU",
     datePublished: "2026-01-31T18:45:49+00:00",
     dateModified: "2026-02-04T19:16:05+00:00",
@@ -931,8 +931,8 @@ export const pages: Partial<Record<PageKey, PageSeo>> = {
   },
   "serwis-sal-zabaw": {
     path: "/de/soft-play-service-und-inspektionen/",
-    title: "Serwis sal zabaw Indoor Playground Concept - przeglądy, naprawy i części",
-    description: "Serwis sal zabaw od Indoor Playground Concept to regularne przeglądy, naprawy konstrukcji i szybka wymiana części, aby twoja sala zabaw była zawsze bezpieczna.",
+    title: "Spielhallen-Service Indoor Playground Concept - Inspektionen, Reparaturen und Ersatzteile",
+    description: "Der Spielhallen-Service von Indoor Playground Concept umfasst regelmäßige Inspektionen, Reparaturen der Konstruktion und den schnellen Austausch von Ersatzteilen, damit Ihre Spielhalle immer sicher ist.",
     breadcrumb: "Soft Play Service und Inspektionen",
     datePublished: "2026-01-31T19:37:04+00:00",
     dateModified: "2026-02-04T19:11:45+00:00",
@@ -1231,8 +1231,8 @@ export const pages: Partial<Record<PageKey, PageSeo>> = {
   },
   "zgloszenie-serwisowe": {
     path: "/de/serviceanfrage/",
-    title: "Zgłoszenie serwisowe Indoor Playground Concept dla sal zabaw",
-    description: "Zgłoszenie serwisowe dla twojej sali zabaw wyślesz online. Zgłoś usterkę, przegląd lub awarię, a nasz serwis szybko skontaktuje się z tobą.",
+    title: "Serviceanfrage Indoor Playground Concept für Spielhallen",
+    description: "Senden Sie die Serviceanfrage für Ihre Spielhalle online. Melden Sie einen Defekt, eine Inspektion oder einen Ausfall – unser Service meldet sich schnell bei Ihnen.",
     breadcrumb: "Serviceanfrage",
     datePublished: "2026-01-31T17:26:50+00:00",
     dateModified: "2026-02-04T19:10:11+00:00",
