@@ -7,6 +7,11 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  experimental: {
+    // Podział CSS wg grafu tras (Turbopack). Domyślne scalanie łączyło CSS wszystkich widoków z rejestru wersji
+    // językowych w jeden wspólny plik ładowany też przez strony PL (~79 KB zamiast ~20 KB na artykule).
+    cssChunking: "graph",
+  },
   // Nagłówki bezpieczeństwa (HSTS dodaje Vercel). CSP celowo brak – wymaga audytu osadzeń (Google Maps, planner) – patrz uwagi.
   async headers() {
     return [
