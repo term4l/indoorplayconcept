@@ -1,5 +1,6 @@
 import { availableLangs, getSite } from "@/data/i18n";
-import type { PageKey, PageSeo } from "@/data/pages";
+import type { PageKey } from "@/data/pages";
+import { hreflangFor } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 
 /*
@@ -14,7 +15,7 @@ export const dynamic = "force-static";
 const escapeXml = (value: string) =>
   value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-function urlEntry(path: string, lastModified?: string, alternates: PageSeo["hreflang"] = {}) {
+function urlEntry(path: string, lastModified?: string, alternates: Record<string, string> = {}) {
   const lines = [`    <loc>${escapeXml(absoluteUrl(path))}</loc>`];
   for (const [code, altPath] of Object.entries(alternates)) {
     if (altPath) lines.push(`    <xhtml:link rel="alternate" hreflang="${code}" href="${escapeXml(absoluteUrl(altPath))}" />`);
@@ -27,16 +28,19 @@ export function GET() {
   const entries: string[] = [];
   for (const lang of availableLangs()) {
     const { pages, magazine } = getSite(lang);
-    // hreflang w rejestrze języka wskazuje tylko wersje, które istnieją na nowej stronie.
-    const live = (alt: PageSeo["hreflang"]) =>
-      Object.fromEntries(Object.entries(alt ?? {}).filter(([code]) => code === "x-default" || availableLangs().includes(code as never)));
     for (const key of Object.keys(pages) as PageKey[]) {
       const page = pages[key]!;
-      entries.push(urlEntry(page.path, page.dateModified, live(page.hreflang)));
+      // hreflangFor pomija języki, których nie ma na nowej stronie, i dodaje x-default → wersja PL.
+      entries.push(urlEntry(page.path, page.dateModified, hreflangFor(key, lang, page.path)));
     }
-    // Kolejne strony Play Magazine (bez hreflang – tak jak w Yoast).
+    // Kolejne strony Play Magazine i archiwum kategorii (z hreflang do tych samych stron w innych językach).
     for (let n = 2; n <= magazine.totalPages(); n++) {
-      entries.push(urlEntry(magazine.pagePath(n), pages["play-magazine"]?.dateModified));
+      const path = magazine.pagePath(n);
+      entries.push(urlEntry(path, pages["play-magazine"]?.dateModified, hreflangFor("play-magazine", lang, path)));
+    }
+    for (let n = 2; n <= magazine.categoryTotalPages(); n++) {
+      const path = magazine.categoryPagePath(n);
+      entries.push(urlEntry(path, pages["category-wewnetrzne-place-zabaw"]?.dateModified, hreflangFor("category-wewnetrzne-place-zabaw", lang, path)));
     }
   }
 

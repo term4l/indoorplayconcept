@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getSite } from "@/data/i18n";
+import { availableLangs, getSite } from "@/data/i18n";
 import type { PageKey, PageSeo } from "@/data/pages";
 import { languages, type Lang } from "./locale";
 import { GOOGLE_SITE_VERIFICATION, LOGO_URL, SITE_NAME, SITE_URL, absoluteUrl } from "./site";
@@ -18,6 +18,32 @@ export function seoPage(key: PageKey, lang: Lang = "pl"): PageSeo {
   const page = getSite(lang).pages[key];
   if (!page) throw new Error(`Brak strony „${key}” w rejestrze języka „${lang}”`);
   return page;
+}
+
+/** Liczba stron listy (Play Magazine / archiwum kategorii) w danym języku; 1 dla zwykłych stron. */
+function listPages(key: PageKey, lang: Lang): number {
+  const { magazine } = getSite(lang);
+  if (key === "play-magazine") return magazine.totalPages();
+  if (key === "category-wewnetrzne-place-zabaw") return magazine.categoryTotalPages();
+  return 1;
+}
+
+/**
+ * Odnośniki hreflang strony: odpowiedniki w dostępnych językach plus x-default → wersja PL (a gdy jej nie ma – sama strona).
+ * Dla kolejnych stron list (…/page/N/) wskazuje N-tą stronę w językach, które mają tyle stron (oryginał xx też miał
+ * hreflang na stronie 2). Używane w <head> (pageMetadata) i w /sitemap.xml.
+ */
+export function hreflangFor(key: PageKey, lang: Lang, url: string): Record<string, string> {
+  const page = seoPage(key, lang);
+  const n = Number(/\/page\/(\d+)\/$/.exec(url)?.[1] ?? 1);
+  const out: Record<string, string> = {};
+  for (const [code, path] of Object.entries(page.hreflang ?? {})) {
+    if (!path || code === "x-default" || !availableLangs().includes(code as Lang)) continue;
+    if (n === 1) out[code] = path;
+    else if (listPages(key, code as Lang) >= n) out[code] = `${path}page/${n}/`;
+  }
+  out["x-default"] = out.pl ?? url;
+  return out;
 }
 
 export function pageMetadata(key: PageKey, { lang = "pl", path, title }: MetaOptions = {}): Metadata {
@@ -41,7 +67,7 @@ export function pageMetadata(key: PageKey, { lang = "pl", path, title }: MetaOpt
     authors: article ? [{ name: article.author }] : undefined,
     alternates: {
       canonical: url,
-      languages: isPaged ? undefined : page.hreflang,
+      languages: hreflangFor(key, lang, url),
     },
     openGraph: {
       type: page.ogType ?? "article",
