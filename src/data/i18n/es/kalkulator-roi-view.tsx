@@ -1,8 +1,4 @@
-/**
- * Treść strony /es/calculadora-roi/. Oryginał es zawiera tylko hero i rozwijany opis (długi); kalkulator, „Jak interpretować”,
- * „Podstawowe założenia” i wyniki NIE mają tekstów w oryginale es (widżet) – etykiety to PROPOZYCJE (uwagi/braki/es-widoki.md),
- * akapity/wskazówki zostawione puste.
- */
+/** Treść strony /es/calculadora-roi/ – 1:1 z surowego HTML oryginału es (orig-cache/es_calculadora-roi.html, w tym skrypt kalkulatora). */
 import type { RoiCalculatorLabels } from "@/data/content/kalkulator-roi-view";
 
 export const kalkulatorRoiView = {
@@ -79,83 +75,95 @@ export const kalkulatorRoiView = {
   },
   interpret: {
     heading: "Cómo interpretar los resultados",
-    text: "",
-    notes: <></>,
+    text: "La calculadora muestra un resultado orientativo basado en tus datos. Trátalo como un punto de partida para hablar del presupuesto y del modelo de operación. Los resultados dependen del mercado local y de la forma de organizar el trabajo.",
+    notes: (
+      <>
+        <p>Población y visitantes: en un nuevo establecimiento, normalmente 2-5% de la población al mes. Verifícalo a nivel local.</p>
+        <p>Ingresos por niño: entrada + gastos adicionales (restauración, máquinas, cumpleaños).</p>
+        <p>Costes de personal: dependen de los turnos y de la superficie. Ten en cuenta pausas, formación y estacionalidad.</p>
+        <p>Leasing: normalmente 5-7 años; su coste influye en el plazo de recuperación.</p>
+      </>
+    ),
     tips: {
       heading: "Consejos prácticos",
-      items: [] as string[],
+      items: [
+        "Analiza el flujo de fines de semana y de días laborables – ajusta el horario de apertura.",
+        "Planifica las inspecciones técnicas con antelación (EN 1176/1177).",
+        "Supervisa las opiniones de los clientes – pequeños ajustes suelen aportar un gran efecto.",
+        "Combina la oferta de cumpleaños con la restauración – facilita la decisión de los padres.",
+      ],
     },
   },
   assumptions: {
-    heading: "Hipótesis básicas",
-    text: "",
+    heading: "Supuestos básicos",
+    text: "Introduce tus datos y observa cómo cambia el resultado. La calculadora recalcula todo automáticamente.",
   },
   results: {
     heading: "Resultados del cálculo",
-    cta: "Hablemos de tus hipótesis",
-    note: "",
+    cta: "Hablemos de tus supuestos",
+    note: "Los resultados son orientativos. Juntos verificaremos el potencial local y el modelo de operación óptimo.",
   },
   calculator: {
     format: { locale: "es-ES", paybackUnavailable: "No disponible (resultado negativo)", monthsSuffix: "meses" },
     rangeTitle: "De {min} a {max}",
     investment: {
       heading: "Inversión",
-      city: { label: "Ciudad de la inversión", placeholder: "p. ej. Madrid" },
-      cityHelp: "La ciudad se añadirá al resultado enviado.",
+      city: { label: "Ciudad del proyecto", placeholder: "p. ej. Varsovia" },
+      cityHelp: "La ciudad se incluirá en el resultado enviado por correo.",
     },
     revenue: { heading: "Ingresos" },
     birthdays: {
       heading: "Cumpleaños (ingresos adicionales)",
       help: (
         <>
-          Indica el número de fiestas al <strong>mes</strong>.
+          Indique el número de fiestas por <strong>mes</strong>.
         </>
       ),
     },
     costs: { heading: "Costes" },
     fields: {
-      population: { label: "Población (personas en el área de influencia)", placeholder: "p. ej. 100000" },
-      visitors_percent: { label: "Porcentaje de visitantes / mes (%)", placeholder: "p. ej. 3" },
+      population: { label: "Población (personas en el área)", placeholder: "p. ej. 100000" },
+      visitors_percent: { label: "Tasa de visitantes / mes (%)", placeholder: "p. ej. 3" },
       ticket_price: { label: "Precio de la entrada", placeholder: "p. ej. 30" },
-      additional_revenue: { label: "Ingreso adicional por niño", placeholder: "p. ej. 10" },
+      additional_revenue: { label: "Ingresos adicionales por niño", placeholder: "p. ej. 10" },
       parties_per_month: { label: "Fiestas de cumpleaños / mes", placeholder: "p. ej. 26" },
-      kids_per_party: { label: "Niños por fiesta (promedio)", placeholder: "p. ej. 12" },
+      kids_per_party: { label: "Niños por fiesta (prom.)", placeholder: "p. ej. 12" },
       birthday_ticket: { label: "Entrada de cumpleaños / niño", placeholder: "p. ej. 49" },
       birthday_upsell: { label: "Gastos adicionales / niño", placeholder: "p. ej. 15" },
       area: { label: "Superficie / m²", placeholder: "p. ej. 200" },
       rent_per_m2: { label: "Alquiler / m²", placeholder: "p. ej. 10" },
-      staff_hourly: { label: "Coste del empleado / h", placeholder: "p. ej. 25" },
-      daily_hours: { label: "Horas de trabajo / día", placeholder: "p. ej. 10" },
+      staff_hourly: { label: "Coste de personal / h", placeholder: "p. ej. 25" },
+      daily_hours: { label: "Horas de apertura / día", placeholder: "p. ej. 10" },
       employees: { label: "Número de empleados", placeholder: "p. ej. 3" },
       working_days: { label: "Días laborables / mes", placeholder: "p. ej. 26" },
       utilities: { label: "Costes de suministros / mes", placeholder: "p. ej. 2000" },
-      equipment_cost: { label: "Coste de estructuras y equipamiento", placeholder: "p. ej. 400000" },
-      lease_months: { label: "Plazo del leasing (meses)", placeholder: "p. ej. 60" },
-      annual_interest: { label: "Interés anual (%)", placeholder: "p. ej. 6" },
+      equipment_cost: { label: "Coste de construcción y equipamiento", placeholder: "p. ej. 400000" },
+      lease_months: { label: "Plazo de leasing (meses)", placeholder: "p. ej. 60" },
+      annual_interest: { label: "Tipo de interés anual (%)", placeholder: "p. ej. 6" },
     },
     results: {
       visitors: "Visitantes / mes",
       revenue: "Ingresos mensuales (total)",
-      birthdays: "de ellos cumpleaños: {value}",
+      birthdays: "incluyendo cumpleaños: {value}",
       costs: "Costes mensuales totales",
       profit: "Resultado mensual",
-      payback: "Plazo estimado de recuperación",
+      payback: "Plazo de retorno estimado",
     },
     email: {
-      heading: "Enviar el resultado por correo electrónico",
-      placeholder: "Tu correo electrónico",
-      aria: "Tu correo electrónico",
+      heading: "Enviar resultado por correo",
+      placeholder: "Su correo electrónico",
+      aria: "Su correo electrónico",
       send: "Enviar resultado",
       consent: {
         text: "Doy mi consentimiento para el tratamiento de mis datos personales con el fin de gestionar la consulta de acuerdo con la",
         linkLabel: "Política de privacidad",
         suffix: ".",
       },
-      invalid: "Introduce una dirección de correo electrónico válida.",
-      noConsent: "Marca el consentimiento para el tratamiento de datos.",
+      invalid: "Introduzca una dirección de correo válida.",
+      noConsent: "Marca la casilla de consentimiento para el tratamiento de datos.",
       sending: "Enviando…",
-      sent: "¡Enviado! Revisa tu bandeja de entrada.",
-      failed: "No se pudo enviar el mensaje. Inténtalo de nuevo más tarde.",
+      sent: "¡Enviado! Revise su bandeja de entrada.",
+      failed: "No se pudo enviar el mensaje. Inténtelo de nuevo más tarde.",
     },
   } satisfies RoiCalculatorLabels,
 };
