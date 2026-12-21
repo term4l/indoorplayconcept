@@ -105,6 +105,8 @@ export function pageJsonLd(key: PageKey, { lang = "pl", path, extra = [] }: { la
   // primaryImage to ścieżka względna (/images/…) – w JSON-LD potrzebny adres bezwzględny.
   const primaryImage = page.primaryImage && absoluteUrl(page.primaryImage);
   const isHome = page.path === `/${lang}/`;
+  // Autor artykułu: w rejestrze PL @id jest bezwzględny, w pakietach innych języków względny (/en/#/schema/person/…).
+  const authorId = page.article ? (page.article.authorId.startsWith("/") ? absoluteUrl(page.article.authorId) : page.article.authorId) : undefined;
 
   return {
     "@context": "https://schema.org",
@@ -134,7 +136,7 @@ export function pageJsonLd(key: PageKey, { lang = "pl", path, extra = [] }: { la
               "@type": "Article",
               "@id": `${url}#article`,
               isPartOf: { "@id": url },
-              author: { name: page.article.author, "@id": page.article.authorId },
+              author: { name: page.article.author, "@id": authorId },
               headline: page.article.headline,
               datePublished: page.datePublished,
               dateModified: page.dateModified,
@@ -195,7 +197,7 @@ export function pageJsonLd(key: PageKey, { lang = "pl", path, extra = [] }: { la
         },
         image: { "@id": `${home}#/schema/logo/image/` },
       },
-      ...(page.article && site.persons[page.article.authorId] ? [site.persons[page.article.authorId]] : []),
+      ...(authorId && site.persons[authorId] ? [site.persons[authorId]] : []),
       ...extra,
     ],
   };
