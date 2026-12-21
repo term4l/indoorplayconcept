@@ -77,7 +77,7 @@ export const zgloszenieSerwisoweView = {
   },
   links: {
     whatsapp: "https://wa.me/48663960969",
-    mail: "mailto:serwis@ipc.com?subject=Materia%C5%82y%20do%20zg%C5%82oszenia",
+    mail: "mailto:biuro@indoorplayconcept.com?subject=Adjuntos%20para%20la%20solicitud%20de%20servicio",
     phone: "tel:+48663960969",
   },
   form: {

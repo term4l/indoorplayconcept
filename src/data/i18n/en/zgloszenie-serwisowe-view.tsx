@@ -71,7 +71,7 @@ export const zgloszenieSerwisoweView = {
   /** Linki kontaktowe używane w formularzu (WhatsApp, mail z tematem, telefon). */
   links: {
     whatsapp: "https://wa.me/48663960969",
-    mail: "mailto:biuro@indoorplayconcept.com?subject=Materia%C5%82y%20do%20zg%C5%82oszenia",
+    mail: "mailto:biuro@indoorplayconcept.com?subject=Attachments%20for%20the%20service%20request",
     phone: "tel:+48663960969",
   },
   form: {

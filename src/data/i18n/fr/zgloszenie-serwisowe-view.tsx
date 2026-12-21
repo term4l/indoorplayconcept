@@ -81,7 +81,7 @@ export const zgloszenieSerwisoweView = {
   links: {
     whatsapp: "https://wa.me/48663960969",
     // 1:1 z oryginału fr (adres z szablonu wtyczki; PL używa biuro@) – patrz uwagi/braki/fr-widoki.md
-    mail: "mailto:serwis@ipc.com?subject=Materia%C5%82y%20do%20zg%C5%82oszenia",
+    mail: "mailto:biuro@indoorplayconcept.com?subject=Pi%C3%A8ces%20jointes%20pour%20la%20demande%20de%20service",
     phone: "tel:+48663960969",
   },
   form: {
