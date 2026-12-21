@@ -82,7 +82,7 @@ export const accessibilitySections: LegalSection[] = [
 
 /** Hero + sekcje strony (teksty hero 1:1 z oryginału nl). */
 export const accessibilityPage: LegalPageContent = {
-  title: "Deklaracja dostępności",
+  title: "Toegankelijkheidsverklaring",
   subtitle: (
     <>
       Toegankelijkheid van de website<br />indoorplayconcept.com

@@ -74,7 +74,7 @@ export const kalkulatorRoiView = {
   },
   interpret: {
     heading: "Wie die Ergebnisse zu interpretieren sind",
-    text: "Der Rechner zeigt ein ориентierendes Ergebnis auf Basis deiner Angaben. Betrachte es als Ausgangspunkt für ein Gespräch über Budget und Betriebsmodell. Die Ergebnisse hängen vom lokalen Markt und der Organisation der Abläufe ab.",
+    text: "Der Rechner zeigt ein orientierendes Ergebnis auf Basis deiner Angaben. Betrachte es als Ausgangspunkt für ein Gespräch über Budget und Betriebsmodell. Die Ergebnisse hängen vom lokalen Markt und der Organisation der Abläufe ab.",
     notes: (
       <>
         <p>Bevölkerung und Besucher: bei einem neuen Standort in der Regel 2-5 % der Bevölkerung pro Monat. Lokal verifizieren.</p>

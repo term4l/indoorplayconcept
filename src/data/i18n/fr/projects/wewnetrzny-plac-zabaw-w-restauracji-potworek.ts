@@ -40,7 +40,7 @@ export const wewnetrznyPlacZabawWRestauracjiPotworek: ProjectPageData = {
         "heading": "Possibilités d’adaptation - aire de jeux intérieure “Monstre (Potworek)”",
         "body": [
           [
-            "Le projet présente un très fort potentiel d’adaptation. La conception modulaire permet de modifier l’agencement, d’ajuster les dimensions à un espace de restauration конкрет (specific) et de personnaliser la palette de couleurs ainsi que les graphismes thématiques. L’aire de jeux intérieure dans un restaurant peut être enrichie d’attractions supplémentaires, telles que de nouveaux toboggans, des éléments d’escalade ou des modules interactifs. Ainsi, le projet peut évoluer avec le profil du restaurant, de l’auberge ou du lieu de réception."
+            "Le projet présente un très fort potentiel d’adaptation. La conception modulaire permet de modifier l’agencement, d’ajuster les dimensions à un espace de restauration spécifique et de personnaliser la palette de couleurs ainsi que les graphismes thématiques. L’aire de jeux intérieure dans un restaurant peut être enrichie d’attractions supplémentaires, telles que de nouveaux toboggans, des éléments d’escalade ou des modules interactifs. Ainsi, le projet peut évoluer avec le profil du restaurant, de l’auberge ou du lieu de réception."
           ]
         ]
       }

@@ -62,7 +62,7 @@ export const wewnetrzneSaleZabaw: ProjectPageData = {
             {
               "b": "Requin aquatique"
             },
-            " a été conçu comme un projet de long terme, et non comme une installation ponctuelle. La construction modulaire permet d’adapter les dimensions, l’agencement du parcours et la palette de couleurs à un établissement конкрет (specific) donné. Le thème sous-marin, y compris le requin, peut être entièrement personnalisé et aligné sur l’identité visuelle de la marque de l’investisseur."
+            " a été conçu comme un projet de long terme, et non comme une installation ponctuelle. La construction modulaire permet d’adapter les dimensions, l’agencement du parcours et la palette de couleurs à un établissement donné. Le thème sous-marin, y compris le requin, peut être entièrement personnalisé et aligné sur l’identité visuelle de la marque de l’investisseur."
           ],
           [
             "Pour les entreprises et les réseaux, la possibilité d’une extension par étapes est particulièrement importante. ",

@@ -97,7 +97,7 @@ export const kidsAreaWewnetrznyPlacZabawWRestauracji: ProjectPageData = {
       {
         "icon": "hotel",
         "question": "Does the project work well for weddings and special events?",
-        "answer": "Yes—as an indoor playground in a restaurant, it works отлично (very well) for weddings, First Communions, and other special occasions."
+        "answer": "Yes—as an indoor playground in a restaurant, it works very well for weddings, First Communions, and other special occasions."
       },
       {
         "icon": "pencil",

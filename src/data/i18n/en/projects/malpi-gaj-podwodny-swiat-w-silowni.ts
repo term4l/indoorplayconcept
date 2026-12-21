@@ -2,7 +2,7 @@ import type { ProjectPageData } from "@/data/content/projects/types";
 
 export const malpiGajPodwodnySwiatWSilowni: ProjectPageData = {
   "slug": "malpi-gaj-podwodny-swiat-w-silowni",
-  "kicker": "Małpi gaj Podwodny ŚwiaChildren’s Indoor Playground “Underwater World” in a Gymt w siłowni",
+  "kicker": "Children’s Indoor Playground “Underwater World” in a Gym",
   "title": "Children’s Indoor Playground “Underwater World” in a Gym",
   "intro": [
     [

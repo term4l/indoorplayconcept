@@ -74,7 +74,7 @@ export const faqColumns: FaqEntry[][] = [
     },
     {
       question: "Quels sont les coûts indicatifs de l’investissement ?",
-      answer: "Le coût dépend прежде tout de la taille et de la complexité du projet – du nombre de niveaux, du type d’attractions et des finitions.",
+      answer: "Le coût dépend avant tout de la taille et de la complexité du projet – du nombre de niveaux, du type d’attractions et des finitions.",
     },
     {
       question: "Puis-je voir des réalisations en fonctionnement ?",

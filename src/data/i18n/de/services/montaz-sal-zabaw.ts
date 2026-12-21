@@ -278,7 +278,7 @@ export const montazContent: ServicePageContent = {
               {
                 question: "Wer koordiniert die Arbeiten vor Ort bei der Montage von Indoor-Spielplätzen?",
                 answer:
-                  "Ein dedizierter Montagekoordinator sorgt für постоянный 1:1-Kontakt, tägliche Zusammenfassungen und Zeitplan-Updates während der Montage von Indoor-Spielplätzen. Bei größeren Projekten überwacht der Inhaber von Indoor Play Concept den Ablauf der Montage von Indoor-Spielplätzen persönlich vor Ort.",
+                  "Ein dedizierter Montagekoordinator sorgt für ständigen 1:1-Kontakt, tägliche Zusammenfassungen und Zeitplan-Updates während der Montage von Indoor-Spielplätzen. Bei größeren Projekten überwacht der Inhaber von Indoor Play Concept den Ablauf der Montage von Indoor-Spielplätzen persönlich vor Ort.",
               },
             ],
           ],
