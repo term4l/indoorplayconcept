@@ -36,9 +36,8 @@ export const mainNav: NavItem[] = [
   { label: currentLanguage.label, href: "#", children: languages, isLanguageSwitcher: true },
 ];
 
-// Przycisk w nagłówku: jak w PL „IPC PLANNER 3D” → Planner 3D (decyzja 21.12.2026; w oryginale xx „Umów konsultację
-// inwestycyjną” → strona konsultacji, której nowa witryna nie ma – przekierowana 308 na kontakt).
+// Przycisk w nagłówku: jak w PL „IPC PLANNER 3D” → podstrona Plannera (od 24.12.2026 w każdym języku; wcześniej prosto do konfiguratora).
 export const consultationCta = {
   label: "IPC PLANNER 3D",
-  href: "https://planner3d.indoorplayconcept.com/",
+  href: pages["zaprojektuj-wlasna-strefe-zabaw"]!.path,
 };

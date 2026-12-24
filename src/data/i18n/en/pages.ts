@@ -1228,7 +1228,24 @@ export const pages: Partial<Record<PageKey, PageSeo>> = {
       publishedTime: "2026-07-25T10:00:00+00:00"
     }
   },
-  // Strona nowej witryny (brak w oryginale) – tłumaczenie z PL, 24.12.2026.
+  // Strony nowej witryny (brak w oryginale) – tłumaczenie z PL, 24.12.2026.
+  "zaprojektuj-wlasna-strefe-zabaw": {
+    path: "/en/design-your-own-indoor-playground/",
+    title: "3D indoor playground design online | IPC Planner 3D",
+    description: "Design an indoor playground, trampoline park or Ninja course in IPC Planner 3D. Enter the hall dimensions, choose attractions and check equipment prices.",
+    breadcrumb: "IPC Planner 3D",
+    datePublished: "2026-12-24T12:00:00+00:00",
+    dateModified: "2026-12-24T12:00:00+00:00",
+    ogType: "website",
+    hreflang: {
+      pl: "/pl/zaprojektuj-wlasna-strefe-zabaw/",
+      en: "/en/design-your-own-indoor-playground/",
+      de: "/de/indoor-spielplatz-selbst-planen/",
+      nl: "/nl/ontwerp-je-eigen-indoor-speeltuin/",
+      fr: "/fr/concevez-votre-aire-de-jeux-interieure/",
+      es: "/es/disena-tu-parque-infantil-interior/"
+    }
+  },
   "proces-wspolpracy": {
     path: "/en/collaboration-process/",
     title: "Collaboration process: your path to your own project | IndoorPlayConcept",

@@ -1229,7 +1229,24 @@ export const pages: Partial<Record<PageKey, PageSeo>> = {
       publishedTime: "2026-07-25T10:00:00+00:00"
     }
   },
-  // Strona nowej witryny (brak w oryginale) – tłumaczenie z PL, 24.12.2026.
+  // Strony nowej witryny (brak w oryginale) – tłumaczenie z PL, 24.12.2026.
+  "zaprojektuj-wlasna-strefe-zabaw": {
+    path: "/fr/concevez-votre-aire-de-jeux-interieure/",
+    title: "Conception d’aires de jeux 3D en ligne | IPC Planner 3D",
+    description: "Concevez une aire de jeux, un parc de trampolines ou un parcours Ninja dans IPC Planner 3D. Saisissez les dimensions et consultez les prix.",
+    breadcrumb: "IPC Planner 3D",
+    datePublished: "2026-12-24T12:00:00+00:00",
+    dateModified: "2026-12-24T12:00:00+00:00",
+    ogType: "website",
+    hreflang: {
+      pl: "/pl/zaprojektuj-wlasna-strefe-zabaw/",
+      en: "/en/design-your-own-indoor-playground/",
+      de: "/de/indoor-spielplatz-selbst-planen/",
+      nl: "/nl/ontwerp-je-eigen-indoor-speeltuin/",
+      fr: "/fr/concevez-votre-aire-de-jeux-interieure/",
+      es: "/es/disena-tu-parque-infantil-interior/"
+    }
+  },
   "proces-wspolpracy": {
     path: "/fr/processus-de-collaboration/",
     title: "Processus de collaboration : votre chemin vers votre projet | IndoorPlayConcept",

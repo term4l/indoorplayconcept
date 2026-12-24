@@ -317,7 +317,7 @@ export const przebudowaContent: ServicePageContent = {
           type: "buttons",
           buttons: [
             { label: "3D Projekte ansehen", href: "/de/3d-designs-fur-spielzimmer/" },
-            { label: "Selbst gestalten", href: "https://planner3d.indoorplayconcept.com/" },
+            { label: "Selbst gestalten", href: "/de/indoor-spielplatz-selbst-planen/" },
             { label: "Kontakt", href: "/de/kontakt-2/" },
           ],
         },

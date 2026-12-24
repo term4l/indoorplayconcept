@@ -9,6 +9,7 @@ import { HomeView } from "@/components/pages/home/HomeView";
 import { KalkulatorRoiView } from "@/components/pages/kalkulator-roi/KalkulatorRoiView";
 import { KarieraView } from "@/components/pages/kariera/KarieraView";
 import { KontaktView } from "@/components/pages/kontakt/KontaktView";
+import { PlannerView } from "@/components/pages/konsultacja/PlannerView";
 import { LegalPage } from "@/components/pages/legal/LegalPage";
 import { MapaStronyView } from "@/components/pages/mapa-strony/MapaStronyView";
 import { MediaView } from "@/components/pages/media/MediaView";
@@ -42,7 +43,6 @@ import { pageJsonLd } from "@/lib/seo";
  * Każdy widok dostaje `lang` i bierze treść z getSite(lang) (lub dostaje ją tu jako props).
  * Klucz = klucz rejestru PL (src/data/pages.ts). `canRender` mówi, które strony da się już wyrenderować
  * w innym języku – generateStaticParams generuje tylko te (reszta czeka na treść w src/data/i18n/<lang>/**).
- * Strona tylko polska (zaprojektuj-wlasna-strefe-zabaw) nie ma tu renderera.
  */
 
 type Renderer = (lang: Lang, page: number) => ReactNode | undefined;
@@ -68,6 +68,7 @@ type ContentModule = keyof Pick<
   | "zgloszenieSerwisoweView"
   | "kalkulatorRoiView"
   | "projekty3dView"
+  | "plannerView"
   | "procesWspolpracyView"
   | "formsView"
 >;
@@ -97,6 +98,7 @@ const renderers: Partial<Record<PageKey, Renderer>> = {
   "zgloszenie-serwisowe": when(["zgloszenieSerwisoweView", "formsView"], (lang) => <ServiceView lang={lang} />),
   "kalkulator-roi": when(["kalkulatorRoiView", "formsView"], (lang) => <KalkulatorRoiView lang={lang} />),
   "sale-zabaw-projekty-3d": when(["projekty3dView", "projectsCatalog", "formsView"], (lang) => <Projekty3dView lang={lang} />),
+  "zaprojektuj-wlasna-strefe-zabaw": when(["plannerView"], (lang) => <PlannerView lang={lang} />),
   "proces-wspolpracy": when(["procesWspolpracyView"], (lang) => <ProcesWspolpracyView lang={lang} />),
   kontakt: when(["kontakt"], (lang) => <KontaktView content={getSite(lang).kontakt} />),
   // Mapa strony dla ludzi – dane ze stopki, rejestru i magazynu języka (wymagane moduły SiteContent), etykiety z ui.sitemap.
