@@ -32,6 +32,7 @@ export const mainNav: NavItem[] = [
       { label: "Play Magazine", href: path("play-magazine") },
       { label: "FAQ", href: path("faq") },
       { label: "ROI-Calculator", href: path("kalkulator-roi") },
+      { label: "Samenwerkingsproces", href: path("proces-wspolpracy") },
       { label: "Serviceaanvraag", href: path("zgloszenie-serwisowe") },
     ],
   },

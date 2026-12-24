@@ -1228,6 +1228,24 @@ export const pages: Partial<Record<PageKey, PageSeo>> = {
       publishedTime: "2026-07-25T10:00:00+00:00"
     }
   },
+  // Strona nowej witryny (brak w oryginale) – tłumaczenie z PL, 24.12.2026.
+  "proces-wspolpracy": {
+    path: "/en/collaboration-process/",
+    title: "Collaboration process: your path to your own project | IndoorPlayConcept",
+    description: "Choose how to work with Indoor Play Concept: you have a building, are looking for premises, are modernising a venue, are just exploring or want the express path.",
+    breadcrumb: "Collaboration process",
+    datePublished: "2026-12-24T12:00:00+00:00",
+    dateModified: "2026-12-24T12:00:00+00:00",
+    ogType: "website",
+    hreflang: {
+      pl: "/pl/proces-wspolpracy/",
+      en: "/en/collaboration-process/",
+      de: "/de/zusammenarbeitsprozess/",
+      nl: "/nl/samenwerkingsproces/",
+      fr: "/fr/processus-de-collaboration/",
+      es: "/es/proceso-de-colaboracion/"
+    }
+  },
   "zgloszenie-serwisowe": {
     path: "/en/service-request/",
     title: "Indoor Playground Concept service request for play areas",

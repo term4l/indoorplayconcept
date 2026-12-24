@@ -30,7 +30,7 @@ export function GET() {
     const { pages, magazine } = getSite(lang);
     for (const key of Object.keys(pages) as PageKey[]) {
       const page = pages[key]!;
-      // hreflangFor pomija języki, których nie ma na nowej stronie, i dodaje x-default → wersja PL.
+      // hreflangFor pomija języki, których nie ma na nowej stronie, i dodaje x-default → wersja EN.
       entries.push(urlEntry(page.path, page.dateModified, hreflangFor(key, lang, page.path)));
     }
     // Kolejne strony Play Magazine i archiwum kategorii (z hreflang do tych samych stron w innych językach).

@@ -380,3 +380,108 @@ export const ENDPOINT_IDS_BY_PATH_AND_BUDGET: Partial<Record<PathId, Record<Budg
     defined: ["planner", "paid-design", "video", "site-opportunity", "site-paid"],
   },
 };
+
+/** Teksty interfejsu mapy (nagłówki kroków, przyciski, komunikaty). Pola z funkcją – brak, bo trafiają do komponentu klienckiego. */
+export type CooperationUi = {
+  heroKicker: string;
+  heroTitle: string;
+  heroTitleAccent: string;
+  heroLead: string;
+  mapLabel: string;
+  reset: string;
+  startTitle: string;
+  startHint: string;
+  startHintActive: string;
+  step: string;
+  stepStage: string;
+  stepBudget: string;
+  stepNeeds: string;
+  stepExpressPlanner: string;
+  stepExpressKit: string;
+  openPlanner: string;
+  chosenPath: string;
+  whatNext: string;
+  downloadPdf: string;
+  downloadingPdf: string;
+  docReadyPlanner: string;
+  docReadyContact: string;
+  startDesigning: string;
+  talkAboutProject: string;
+  pdfError: string;
+  chooseAnother: string;
+  startOver: string;
+};
+
+export type BudgetChoice = { id: BudgetChoiceId; title: string; teaser: string; icon: LucideName };
+
+/** Komplet treści mapy w jednym języku – trafia przez propsy do komponentu klienckiego. */
+export type ProcesWspolpracyViewContent = { ui: CooperationUi; paths: Path[]; budgetChoices: BudgetChoice[]; contactUrl: string };
+
+export const procesWspolpracyView: ProcesWspolpracyViewContent = {
+  contactUrl: CONTACT_URL,
+  paths: PATHS,
+  budgetChoices: BUDGET_CHOICES,
+  ui: {
+    heroKicker: "Indoor Play Concept • Pierwszy krok",
+    heroTitle: "Twoja droga do",
+    heroTitleAccent: "własnego projektu",
+    heroLead:
+      "Każdy inwestor zaczyna w innym miejscu. Wybierz odpowiedź, która najlepiej opisuje Twoją sytuację. Odkrywaj kolejne możliwości i sam zdecyduj, jak chcesz rozpocząć współpracę z IPC.",
+    mapLabel: "Mapa współpracy • wybierz swoją ścieżkę",
+    reset: "Od początku",
+    startTitle: "Jestem inwestorem",
+    startHint: "Kliknij, aby rozpocząć",
+    startHintActive: "Wybierz jedną z dróg poniżej",
+    step: "Krok",
+    stepStage: "Na jakim etapie jesteś?",
+    stepBudget: "Czy wiesz już, ile chcesz przeznaczyć na swoją inwestycję?",
+    stepNeeds: "Co najlepiej odpowiada Twoim potrzebom?",
+    stepExpressPlanner: "Zacznij od IPC Planner 3D",
+    stepExpressKit: "Teraz wybierz zestaw do realizacji",
+    openPlanner: "Otwórz IPC Planner 3D",
+    chosenPath: "Twoja wybrana droga",
+    whatNext: "Co dalej?",
+    downloadPdf: "Pobierz dokument PDF",
+    downloadingPdf: "Pobieranie PDF...",
+    docReadyPlanner: "Dokument został przekazany do pobrania. Możesz teraz otworzyć IPC Planner 3D i rozpocząć projektowanie.",
+    docReadyContact:
+      "Dokument został przekazany do pobrania. Uzupełnij pola w PDF, zapisz plik i prześlij go do IPC, abyśmy mogli wspólnie omówić dalsze kroki.",
+    startDesigning: "Rozpocznij projektowanie",
+    talkAboutProject: "Porozmawiajmy o Twoim projekcie",
+    pdfError: "Nie udało się pobrać dokumentu PDF. Spróbuj ponownie za chwilę albo napisz do nas.",
+    chooseAnother: "Wybierz inną możliwość",
+    startOver: "Zacznij od początku",
+  },
+};
+
+/* ---------- Wersje językowe ---------- */
+
+type EndpointText = Pick<Endpoint, "title" | "teaser" | "lead" | "body" | "tasks" | "cta">;
+type PathText<E extends string> = Pick<Path, "title" | "intro" | "needs"> & { endpoints: Record<E, EndpointText> };
+
+/** Same teksty w danym języku; identyfikatory, ikony, kolejność i typy przycisków biorą się z PATHS (PL). */
+export type CooperationTexts = {
+  contactUrl: string;
+  ui: CooperationUi;
+  budget: Record<BudgetChoiceId, { title: string; teaser: string }>;
+  paths: {
+    building: PathText<"planner" | "paid-design" | "design-agreement" | "video" | "site-paid">;
+    "no-building": PathText<"planner" | "paid-design" | "video">;
+    modernization: PathText<"planner" | "paid-design" | "video" | "site-opportunity" | "site-paid">;
+    research: PathText<"planner">;
+    express: PathText<"planner" | "express-kit">;
+  };
+};
+
+export function localizeCooperation({ contactUrl, ui, budget, paths }: CooperationTexts): ProcesWspolpracyViewContent {
+  return {
+    contactUrl,
+    ui,
+    budgetChoices: BUDGET_CHOICES.map((c) => ({ ...c, ...budget[c.id] })),
+    paths: PATHS.map((p) => {
+      const { endpoints, ...text } = paths[p.id];
+      const byId = endpoints as Record<string, EndpointText>;
+      return { ...p, ...text, endpoints: p.endpoints.map((e) => ({ ...e, ...byId[e.id] })) };
+    }),
+  };
+}

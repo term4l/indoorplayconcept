@@ -8,7 +8,6 @@ export { languages, type Language } from "@/lib/locale";
 
 export const currentLanguage = languageByCode("fr");
 
-// Brak w oryginale fr (pomijamy): „Proces współpracy” (menu Dla inwestora) – patrz uwagi/braki/fr-firmowe.md.
 export const mainNav: NavItem[] = [
   { label: "Page d’accueil", href: pages.home!.path },
   { label: "Projets 3D", href: pages["sale-zabaw-projekty-3d"]!.path },
@@ -29,6 +28,7 @@ export const mainNav: NavItem[] = [
       { label: "Play Magazine", href: pages["play-magazine"]!.path },
       { label: "FAQ", href: pages.faq!.path },
       { label: "Calculateur ROI", href: pages["kalkulator-roi"]!.path },
+      { label: "Processus de collaboration", href: pages["proces-wspolpracy"]!.path },
       { label: "Demande de Service", href: pages["zgloszenie-serwisowe"]!.path },
     ],
   },

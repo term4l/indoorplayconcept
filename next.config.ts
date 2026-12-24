@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // WordPress URL-e kończą się "/", zachowujemy je 1:1, żeby nie zgubić pozycji w Google.
   trailingSlash: true,
+  // Samodzielna paczka (.next/standalone) na hosting Node.js w seohost (Setup Node.js App).
+  output: "standalone",
   // Od 3.12.2026 wszystkie zdjęcia leżą w public/images/ (paczka klienta) – bez zdalnych hostów (WordPress, Google Drive).
   images: {
     formats: ["image/avif", "image/webp"],
@@ -29,7 +31,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: "/", destination: "/pl/", permanent: false },
+      { source: "/", destination: "/en/", permanent: false },
       { source: "/pl/play-magazine/page/1/", destination: "/pl/play-magazine/", permanent: true },
       // Stare, krótkie adresy ze stopki WordPressa → kanoniczne URL-e.
       ...[
