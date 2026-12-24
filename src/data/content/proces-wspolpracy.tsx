@@ -7,9 +7,6 @@ import type { LucideName } from "@/components/LucideIcon";
  * odpowiada folderom w „Test Brif.zip”.
  */
 
-/** Adres konfiguratora IPC Planner 3D (od klienta, 21.12.2026). Pusty → przyciski Plannera w mapie są nieaktywne. */
-export const PLANNER_URL = "https://planner3d.indoorplayconcept.com/";
-
 /** W kodzie klienta był angielski kontakt (indoorplayconcept.com/en/contact/); na polskiej stronie prowadzimy do /pl/kontakt/. */
 export const CONTACT_URL = "/pl/kontakt/";
 

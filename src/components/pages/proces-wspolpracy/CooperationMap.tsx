@@ -1,12 +1,12 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AppLink } from "@/components/AppLink";
 import {
   BUDGET_PATH_IDS,
   COOPERATION_PDF_BY_ROUTE,
   ENDPOINT_IDS_BY_PATH_AND_BUDGET,
-  PLANNER_URL,
   type BudgetChoiceId,
   type CooperationUi,
   type Endpoint,
@@ -15,6 +15,8 @@ import {
   type ProcesWspolpracyViewContent,
 } from "@/data/content/proces-wspolpracy";
 import { LucideIcon, type LucideName } from "@/components/LucideIcon";
+import { langFromPath } from "@/lib/locale";
+import { plannerUrl as plannerUrlFor } from "@/lib/planner";
 import styles from "./CooperationMap.module.css";
 
 /*
@@ -46,7 +48,8 @@ async function downloadCooperationPdf(pathId: PathId | null, budgetChoiceId: Bud
   window.setTimeout(() => URL.revokeObjectURL(objectUrl), 30000);
 }
 
-const plannerUrl = PLANNER_URL.trim();
+/** Adres konfiguratora w języku bieżącej strony. */
+const usePlannerUrl = () => plannerUrlFor(langFromPath(usePathname()));
 
 function PathConnector({ muted = false }: { muted?: boolean }) {
   return (
@@ -104,6 +107,7 @@ function ChoiceCard({ title, description, icon, selected, onClick, variant = "gr
 }
 
 function PlannerButton({ label }: { label: string }) {
+  const plannerUrl = usePlannerUrl();
   if (plannerUrl) {
     return (
       <a href={plannerUrl} target="_blank" rel="noopener noreferrer" className={styles.btnGreen}>
@@ -130,6 +134,7 @@ type ContentPanelProps = {
 };
 
 function ContentPanel({ ui, contactUrl, path, endpoint, onDownloadPlannerDocs, plannerDocsReady, plannerDocsLoading, plannerDocsError }: ContentPanelProps) {
+  const plannerUrl = usePlannerUrl();
   const isClientDocumentPath = BUDGET_PATH_IDS.includes(path.id);
   // W tych trzech drogach wybranie IPC Planner 3D kieruje po pobraniu PDF bezpośrednio do konfiguratora;
   // pozostałe punkty do kontaktu IPC.
@@ -237,6 +242,7 @@ function ContentPanel({ ui, contactUrl, path, endpoint, onDownloadPlannerDocs, p
 type ScrollTarget = "step2" | "step3" | "step4" | "result" | null;
 
 export function CooperationMap({ content }: { content: ProcesWspolpracyViewContent }) {
+  const plannerUrl = usePlannerUrl();
   const { ui, paths, budgetChoices, contactUrl } = content;
   const [started, setStarted] = useState(false);
   const [plannerPdfState, setPlannerPdfState] = useState<{ routeKey: string | null; isLoading: boolean; error: string }>({

@@ -8,6 +8,7 @@ import { LucideIcon, type LucideName } from "@/components/LucideIcon";
 import { plannerView } from "@/data/content/planner-view";
 import { getSite } from "@/data/i18n";
 import type { Lang } from "@/lib/locale";
+import { plannerUrl } from "@/lib/planner";
 import styles from "./Planner.module.css";
 
 /*
@@ -19,8 +20,6 @@ import styles from "./Planner.module.css";
  * jeśli któregoś brakuje, strona pokazuje zamienniki.
  */
 
-/** Adres konfiguratora 3D (od klienta, 21.12.2026). Pusty → przyciski prowadzą do sekcji #kurs. */
-const PLANNER_URL = "https://planner3d.indoorplayconcept.com/";
 /** Film instruktażowy – wersja skompresowana od klienta (1280×720, 15 s, 2 MB); w jego kodzie public/Start.mp4. */
 const VIDEO_FILE = "video/ipc-planner-3d-instrukcja.mp4";
 const VIDEO_URL = `/${VIDEO_FILE}`;
@@ -38,11 +37,11 @@ const inPublic = (file: string) => existsSync(path.join(process.cwd(), "public",
 
 /**
  * Przycisk do konfiguratora w ostatecznym wyglądzie (decyzja klienta z 3.12.2026: „ukryj to, jakby było wszystko gotowe”).
- * Dopóki PLANNER_URL jest pusty, prowadzi do sekcji z filmem „Zobacz, jak działa IPC Planner 3D”; po wpisaniu adresu – do konfiguratora.
+ * Dopóki adres w src/lib/planner.ts jest pusty, prowadzi do sekcji z filmem „Zobacz, jak działa IPC Planner 3D”; po wpisaniu – do konfiguratora w języku strony.
  */
-function PlannerCta({ children }: { children: ReactNode }) {
+function PlannerCta({ lang, children }: { lang: Lang; children: ReactNode }) {
   return (
-    <a href={PLANNER_URL || "#kurs"} className={styles.btnPrimary}>
+    <a href={plannerUrl(lang) || "#kurs"} className={styles.btnPrimary}>
       {children}
       <LucideIcon name="arrow-up-right" size={16} />
     </a>
@@ -76,7 +75,7 @@ export function PlannerView({ lang = "pl" }: { lang?: Lang }) {
           <h1 className={styles.heroTitle}>{v.heroTitle}</h1>
           <p className={styles.heroLead}>{v.heroLead}</p>
           <div className={styles.heroActions}>
-            <PlannerCta>{v.openPlanner}</PlannerCta>
+            <PlannerCta lang={lang}>{v.openPlanner}</PlannerCta>
             <a href="#kurs" className={styles.btnSecondary}>
               {v.howItWorks} <LucideIcon name="play" size={16} />
             </a>
@@ -92,7 +91,7 @@ export function PlannerView({ lang = "pl" }: { lang?: Lang }) {
             <h2 className={styles.h2}>{v.introTitle}</h2>
             <p className={styles.textLg}>{v.introText}</p>
             <div className={styles.introActions}>
-              <PlannerCta>{v.startProject}</PlannerCta>
+              <PlannerCta lang={lang}>{v.startProject}</PlannerCta>
               <YoutubeButton label={v.watchYoutube} />
             </div>
             <p className={styles.textSm}>{v.introNote}</p>
@@ -201,7 +200,7 @@ export function PlannerView({ lang = "pl" }: { lang?: Lang }) {
             <h2 className={styles.h2}>{v.ctaTitle}</h2>
             <p className={styles.ctaText}>{v.ctaText}</p>
             <div className={styles.ctaActions}>
-              <PlannerCta>{v.startProject}</PlannerCta>
+              <PlannerCta lang={lang}>{v.startProject}</PlannerCta>
               <AppLink href={v.contactUrl} className={styles.btnSecondary}>
                 {v.needHelp} <LucideIcon name="arrow-right" size={16} />
               </AppLink>
