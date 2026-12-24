@@ -48,6 +48,7 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
       { label: "Play Magazine", href: pages["play-magazine"]!.path },
       { label: "FAQ", href: pages.faq!.path },
       { label: "Calculateur de ROI", href: pages["kalkulator-roi"]!.path },
+      { label: "Processus de collaboration", href: pages["proces-wspolpracy"]!.path },
       { label: "Demande de service", href: pages["zgloszenie-serwisowe"]!.path },
     ],
   },

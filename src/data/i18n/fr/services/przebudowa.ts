@@ -334,7 +334,7 @@ export const przebudowaContent: ServicePageContent = {
           type: "buttons",
           buttons: [
             { label: "Parcourir les projets 3D", href: "/fr/3d-ontwerpen-voor-speelkamers/" },
-            { label: "Concevez vous-même", href: "https://planner3d.indoorplayconcept.com/" },
+            { label: "Concevez vous-même", href: "/fr/concevez-votre-aire-de-jeux-interieure/" },
             { label: "Contact", href: "/fr/contact-3/" },
           ],
         },

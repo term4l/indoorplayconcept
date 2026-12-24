@@ -321,7 +321,7 @@ export const przebudowaContent: ServicePageContent = {
           type: "buttons",
           buttons: [
             { label: "Explorar proyectos 3D", href: "/es/parques-infantiles-interiores-proyectos-3d/" },
-            { label: "Diséñalo tú mismo", href: "https://planner3d.indoorplayconcept.com/" },
+            { label: "Diséñalo tú mismo", href: "/es/disena-tu-parque-infantil-interior/" },
             { label: "Contacto", href: "/es/contacto/" },
           ],
         },

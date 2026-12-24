@@ -416,7 +416,7 @@ export const pages = {
     datePublished: "2026-11-25T12:00:00+00:00",
     dateModified: "2026-11-25T12:00:00+00:00",
     ogType: "website",
-    hreflang: {pl: "/pl/proces-wspolpracy/"},
+    hreflang: {pl: "/pl/proces-wspolpracy/", en: "/en/collaboration-process/", de: "/de/zusammenarbeitsprozess/", nl: "/nl/samenwerkingsproces/", fr: "/fr/processus-de-collaboration/", es: "/es/proceso-de-colaboracion/"},
   },
   "przebudowa": {
     path: "/pl/przebudowa/",
@@ -642,7 +642,7 @@ export const pages = {
     datePublished: "2026-11-24T12:00:00+00:00",
     dateModified: "2026-11-24T12:00:00+00:00",
     ogType: "website",
-    hreflang: {pl: "/pl/zaprojektuj-wlasna-strefe-zabaw/"},
+    hreflang: {pl: "/pl/zaprojektuj-wlasna-strefe-zabaw/", en: "/en/design-your-own-indoor-playground/", de: "/de/indoor-spielplatz-selbst-planen/", nl: "/nl/ontwerp-je-eigen-indoor-speeltuin/", fr: "/fr/concevez-votre-aire-de-jeux-interieure/", es: "/es/disena-tu-parque-infantil-interior/"},
   },
   "zarzadzanie-sala-zabaw-co-decyduje-o-wyniku-po-pierwszym-sezonie": {
     path: "/pl/zarzadzanie-sala-zabaw-co-decyduje-o-wyniku-po-pierwszym-sezonie/",

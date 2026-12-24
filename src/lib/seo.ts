@@ -29,7 +29,7 @@ function listPages(key: PageKey, lang: Lang): number {
 }
 
 /**
- * Odnośniki hreflang strony: odpowiedniki w dostępnych językach plus x-default → wersja PL (a gdy jej nie ma – sama strona).
+ * Odnośniki hreflang strony: odpowiedniki w dostępnych językach plus x-default → wersja EN (a gdy jej nie ma – PL, dalej sama strona).
  * Dla kolejnych stron list (…/page/N/) wskazuje N-tą stronę w językach, które mają tyle stron (oryginał xx też miał
  * hreflang na stronie 2). Używane w <head> (pageMetadata) i w /sitemap.xml.
  */
@@ -42,7 +42,7 @@ export function hreflangFor(key: PageKey, lang: Lang, url: string): Record<strin
     if (n === 1) out[code] = path;
     else if (listPages(key, code as Lang) >= n) out[code] = `${path}page/${n}/`;
   }
-  out["x-default"] = out.pl ?? url;
+  out["x-default"] = out.en ?? out.pl ?? url;
   return out;
 }
 

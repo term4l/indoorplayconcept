@@ -149,7 +149,7 @@ export const homeView = {
     ctaText: (
       <>Let’s start with a short call, after which you will receive an initial option with costs within 48 hours.</>
     ),
-    /** Przycisk do strony „proces-wspolpracy” (w en brak strony – komponent pomija). */
+    /** Przycisk do strony „proces-wspolpracy”. */
     cta: "See the collaboration process",
   },
   faq: {

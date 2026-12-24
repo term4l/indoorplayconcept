@@ -4,6 +4,7 @@ import { formsView as plFormsView } from "@/data/content/forms-view";
 import { availableLangs, getSite } from "@/data/i18n";
 import { EMAIL_MAX_LENGTH, EMAIL_RE, forms, isFormId, type FormErrorCode, type FormId } from "@/lib/forms";
 import { DEFAULT_LANG, isLang, type Lang } from "@/lib/locale";
+import { sendSubmission, mailConfigured, type Submission, type SubmissionFile } from "@/lib/mailer";
 
 /*
  * Odbiór formularzy (zgłoszenie serwisowe, dostawcy, media, zapytanie o projekt 3D, e-mail z kalkulatora ROI).
@@ -14,7 +15,7 @@ import { DEFAULT_LANG, isLang, type Lang } from "@/lib/locale";
  * - honeypot „website” i minimalny czas wypełniania (pole „ts”) – boty dostają „ok” bez wysyłki,
  * - wymagane pola per formularz, zgoda zawsze, e-mail, liczba i długość pól, typ i rozmiar załączników,
  * - kalkulator ROI: tylko znane pola, liczby w zakresach z ROI_LIMITS, wynik liczony na serwerze,
- * - zgłoszenie idzie do FORMS_WEBHOOK_URL jako JSON z załącznikami w base64 i podpisem HMAC (FORMS_WEBHOOK_SECRET),
+ * - zgłoszenie idzie mailem (src/lib/mailer.ts) albo, bez FORMS_TO, do FORMS_WEBHOOK_URL jako JSON z załącznikami w base64 i podpisem HMAC (FORMS_WEBHOOK_SECRET),
  * - w logach nie ma treści zgłoszeń.
  *
  * Wersje językowe: formularz wysyła pole `lang` (sprawdzane listą z src/lib/locale.ts; nieznany język = PL). Decyduje
@@ -75,8 +76,9 @@ function rateLimited(key: string, { limit, windowMs }: { limit: number; windowMs
   return false;
 }
 
+/** Za Cloudflare prawdziwy adres jest w cf-connecting-ip; początek x-forwarded-for może wpisać sam klient. */
 const clientIp = (request: Request) =>
-  (request.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || request.headers.get("x-real-ip") || "unknown";
+  request.headers.get("cf-connecting-ip") || (request.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || request.headers.get("x-real-ip") || "unknown";
 
 function sameOrigin(request: Request) {
   const origin = request.headers.get("origin");
@@ -208,25 +210,14 @@ function validateRoi(fields: Record<string, string>, request: Request, lang: Lan
 
 /* ---------- Dostarczenie ---------- */
 
-type SubmissionFile = { field: string; name: string; size: number; type: string; contentBase64: string };
-
-type Submission = {
-  form: string;
-  /** Język strony, z której wysłano zgłoszenie. */
-  lang: Lang;
-  subject: string;
-  fields: Record<string, string>;
-  files: SubmissionFile[];
-  receivedAt: string;
-};
-
 /**
- * Zgłoszenie trafia POST-em jako JSON do FORMS_WEBHOOK_URL (np. Make / Zapier / n8n / własne API, które wyśle maila).
+ * Gdy ustawiono FORMS_TO, zgłoszenie wychodzi mailem (src/lib/mailer.ts). W przeciwnym razie trafia POST-em jako JSON do FORMS_WEBHOOK_URL (np. Make / Zapier / n8n / własne API, które wyśle maila).
  * Załączniki są w `files[].contentBase64`. Jeśli ustawiono FORMS_WEBHOOK_SECRET, żądanie ma nagłówek
  * `X-IPC-Signature: sha256=<HMAC-SHA256 ciała>` – odbiorca może sprawdzić, że zgłoszenie pochodzi z tej strony.
- * Bez FORMS_WEBHOOK_URL zgłoszenie nie ma dokąd trafić – zgłaszamy błąd (bez treści w logach).
+ * Bez FORMS_TO i FORMS_WEBHOOK_URL zgłoszenie nie ma dokąd trafić – zgłaszamy błąd (bez treści w logach).
  */
 async function deliver(submission: Submission) {
+  if (mailConfigured()) return sendSubmission(submission);
   const url = process.env.FORMS_WEBHOOK_URL;
   if (!url) {
     throw new Error(`FORMS_WEBHOOK_URL nie jest ustawiony (formularz ${submission.form}, pola: ${Object.keys(submission.fields).join(",")}, załączników: ${submission.files.length})`);

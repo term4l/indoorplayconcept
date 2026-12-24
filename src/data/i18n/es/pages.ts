@@ -1228,6 +1228,41 @@ export const pages: Partial<Record<PageKey, PageSeo>> = {
       publishedTime: "2026-07-25T10:00:00+00:00"
     }
   },
+  // Strony nowej witryny (brak w oryginale) – tłumaczenie z PL, 24.12.2026.
+  "zaprojektuj-wlasna-strefe-zabaw": {
+    path: "/es/disena-tu-parque-infantil-interior/",
+    title: "Diseño de parques infantiles 3D en línea | IPC Planner 3D",
+    description: "Diseña un parque infantil, un parque de trampolines o un circuito Ninja en IPC Planner 3D. Introduce las dimensiones y consulta los precios.",
+    breadcrumb: "IPC Planner 3D",
+    datePublished: "2026-12-24T12:00:00+00:00",
+    dateModified: "2026-12-24T12:00:00+00:00",
+    ogType: "website",
+    hreflang: {
+      pl: "/pl/zaprojektuj-wlasna-strefe-zabaw/",
+      en: "/en/design-your-own-indoor-playground/",
+      de: "/de/indoor-spielplatz-selbst-planen/",
+      nl: "/nl/ontwerp-je-eigen-indoor-speeltuin/",
+      fr: "/fr/concevez-votre-aire-de-jeux-interieure/",
+      es: "/es/disena-tu-parque-infantil-interior/"
+    }
+  },
+  "proces-wspolpracy": {
+    path: "/es/proceso-de-colaboracion/",
+    title: "Proceso de colaboración: tu camino hacia tu propio proyecto | IndoorPlayConcept",
+    description: "Elige cómo colaborar con Indoor Play Concept: tienes un edificio, buscas un local, modernizas un centro, estás explorando o prefieres la vía exprés.",
+    breadcrumb: "Proceso de colaboración",
+    datePublished: "2026-12-24T12:00:00+00:00",
+    dateModified: "2026-12-24T12:00:00+00:00",
+    ogType: "website",
+    hreflang: {
+      pl: "/pl/proces-wspolpracy/",
+      en: "/en/collaboration-process/",
+      de: "/de/zusammenarbeitsprozess/",
+      nl: "/nl/samenwerkingsproces/",
+      fr: "/fr/processus-de-collaboration/",
+      es: "/es/proceso-de-colaboracion/"
+    }
+  },
   "zgloszenie-serwisowe": {
     path: "/es/solicitud-de-servicio/",
     title: "Solicitud de servicio Indoor Playground Concept para salas de juegos",

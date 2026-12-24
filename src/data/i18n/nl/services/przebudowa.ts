@@ -294,7 +294,7 @@ export const przebudowaContent: ServicePageContent = {
           type: "buttons",
           buttons: [
             { label: "Bekijk 3D projecten", href: "/nl/indoor-speeltuinen-3d-projecten/" },
-            { label: "Ontwerp het zelf", href: "https://planner3d.indoorplayconcept.com/" },
+            { label: "Ontwerp het zelf", href: "/nl/ontwerp-je-eigen-indoor-speeltuin/" },
             { label: "Contact", href: "/nl/contact-2/" },
           ],
         },

@@ -278,7 +278,7 @@ export const przebudowaContent: ServicePageContent = {
           type: "buttons",
           buttons: [
             { label: "Browse 3D projects", href: "/en/playrooms-3d-designs/" },
-            { label: "Design it yourself", href: "https://planner3d.indoorplayconcept.com/" },
+            { label: "Design it yourself", href: "/en/design-your-own-indoor-playground/" },
             { label: "Contact", href: "/en/contact/" },
           ],
         },

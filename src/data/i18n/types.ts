@@ -123,6 +123,8 @@ export type StrefaKlientaViewContent = Widen<typeof import("@/data/content/stref
 export type ZgloszenieSerwisoweViewContent = Widen<typeof import("@/data/content/zgloszenie-serwisowe-view").zgloszenieSerwisoweView>;
 export type KalkulatorRoiViewContent = Widen<typeof import("@/data/content/kalkulator-roi-view").kalkulatorRoiView>;
 export type Projekty3dViewContent = Widen<typeof import("@/data/content/projekty-3d-view").projekty3dView>;
+export type PlannerViewContent = Widen<typeof import("@/data/content/planner-view").plannerView>;
+export type ProcesWspolpracyViewContent = import("@/data/content/proces-wspolpracy").ProcesWspolpracyViewContent;
 export type FormsViewContent = import("@/data/content/forms-view").FormsViewContent;
 
 export type NavigationContent = Widen<typeof import("@/data/navigation")>;
@@ -175,6 +177,8 @@ export type SiteContent = {
   zgloszenieSerwisoweView?: ZgloszenieSerwisoweViewContent;
   kalkulatorRoiView?: KalkulatorRoiViewContent;
   projekty3dView?: Projekty3dViewContent;
+  plannerView?: PlannerViewContent;
+  procesWspolpracyView?: ProcesWspolpracyViewContent;
   /** Tematy maili, komunikaty i błędy formularzy (/api/forms) – wymagane przez wszystkie formularze. */
   formsView?: FormsViewContent;
 };

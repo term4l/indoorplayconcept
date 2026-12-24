@@ -1,27 +1,29 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AppLink } from "@/components/AppLink";
 import {
-  BUDGET_CHOICES,
   BUDGET_PATH_IDS,
-  CONTACT_URL,
   COOPERATION_PDF_BY_ROUTE,
   ENDPOINT_IDS_BY_PATH_AND_BUDGET,
-  PATHS,
-  PLANNER_URL,
   type BudgetChoiceId,
+  type CooperationUi,
   type Endpoint,
   type Path,
   type PathId,
+  type ProcesWspolpracyViewContent,
 } from "@/data/content/proces-wspolpracy";
 import { LucideIcon, type LucideName } from "@/components/LucideIcon";
+import { langFromPath } from "@/lib/locale";
+import { plannerUrl as plannerUrlFor } from "@/lib/planner";
 import styles from "./CooperationMap.module.css";
 
 /*
  * Interaktywna mapa pierwszej współpracy – port komponentu StrefaKlienta.jsx od klienta (24.11.2026).
  * Od 25.11.2026 pod /pl/proces-wspolpracy/ (decyzja Jakuba); Strefa Klienta wróciła do panelu logowania.
  * Zamiast Tailwinda i framer-motion: CSS modules i animacja wejścia w CSS; ikony Lucide wklejone (icons.tsx).
+ * Teksty w języku strony przychodzą przez `content` (PL: src/data/content/proces-wspolpracy.tsx, reszta: src/data/i18n/<lang>/).
  * Logika wyboru ścieżek, budżetu i punktów końcowych oraz pobierania PDF jest 1:1 z oryginału.
  */
 
@@ -46,7 +48,8 @@ async function downloadCooperationPdf(pathId: PathId | null, budgetChoiceId: Bud
   window.setTimeout(() => URL.revokeObjectURL(objectUrl), 30000);
 }
 
-const plannerUrl = PLANNER_URL.trim();
+/** Adres konfiguratora w języku bieżącej strony. */
+const usePlannerUrl = () => plannerUrlFor(langFromPath(usePathname()));
 
 function PathConnector({ muted = false }: { muted?: boolean }) {
   return (
@@ -57,10 +60,10 @@ function PathConnector({ muted = false }: { muted?: boolean }) {
   );
 }
 
-function StepTitle({ index, children }: { index: number; children: ReactNode }) {
+function StepTitle({ label, index, children }: { label: string; index: number; children: ReactNode }) {
   return (
     <div className={styles.stepTitle}>
-      <span className={styles.stepKicker}>Krok {index}</span>
+      <span className={styles.stepKicker}>{label} {index}</span>
       <h2 className={styles.stepHeading}>{children}</h2>
     </div>
   );
@@ -104,6 +107,7 @@ function ChoiceCard({ title, description, icon, selected, onClick, variant = "gr
 }
 
 function PlannerButton({ label }: { label: string }) {
+  const plannerUrl = usePlannerUrl();
   if (plannerUrl) {
     return (
       <a href={plannerUrl} target="_blank" rel="noopener noreferrer" className={styles.btnGreen}>
@@ -112,16 +116,15 @@ function PlannerButton({ label }: { label: string }) {
     );
   }
   return (
-    <div className={styles.disabledWrap}>
-      <button type="button" disabled className={`${styles.btnGreen} ${styles.btnDisabled}`}>
-        {label} <LucideIcon name="external-link" size={19} />
-      </button>
-      <p className={styles.hint}>Aby aktywować przycisk, uzupełnij adres Plannera w PLANNER_URL.</p>
-    </div>
+    <button type="button" disabled className={`${styles.btnGreen} ${styles.btnDisabled}`}>
+      {label} <LucideIcon name="external-link" size={19} />
+    </button>
   );
 }
 
 type ContentPanelProps = {
+  ui: CooperationUi;
+  contactUrl: string;
   path: Path;
   endpoint: Endpoint;
   onDownloadPlannerDocs: () => void;
@@ -130,14 +133,15 @@ type ContentPanelProps = {
   plannerDocsError: string;
 };
 
-function ContentPanel({ path, endpoint, onDownloadPlannerDocs, plannerDocsReady, plannerDocsLoading, plannerDocsError }: ContentPanelProps) {
+function ContentPanel({ ui, contactUrl, path, endpoint, onDownloadPlannerDocs, plannerDocsReady, plannerDocsLoading, plannerDocsError }: ContentPanelProps) {
+  const plannerUrl = usePlannerUrl();
   const isClientDocumentPath = BUDGET_PATH_IDS.includes(path.id);
   // W tych trzech drogach wybranie IPC Planner 3D kieruje po pobraniu PDF bezpośrednio do konfiguratora;
   // pozostałe punkty do kontaktu IPC.
   const isClientPlanner = isClientDocumentPath && endpoint.id === "planner" && endpoint.type === "planner";
   // Te dwie drogi prowadzą wprost do Plannera i nie wymagają pobrania PDF.
   const directPlannerCTA = (path.id === "research" && endpoint.id === "planner") || (path.id === "express" && endpoint.id === "express-kit");
-  const label = directPlannerCTA ? endpoint.cta : endpoint.type === "planner" && !plannerUrl ? "Zapytaj o dostęp do IPC Planner 3D" : endpoint.cta;
+  const label = endpoint.cta;
   const centered = path.id === "express" || (endpoint.id === "planner" && endpoint.type === "planner");
 
   const downloadButton = (text: string, loadingText: string) => (
@@ -166,7 +170,7 @@ function ContentPanel({ path, endpoint, onDownloadPlannerDocs, plannerDocsReady,
             <LucideIcon name={endpoint.icon} size={25} />
           </span>
           <div>
-            <p className={styles.panelLabel}>Twoja wybrana droga</p>
+            <p className={styles.panelLabel}>{ui.chosenPath}</p>
             <h2 className={styles.panelTitle}>{endpoint.title}</h2>
           </div>
         </div>
@@ -174,7 +178,7 @@ function ContentPanel({ path, endpoint, onDownloadPlannerDocs, plannerDocsReady,
         <p className={styles.panelText}>{endpoint.body}</p>
         {path.id !== "express" && (
           <div className={styles.tasks}>
-            <h3 className={styles.tasksTitle}>Co dalej?</h3>
+            <h3 className={styles.tasksTitle}>{ui.whatNext}</h3>
             <ul className={styles.tasksList}>
               {endpoint.tasks.map((task) => (
                 <li key={task}>
@@ -188,20 +192,20 @@ function ContentPanel({ path, endpoint, onDownloadPlannerDocs, plannerDocsReady,
         <div className={styles.actions} data-centered={centered || undefined}>
           {isClientDocumentPath ? (
             <div className={styles.docFlow}>
-              {downloadButton("Pobierz dokument PDF", "Pobieranie PDF...")}
+              {downloadButton(ui.downloadPdf, ui.downloadingPdf)}
               {errorText}
               {plannerDocsReady && (
                 <div className={styles.docReady}>
                   <p className={styles.docNote}>
                     {isClientPlanner
-                      ? "Dokument został przekazany do pobrania. Możesz teraz otworzyć IPC Planner 3D i rozpocząć projektowanie."
-                      : "Dokument został przekazany do pobrania. Uzupełnij pola w PDF, zapisz plik i prześlij go do IPC, abyśmy mogli wspólnie omówić dalsze kroki."}
+                      ? ui.docReadyPlanner
+                      : ui.docReadyContact}
                   </p>
                   {isClientPlanner ? (
-                    <PlannerButton label="Rozpocznij projektowanie" />
+                    <PlannerButton label={ui.startDesigning} />
                   ) : (
-                    <AppLink href={CONTACT_URL} className={styles.btnGreen}>
-                      Porozmawiajmy o Twoim projekcie <LucideIcon name="external-link" size={19} />
+                    <AppLink href={contactUrl} className={styles.btnGreen}>
+                      {ui.talkAboutProject} <LucideIcon name="external-link" size={19} />
                     </AppLink>
                   )}
                 </div>
@@ -211,12 +215,12 @@ function ContentPanel({ path, endpoint, onDownloadPlannerDocs, plannerDocsReady,
             <PlannerButton label={label} />
           ) : endpoint.id === "planner" && endpoint.type === "planner" ? (
             <div className={styles.docFlow}>
-              {downloadButton("Pobierz dokumenty", "Pobieranie dokumentu PDF...")}
+              {downloadButton(ui.downloadPdf, ui.downloadingPdf)}
               {errorText}
               {plannerDocsReady && (
                 <div className={styles.docReady}>
-                  <p className={styles.docNote}>Dokument PDF został przekazany do pobrania. Możesz rozpocząć projektowanie.</p>
-                  <PlannerButton label="Rozpocznij projektowanie" />
+                  <p className={styles.docNote}>{ui.docReadyPlanner}</p>
+                  <PlannerButton label={ui.startDesigning} />
                 </div>
               )}
             </div>
@@ -225,7 +229,7 @@ function ContentPanel({ path, endpoint, onDownloadPlannerDocs, plannerDocsReady,
               {label} <LucideIcon name="external-link" size={19} />
             </a>
           ) : (
-            <AppLink href={CONTACT_URL} className={styles.btnGreen}>
+            <AppLink href={contactUrl} className={styles.btnGreen}>
               {label} <LucideIcon name="external-link" size={19} />
             </AppLink>
           )}
@@ -237,7 +241,9 @@ function ContentPanel({ path, endpoint, onDownloadPlannerDocs, plannerDocsReady,
 
 type ScrollTarget = "step2" | "step3" | "step4" | "result" | null;
 
-export function CooperationMap() {
+export function CooperationMap({ content }: { content: ProcesWspolpracyViewContent }) {
+  const plannerUrl = usePlannerUrl();
+  const { ui, paths, budgetChoices, contactUrl } = content;
   const [started, setStarted] = useState(false);
   const [plannerPdfState, setPlannerPdfState] = useState<{ routeKey: string | null; isLoading: boolean; error: string }>({
     routeKey: null,
@@ -254,7 +260,7 @@ export function CooperationMap() {
   const resultRef = useRef<HTMLDivElement>(null);
   const [scrollTarget, setScrollTarget] = useState<ScrollTarget>(null);
 
-  const path = PATHS.find((p) => p.id === pathId);
+  const path = paths.find((p) => p.id === pathId);
   const isExpress = path?.id === "express";
   const hasBudgetQuestion = path ? BUDGET_PATH_IDS.includes(path.id) : false;
   const routeKey = `${pathId}:${budgetChoiceId || "default"}:${endpointId || "none"}`;
@@ -265,10 +271,11 @@ export function CooperationMap() {
       await downloadCooperationPdf(pathId, budgetChoiceId, endpointId);
       setPlannerPdfState({ routeKey, isLoading: false, error: "" });
     } catch (error) {
+      console.error("[mapa współpracy]", error);
       setPlannerPdfState({
         routeKey: null,
         isLoading: false,
-        error: `${error instanceof Error ? error.message : "Nie udało się pobrać PDF."} Sprawdź pliki w public/dokumenty.`,
+        error: ui.pdfError,
       });
     }
   };
@@ -335,22 +342,19 @@ export function CooperationMap() {
       <div className={styles.hero}>
         <div className={styles.heroGlow} aria-hidden="true" />
         <div className={styles.heroInner}>
-          <p className={styles.heroKicker}>Indoor Play Concept • Pierwszy krok</p>
+          <p className={styles.heroKicker}>{ui.heroKicker}</p>
           <h1 className={styles.heroTitle}>
-            Twoja droga do <span className={styles.heroAccent}>własnego projektu</span>
+            {ui.heroTitle} <span className={styles.heroAccent}>{ui.heroTitleAccent}</span>
           </h1>
-          <p className={styles.heroLead}>
-            Każdy inwestor zaczyna w innym miejscu. Wybierz odpowiedź, która najlepiej opisuje Twoją sytuację. Odkrywaj kolejne
-            możliwości i sam zdecyduj, jak chcesz rozpocząć współpracę z IPC.
-          </p>
+          <p className={styles.heroLead}>{ui.heroLead}</p>
         </div>
       </div>
 
       <div className={styles.container}>
         <div className={styles.topRow}>
-          <span>Mapa współpracy • wybierz swoją ścieżkę</span>
+          <span>{ui.mapLabel}</span>
           <button type="button" onClick={reset} className={styles.resetBtn}>
-            <LucideIcon name="rotate-ccw" size={15} /> Od początku
+            <LucideIcon name="rotate-ccw" size={15} /> {ui.reset}
           </button>
         </div>
 
@@ -372,17 +376,17 @@ export function CooperationMap() {
             <span className={styles.startIcon}>
               <LucideIcon name="handshake" size={36} />
             </span>
-            <span className={styles.startTitle}>Jestem inwestorem</span>
-            <span className={styles.startHint}>{started ? "Wybierz jedną z dróg poniżej" : "Kliknij, aby rozpocząć"}</span>
+            <span className={styles.startTitle}>{ui.startTitle}</span>
+            <span className={styles.startHint}>{started ? ui.startHintActive : ui.startHint}</span>
           </button>
         </div>
 
         {started && (
           <div key="stage-2" ref={step2Ref} className={styles.stage}>
             <PathConnector />
-            <StepTitle index={1}>Na jakim etapie jesteś?</StepTitle>
+            <StepTitle label={ui.step} index={1}>{ui.stepStage}</StepTitle>
             <div className={styles.pathsGrid}>
-              {PATHS.map((p) => (
+              {paths.map((p) => (
                 <div key={p.id} className={styles.pathCell} data-express={p.id === "express" || undefined}>
                   <ChoiceCard
                     title={p.title}
@@ -410,9 +414,9 @@ export function CooperationMap() {
             </div>
             {hasBudgetQuestion ? (
               <>
-                <StepTitle index={2}>Czy wiesz już, ile chcesz przeznaczyć na swoją inwestycję?</StepTitle>
+                <StepTitle label={ui.step} index={2}>{ui.stepBudget}</StepTitle>
                 <div className={styles.budgetGrid}>
-                  {BUDGET_CHOICES.map((choice) => (
+                  {budgetChoices.map((choice) => (
                     <ChoiceCard
                       key={`${path.id}-${choice.id}`}
                       title={choice.title}
@@ -426,7 +430,7 @@ export function CooperationMap() {
               </>
             ) : (
               <>
-                <StepTitle index={2}>{isExpress ? "Zacznij od IPC Planner 3D" : "Co najlepiej odpowiada Twoim potrzebom?"}</StepTitle>
+                <StepTitle label={ui.step} index={2}>{isExpress ? ui.stepExpressPlanner : ui.stepNeeds}</StepTitle>
                 <div className={isExpress || path.id === "research" ? styles.singleGrid : styles.endpointsGrid}>
                   {(isExpress ? path.endpoints.filter((e) => e.id === "planner") : path.endpoints).map((e) => (
                     <ChoiceCard
@@ -448,11 +452,11 @@ export function CooperationMap() {
         {path && showStep4 && (
           <div key={`${path.id}-${budgetChoiceId || "express"}-options`} ref={step4Ref} className={styles.stage}>
             <PathConnector />
-            <StepTitle index={3}>{isExpress ? "Teraz wybierz zestaw do realizacji" : "Co najlepiej odpowiada Twoim potrzebom?"}</StepTitle>
+            <StepTitle label={ui.step} index={3}>{isExpress ? ui.stepExpressKit : ui.stepNeeds}</StepTitle>
             {isExpress && plannerUrl && (
               <div className={styles.plannerLinkRow}>
                 <a href={plannerUrl} target="_blank" rel="noopener noreferrer" className={styles.plannerLink}>
-                  Otwórz IPC Planner 3D
+                  {ui.openPlanner}
                   <LucideIcon name="external-link" size={16} />
                 </a>
               </div>
@@ -477,6 +481,8 @@ export function CooperationMap() {
           <div key={`${path.id}-${endpoint.id}`} ref={resultRef} className={`${styles.stage} ${styles.resultStage}`}>
             <PathConnector />
             <ContentPanel
+              ui={ui}
+              contactUrl={contactUrl}
               path={path}
               endpoint={endpoint}
               onDownloadPlannerDocs={openPlannerDocuments}
@@ -493,10 +499,10 @@ export function CooperationMap() {
                   setScrollTarget(hasBudgetQuestion || isExpress ? "step4" : "step3");
                 }}
               >
-                <LucideIcon name="arrow-left" size={16} /> Wybierz inną możliwość
+                <LucideIcon name="arrow-left" size={16} /> {ui.chooseAnother}
               </button>
               <button type="button" className={styles.textBtn} onClick={reset}>
-                <LucideIcon name="rotate-ccw" size={15} /> Zacznij od początku
+                <LucideIcon name="rotate-ccw" size={15} /> {ui.startOver}
               </button>
             </div>
           </div>

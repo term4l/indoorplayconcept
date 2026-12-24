@@ -9,10 +9,12 @@ import { HomeView } from "@/components/pages/home/HomeView";
 import { KalkulatorRoiView } from "@/components/pages/kalkulator-roi/KalkulatorRoiView";
 import { KarieraView } from "@/components/pages/kariera/KarieraView";
 import { KontaktView } from "@/components/pages/kontakt/KontaktView";
+import { PlannerView } from "@/components/pages/konsultacja/PlannerView";
 import { LegalPage } from "@/components/pages/legal/LegalPage";
 import { MapaStronyView } from "@/components/pages/mapa-strony/MapaStronyView";
 import { MediaView } from "@/components/pages/media/MediaView";
 import { ONasView } from "@/components/pages/o-nas/ONasView";
+import { ProcesWspolpracyView } from "@/components/pages/proces-wspolpracy/ProcesWspolpracyView";
 import { ProjectLayout } from "@/components/pages/project/ProjectLayout";
 import { Projekty3dView } from "@/components/pages/sale-zabaw-projekty-3d/Projekty3dView";
 import { ServicePage } from "@/components/pages/services/ServicePage";
@@ -41,7 +43,6 @@ import { pageJsonLd } from "@/lib/seo";
  * Każdy widok dostaje `lang` i bierze treść z getSite(lang) (lub dostaje ją tu jako props).
  * Klucz = klucz rejestru PL (src/data/pages.ts). `canRender` mówi, które strony da się już wyrenderować
  * w innym języku – generateStaticParams generuje tylko te (reszta czeka na treść w src/data/i18n/<lang>/**).
- * Strony tylko polskie (mapa-strony, proces-wspolpracy, zaprojektuj-wlasna-strefe-zabaw) nie mają tu renderera.
  */
 
 type Renderer = (lang: Lang, page: number) => ReactNode | undefined;
@@ -67,6 +68,8 @@ type ContentModule = keyof Pick<
   | "zgloszenieSerwisoweView"
   | "kalkulatorRoiView"
   | "projekty3dView"
+  | "plannerView"
+  | "procesWspolpracyView"
   | "formsView"
 >;
 
@@ -95,6 +98,8 @@ const renderers: Partial<Record<PageKey, Renderer>> = {
   "zgloszenie-serwisowe": when(["zgloszenieSerwisoweView", "formsView"], (lang) => <ServiceView lang={lang} />),
   "kalkulator-roi": when(["kalkulatorRoiView", "formsView"], (lang) => <KalkulatorRoiView lang={lang} />),
   "sale-zabaw-projekty-3d": when(["projekty3dView", "projectsCatalog", "formsView"], (lang) => <Projekty3dView lang={lang} />),
+  "zaprojektuj-wlasna-strefe-zabaw": when(["plannerView"], (lang) => <PlannerView lang={lang} />),
+  "proces-wspolpracy": when(["procesWspolpracyView"], (lang) => <ProcesWspolpracyView lang={lang} />),
   kontakt: when(["kontakt"], (lang) => <KontaktView content={getSite(lang).kontakt} />),
   // Mapa strony dla ludzi – dane ze stopki, rejestru i magazynu języka (wymagane moduły SiteContent), etykiety z ui.sitemap.
   "mapa-strony": (lang) => <MapaStronyView lang={lang} />,

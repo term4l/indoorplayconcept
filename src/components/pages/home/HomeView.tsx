@@ -148,7 +148,7 @@ function Arrangements({ site, content, view, href }: Ctx) {
 
 function Process({ site, content, view, href }: Ctx) {
   const v = view.process;
-  // W WP prowadził do /pl/konsultacja/ (strona nieprzeniesiona); od 25.11.2026 do mapy współpracy (tylko PL).
+  // W WP prowadził do /pl/konsultacja/ (strona nieprzeniesiona); od 25.11.2026 do mapy współpracy (od 24.12.2026 we wszystkich językach).
   const processHref = href("proces-wspolpracy");
   return (
     <section id="proces" className={styles.process}>

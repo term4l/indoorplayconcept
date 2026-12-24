@@ -8,7 +8,6 @@ export { languages, type Language } from "@/lib/locale";
 
 export const currentLanguage = languageByCode("fr");
 
-// Brak w oryginale fr (pomijamy): „Proces współpracy” (menu Dla inwestora) – patrz uwagi/braki/fr-firmowe.md.
 export const mainNav: NavItem[] = [
   { label: "Page d’accueil", href: pages.home!.path },
   { label: "Projets 3D", href: pages["sale-zabaw-projekty-3d"]!.path },
@@ -29,6 +28,7 @@ export const mainNav: NavItem[] = [
       { label: "Play Magazine", href: pages["play-magazine"]!.path },
       { label: "FAQ", href: pages.faq!.path },
       { label: "Calculateur ROI", href: pages["kalkulator-roi"]!.path },
+      { label: "Processus de collaboration", href: pages["proces-wspolpracy"]!.path },
       { label: "Demande de Service", href: pages["zgloszenie-serwisowe"]!.path },
     ],
   },
@@ -36,9 +36,8 @@ export const mainNav: NavItem[] = [
   { label: currentLanguage.label, href: "#", children: languages, isLanguageSwitcher: true },
 ];
 
-// Przycisk w nagłówku: jak w PL „IPC PLANNER 3D” → Planner 3D (decyzja 21.12.2026; w oryginale xx „Umów konsultację
-// inwestycyjną” → strona konsultacji, której nowa witryna nie ma – przekierowana 308 na kontakt).
+// Przycisk w nagłówku: jak w PL „IPC PLANNER 3D” → podstrona Plannera (od 24.12.2026 w każdym języku; wcześniej prosto do konfiguratora).
 export const consultationCta = {
   label: "IPC PLANNER 3D",
-  href: "https://planner3d.indoorplayconcept.com/",
+  href: pages["zaprojektuj-wlasna-strefe-zabaw"]!.path,
 };

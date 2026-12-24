@@ -57,6 +57,8 @@ import { kalkulatorRoiView } from "@/data/content/kalkulator-roi-view";
 import { karieraView } from "@/data/content/kariera-view";
 import { mediaView } from "@/data/content/media-view";
 import { oNasView } from "@/data/content/o-nas-view";
+import { plannerView } from "@/data/content/planner-view";
+import { procesWspolpracyView } from "@/data/content/proces-wspolpracy";
 import { projekty3dView } from "@/data/content/projekty-3d-view";
 import { strefaKlientaView } from "@/data/content/strefa-klienta-view";
 import { zgloszenieSerwisoweView } from "@/data/content/zgloszenie-serwisowe-view";
@@ -133,6 +135,8 @@ export const site: SiteContent = {
   mediaView,
   dostawcyView,
   strefaKlientaView,
+  plannerView,
+  procesWspolpracyView,
   zgloszenieSerwisoweView,
   kalkulatorRoiView,
   projekty3dView,
